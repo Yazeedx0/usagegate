@@ -1,0 +1,220 @@
+{
+  "amazon-bedrock": {
+    "issues": {
+      "omitted_unknown_start": 4,
+      "unsupported_match": 26,
+      "unsupported_price_key": 2
+    },
+    "models": 130,
+    "rules": 920,
+    "upstream": "aws"
+  },
+  "arcee": {
+    "issues": {
+      "omitted_unknown_start": 1
+    },
+    "models": 12,
+    "rules": 96,
+    "upstream": "arcee"
+  },
+  "azure": {
+    "issues": {
+      "invalid_value": 3
+    },
+    "models": 22,
+    "rules": 196,
+    "upstream": "azure"
+  },
+  "baseten": {
+    "issues": {
+      "omitted_unknown_start": 1
+    },
+    "models": 24,
+    "rules": 192,
+    "upstream": "baseten"
+  },
+  "cerebras": {
+    "issues": {
+      "invalid_value": 1
+    },
+    "models": 7,
+    "rules": 56,
+    "upstream": "cerebras"
+  },
+  "cloudflare-workers-ai": {
+    "issues": {
+      "invalid_identifier": 59
+    },
+    "models": 0,
+    "rules": 0,
+    "upstream": "cloudflare"
+  },
+  "databricks": {
+    "issues": {},
+    "models": 21,
+    "rules": 159,
+    "upstream": "databricks"
+  },
+  "deepseek": {
+    "issues": {
+      "omitted_unknown_start": 2,
+      "unsupported_constraint": 8
+    },
+    "models": 8,
+    "rules": 72,
+    "upstream": "deepseek"
+  },
+  "doubleword": {
+    "issues": {
+      "omitted_unknown_start": 19
+    },
+    "models": 31,
+    "rules": 386,
+    "upstream": "doubleword"
+  },
+  "fireworks-ai": {
+    "issues": {
+      "omitted_unknown_start": 4
+    },
+    "models": 54,
+    "rules": 440,
+    "upstream": "fireworks"
+  },
+  "google-vertex": {
+    "issues": {
+      "invalid_value": 5,
+      "omitted_unknown_start": 25,
+      "unsupported_match": 28,
+      "unsupported_price_key": 48
+    },
+    "models": 95,
+    "rules": 2987,
+    "upstream": "google"
+  },
+  "google-vertex-anthropic": {
+    "issues": {
+      "invalid_value": 5,
+      "omitted_unknown_start": 25,
+      "unsupported_match": 28,
+      "unsupported_price_key": 20
+    },
+    "models": 95,
+    "rules": 1259,
+    "upstream": "google"
+  },
+  "groq": {
+    "issues": {
+      "invalid_value": 4,
+      "omitted_unknown_start": 5,
+      "unsupported_price_key": 4
+    },
+    "models": 34,
+    "rules": 304,
+    "upstream": "groq"
+  },
+  "meta": {
+    "issues": {
+      "unsupported_price_key": 8
+    },
+    "models": 8,
+    "rules": 64,
+    "upstream": "meta"
+  },
+  "minimax": {
+    "issues": {},
+    "models": 11,
+    "rules": 77,
+    "upstream": "minimax"
+  },
+  "mistral": {
+    "issues": {
+      "invalid_value": 14,
+      "omitted_unknown_start": 18,
+      "unsupported_price_key": 12
+    },
+    "models": 41,
+    "rules": 485,
+    "upstream": "mistral"
+  },
+  "modal": {
+    "issues": {},
+    "models": 12,
+    "rules": 96,
+    "upstream": "modal"
+  },
+  "moonshotai": {
+    "issues": {
+      "unsupported_price_key": 3
+    },
+    "models": 16,
+    "rules": 128,
+    "upstream": "moonshotai"
+  },
+  "novita-ai": {
+    "issues": {
+      "omitted_unknown_start": 3
+    },
+    "models": 117,
+    "rules": 936,
+    "upstream": "novita"
+  },
+  "openrouter": {
+    "issues": {
+      "invalid_identifier": 23,
+      "invalid_value": 170,
+      "omitted_unknown_start": 143,
+      "unsupported_price_key": 18
+    },
+    "models": 797,
+    "rules": 6692,
+    "upstream": "openrouter"
+  },
+  "ovhcloud": {
+    "issues": {},
+    "models": 28,
+    "rules": 209,
+    "upstream": "ovhcloud"
+  },
+  "perplexity": {
+    "issues": {
+      "unsupported_price_key": 6
+    },
+    "models": 28,
+    "rules": 185,
+    "upstream": "perplexity"
+  },
+  "togetherai": {
+    "issues": {
+      "omitted_unknown_start": 2
+    },
+    "models": 101,
+    "rules": 805,
+    "upstream": "together"
+  },
+  "xai": {
+    "issues": {
+      "invalid_value": 3,
+      "omitted_unknown_start": 4,
+      "unsupported_price_key": 3
+    },
+    "models": 19,
+    "rules": 220,
+    "upstream": "x-ai"
+  },
+  "zai": {
+    "issues": {
+      "omitted_unknown_start": 1
+    },
+    "models": 19,
+    "rules": 152,
+    "upstream": "zai"
+  },
+  "zhipuai": {
+    "issues": {
+      "omitted_unknown_start": 1
+    },
+    "models": 16,
+    "rules": 128,
+    "upstream": "zhipuai"
+  }
+}

@@ -1,0 +1,15 @@
+{{- if .Values.metrics.grafanaDashboard.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "usagegate.fullname" . }}-dashboard
+  labels:
+    {{- include "usagegate.labels" . | nindent 4 }}
+    grafana_dashboard: "1"
+    {{- with .Values.metrics.grafanaDashboard.additionalLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+data:
+  usagegate-overview.json: |-
+    {{- .Files.Get "files/usagegate-overview.json" | nindent 4 }}
+{{- end }}

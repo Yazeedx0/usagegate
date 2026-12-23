@@ -1,0 +1,176 @@
+{
+  "profiles": [
+    {
+      "api": "chat.completions",
+      "aspect": "text_input",
+      "method": "tokens <= utf8_bytes(text) + framing",
+      "model_prefix": "",
+      "notes": "framing constants are ESTIMATES pending experiment X4 (TESTING_STRATEGY \u00a75)",
+      "per_message_tokens": 8,
+      "per_request_tokens": 8,
+      "per_tool_tokens": 32,
+      "profile_id": "openai.chat.completions.text_input",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "chat.completions",
+      "aspect": "output_cap",
+      "cap_includes_reasoning": true,
+      "doc_refs": [
+        "https://developers.openai.com/api/reference/resources/chat"
+      ],
+      "method": "output_cap x n bounds completion tokens including reasoning",
+      "model_prefix": "",
+      "notes": "documented: max_completion_tokens is an upper bound including visible output and reasoning tokens; E4 experiment X3 pending",
+      "profile_id": "openai.chat.completions.output_cap",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "chat.completions",
+      "aspect": "cache_pricing",
+      "doc_refs": [
+        "https://developers.openai.com/api/docs/guides/prompt-caching"
+      ],
+      "method": "implicit cache writes possible on every request (default ttl 30m)",
+      "model_prefix": "",
+      "notes": "E4 pending",
+      "profile_id": "openai.chat.completions.cache_pricing",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "responses",
+      "aspect": "text_input",
+      "method": "tokens <= utf8_bytes(text) + framing",
+      "model_prefix": "",
+      "notes": "framing constants are ESTIMATES pending experiment X4 (TESTING_STRATEGY \u00a75)",
+      "per_message_tokens": 8,
+      "per_request_tokens": 8,
+      "per_tool_tokens": 32,
+      "profile_id": "openai.responses.text_input",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "responses",
+      "aspect": "output_cap",
+      "cap_includes_reasoning": true,
+      "doc_refs": [
+        "https://developers.openai.com/api/reference/resources/chat"
+      ],
+      "method": "output_cap x n bounds completion tokens including reasoning",
+      "model_prefix": "",
+      "notes": "documented: max_completion_tokens is an upper bound including visible output and reasoning tokens; E4 experiment X3 pending",
+      "profile_id": "openai.responses.output_cap",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "responses",
+      "aspect": "cache_pricing",
+      "doc_refs": [
+        "https://developers.openai.com/api/docs/guides/prompt-caching"
+      ],
+      "method": "implicit cache writes possible on every request (default ttl 30m)",
+      "model_prefix": "",
+      "notes": "E4 pending",
+      "profile_id": "openai.responses.cache_pricing",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "embeddings",
+      "aspect": "text_input",
+      "method": "tokens <= utf8_bytes(text)",
+      "model_prefix": "",
+      "notes": "framing constants are ESTIMATES pending experiment X4 (TESTING_STRATEGY \u00a75)",
+      "per_message_tokens": 1,
+      "per_request_tokens": 0,
+      "profile_id": "openai.embeddings.text_input",
+      "provider": "openai",
+      "status": "provisional"
+    },
+    {
+      "api": "messages",
+      "aspect": "text_input",
+      "method": "tokens <= utf8_bytes(text) + framing",
+      "model_prefix": "",
+      "notes": "framing constants are ESTIMATES pending experiment X4 (TESTING_STRATEGY \u00a75); per_tool covers the tool-use system prompt overhead",
+      "per_message_tokens": 8,
+      "per_request_tokens": 16,
+      "per_tool_tokens": 512,
+      "profile_id": "anthropic.messages.text_input",
+      "provider": "anthropic",
+      "status": "provisional"
+    },
+    {
+      "api": "messages",
+      "aspect": "output_cap",
+      "cap_includes_reasoning": true,
+      "doc_refs": [
+        "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+      ],
+      "method": "max_tokens bounds output including thinking",
+      "model_prefix": "",
+      "notes": "documented: thinking tokens count toward max_tokens; E4 experiment X3 pending",
+      "profile_id": "anthropic.messages.output_cap",
+      "provider": "anthropic",
+      "status": "provisional"
+    },
+    {
+      "api": "messages",
+      "aspect": "cache_pricing",
+      "doc_refs": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      ],
+      "method": "cache writes only where cache_control is set (5m default, 1h when requested)",
+      "model_prefix": "",
+      "notes": "E4 pending",
+      "profile_id": "anthropic.messages.cache_pricing",
+      "provider": "anthropic",
+      "status": "provisional"
+    },
+    {
+      "api": "generate_content",
+      "aspect": "text_input",
+      "method": "tokens <= utf8_bytes(text) + framing",
+      "model_prefix": "",
+      "notes": "framing constants are ESTIMATES pending experiment X4 (TESTING_STRATEGY \u00a75)",
+      "per_message_tokens": 8,
+      "per_request_tokens": 8,
+      "per_tool_tokens": 32,
+      "profile_id": "google.generate_content.text_input",
+      "provider": "google",
+      "status": "provisional"
+    },
+    {
+      "api": "generate_content",
+      "aspect": "output_cap",
+      "cap_includes_reasoning": null,
+      "doc_refs": [
+        "https://ai.google.dev/gemini-api/docs/thinking"
+      ],
+      "method": "maxOutputTokens bounds candidates; coverage of thinking tokens is UNVERIFIED",
+      "model_prefix": "",
+      "notes": "only a forum report states maxOutputTokens bounds thinking + candidates; thinking budgets may overflow per the thinking guide",
+      "profile_id": "google.generate_content.output_cap",
+      "provider": "google",
+      "status": "provisional"
+    },
+    {
+      "api": "generate_content",
+      "aspect": "cache_pricing",
+      "doc_refs": [
+        "https://ai.google.dev/gemini-api/docs/caching"
+      ],
+      "method": "implicit cache reads only discount; explicit cached_content storage billed per token-hour outside the request",
+      "model_prefix": "",
+      "notes": "E4 pending",
+      "profile_id": "google.generate_content.cache_pricing",
+      "provider": "google",
+      "status": "provisional"
+    }
+  ]
+}

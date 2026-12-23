@@ -1,0 +1,78 @@
+{
+  "events": [
+    {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "[s]"
+              }
+            ],
+            "role": "model"
+          },
+          "index": 0
+        }
+      ],
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "candidatesTokenCount": 3,
+        "promptTokenCount": 40,
+        "totalTokenCount": 43
+      }
+    },
+    {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "[s]"
+              }
+            ],
+            "role": "model"
+          },
+          "index": 0
+        }
+      ],
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "candidatesTokenCount": 9,
+        "promptTokenCount": 40,
+        "totalTokenCount": 49
+      }
+    },
+    {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "[s]"
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "candidatesTokenCount": 12,
+        "promptTokenCount": 40,
+        "thoughtsTokenCount": 5,
+        "totalTokenCount": 57
+      }
+    }
+  ],
+  "expected": {
+    "attributes": {},
+    "confirmed": {
+      "input.text": 40,
+      "output.reasoning": 5,
+      "output.text": 12
+    },
+    "status": "complete"
+  }
+}

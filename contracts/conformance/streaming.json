@@ -1,0 +1,1895 @@
+{
+  "cases": [
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "hi"
+              }
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "service_tier": "default",
+          "usage": null
+        },
+        {
+          "choices": [],
+          "model": "gpt-4o-mini",
+          "service_tier": "default",
+          "usage": {
+            "completion_tokens": 10,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2
+            },
+            "prompt_tokens": 30,
+            "prompt_tokens_details": {
+              "cached_tokens": 5
+            }
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "service_tier": "default"
+        },
+        "confirmed": {
+          "input.audio": 0,
+          "input.cache_read.text": 5,
+          "input.cache_write.text": 0,
+          "input.image": 0,
+          "input.text": 25,
+          "output.audio": 0,
+          "output.reasoning": 2,
+          "output.text": 8
+        },
+        "lower_bounds": {},
+        "model": "gpt-4o-mini",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "openai_chat_stream_final",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "gpt-4o-mini",
+        "protocol": "openai",
+        "service_tier": "default",
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 10,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2
+          },
+          "prompt_tokens": 30,
+          "prompt_tokens_details": {
+            "cached_tokens": 5
+          }
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "hi"
+              }
+            }
+          ],
+          "model": "gpt-4o-mini",
+          "usage": null
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {},
+        "model": "gpt-4o-mini",
+        "status": "missing",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "openai_chat_stream_interrupted",
+      "interrupted": true,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "gpt-4o-mini",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": true,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": null
+      }
+    },
+    {
+      "api": "responses",
+      "events": [
+        {
+          "response": {
+            "model": "gpt-4o-mini",
+            "status": "in_progress",
+            "usage": null
+          },
+          "sequence_number": 0,
+          "type": "response.created"
+        },
+        {
+          "response": {
+            "model": "gpt-4o-mini",
+            "output": [],
+            "service_tier": "default",
+            "status": "completed",
+            "usage": {
+              "input_tokens": 20,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 10,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          "sequence_number": 1,
+          "type": "response.completed"
+        },
+        {
+          "response": {
+            "model": "gpt-4o-mini",
+            "output": [],
+            "status": "completed",
+            "usage": {
+              "input_tokens": 20,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 10,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          "sequence_number": 1,
+          "type": "response.completed"
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "service_tier": "default"
+        },
+        "confirmed": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 20,
+          "output.reasoning": 0,
+          "output.text": 10
+        },
+        "lower_bounds": {},
+        "model": "gpt-4o-mini",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "openai_responses_stream_duplicate_sequence",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "gpt-4o-mini",
+        "protocol": "openai",
+        "service_tier": "default",
+        "status": "completed",
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "input_tokens": 20,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 10,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "claude-3-5-haiku-latest",
+            "usage": {
+              "cache_read_input_tokens": 10,
+              "inference_geo": "global",
+              "input_tokens": 50,
+              "output_tokens": 1,
+              "service_tier": "standard",
+              "speed": "standard"
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "output_tokens": 30
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "inference_geo": "global",
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "confirmed": {
+          "input.cache_read.text": 10,
+          "input.cache_write.text": 0,
+          "input.text": 50,
+          "output.reasoning": 0,
+          "output.text": 30,
+          "tool.web_fetch.calls": 0,
+          "tool.web_search.calls": 0
+        },
+        "lower_bounds": {},
+        "model": "claude-3-5-haiku-latest",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "anthropic_stream_final",
+      "interrupted": false,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "claude-3-5-haiku-latest",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "cache_read_input_tokens": 10,
+          "inference_geo": "global",
+          "input_tokens": 50,
+          "output_tokens": 30,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "claude-3-5-haiku-latest",
+            "usage": {
+              "cache_read_input_tokens": 10,
+              "inference_geo": "global",
+              "input_tokens": 50,
+              "output_tokens": 1,
+              "service_tier": "standard",
+              "speed": "standard"
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "output_tokens": 30
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "inference_geo": "global",
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 10,
+          "input.text": 50,
+          "output.text": 30
+        },
+        "model": "claude-3-5-haiku-latest",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "anthropic_stream_interrupted",
+      "interrupted": true,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "claude-3-5-haiku-latest",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": true,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "cache_read_input_tokens": 10,
+          "inference_geo": "global",
+          "input_tokens": 50,
+          "output_tokens": 30,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "api": "generate_content",
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              }
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash",
+          "usageMetadata": {
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 10,
+            "promptTokenCount": 50,
+            "serviceTier": "standard",
+            "thoughtsTokenCount": 2
+          }
+        },
+        {
+          "candidates": [
+            {
+              "finishReason": "STOP"
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash",
+          "usageMetadata": {
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 30,
+            "promptTokenCount": 50,
+            "serviceTier": "standard",
+            "thoughtsTokenCount": 5
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "service_tier": "standard"
+        },
+        "confirmed": {
+          "input.cache_read.text": 5,
+          "input.text": 45,
+          "output.reasoning": 5,
+          "output.text": 30
+        },
+        "lower_bounds": {},
+        "model": "gemini-2.5-flash",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "gemini_stream_final",
+      "interrupted": false,
+      "provider": "google",
+      "report": {
+        "items": {},
+        "model": "gemini-2.5-flash",
+        "protocol": "google",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "cachedContentTokenCount": 5,
+          "candidatesTokenCount": 30,
+          "promptTokenCount": 50,
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 5
+        }
+      }
+    },
+    {
+      "api": "generate_content",
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              }
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash",
+          "usageMetadata": {
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 10,
+            "promptTokenCount": 50,
+            "serviceTier": "standard",
+            "thoughtsTokenCount": 2
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "service_tier": "standard"
+        },
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 5,
+          "input.text": 45,
+          "output.reasoning": 2,
+          "output.text": 10
+        },
+        "model": "gemini-2.5-flash",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.video",
+          "input.cache_read.text",
+          "input.cache_read.audio",
+          "input.cache_read.image",
+          "input.cache_read.video",
+          "input.tool.text",
+          "input.tool.audio",
+          "input.tool.image",
+          "input.tool.video",
+          "output.text",
+          "output.audio",
+          "output.image",
+          "output.video",
+          "output.reasoning"
+        ]
+      },
+      "id": "gemini_stream_interrupted",
+      "interrupted": true,
+      "provider": "google",
+      "report": {
+        "items": {},
+        "model": "gemini-2.5-flash",
+        "protocol": "google",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": true,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "cachedContentTokenCount": 5,
+          "candidatesTokenCount": 10,
+          "promptTokenCount": 50,
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 2
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "claude-3-5-haiku-latest",
+            "usage": {
+              "cache_read_input_tokens": 10,
+              "inference_geo": "global",
+              "input_tokens": 50,
+              "output_tokens": 1,
+              "service_tier": "standard",
+              "speed": "standard"
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "type": "message_delta",
+          "usage": 7
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "inference_geo": "global",
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 10,
+          "input.text": 50,
+          "output.text": 1
+        },
+        "model": "claude-3-5-haiku-latest",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "anthropic_stream_unreadable_totals",
+      "interrupted": false,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "claude-3-5-haiku-latest",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 1,
+        "usage": {
+          "cache_read_input_tokens": 10,
+          "inference_geo": "global",
+          "input_tokens": 50,
+          "output_tokens": 1,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "claude-3-5-haiku-latest",
+            "usage": {
+              "cache_read_input_tokens": 10,
+              "inference_geo": "global",
+              "input_tokens": 50,
+              "output_tokens": 1,
+              "service_tier": "standard",
+              "speed": "standard"
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "delta": {
+            "stop_reason": "end_turn"
+          },
+          "type": "message_delta"
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "inference_geo": "global",
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 10,
+          "input.text": 50,
+          "output.text": 1
+        },
+        "model": "claude-3-5-haiku-latest",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "anthropic_stream_without_totals",
+      "interrupted": false,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "claude-3-5-haiku-latest",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "cache_read_input_tokens": 10,
+          "inference_geo": "global",
+          "input_tokens": 50,
+          "output_tokens": 1,
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "api": "generate_content",
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              }
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash",
+          "usageMetadata": {
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 10,
+            "promptTokenCount": 50,
+            "serviceTier": "standard",
+            "thoughtsTokenCount": 2
+          }
+        },
+        {
+          "candidates": [
+            {
+              "finishReason": "STOP"
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash"
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "service_tier": "standard"
+        },
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 5,
+          "input.text": 45,
+          "output.reasoning": 2,
+          "output.text": 10
+        },
+        "model": "gemini-2.5-flash",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.video",
+          "input.cache_read.text",
+          "input.cache_read.audio",
+          "input.cache_read.image",
+          "input.cache_read.video",
+          "input.tool.text",
+          "input.tool.audio",
+          "input.tool.image",
+          "input.tool.video",
+          "output.text",
+          "output.audio",
+          "output.image",
+          "output.video",
+          "output.reasoning"
+        ]
+      },
+      "id": "gemini_stream_end_without_usage",
+      "interrupted": false,
+      "provider": "google",
+      "report": {
+        "items": {},
+        "model": "gemini-2.5-flash",
+        "protocol": "google",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "cachedContentTokenCount": 5,
+          "candidatesTokenCount": 10,
+          "promptTokenCount": 50,
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 2
+        }
+      }
+    },
+    {
+      "api": "generate_content",
+      "events": [
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "a"
+                  }
+                ]
+              }
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash",
+          "usageMetadata": {
+            "cachedContentTokenCount": 5,
+            "candidatesTokenCount": 10,
+            "promptTokenCount": 50,
+            "serviceTier": "standard",
+            "thoughtsTokenCount": 2
+          }
+        },
+        {
+          "candidates": [
+            {
+              "finishReason": "STOP"
+            }
+          ],
+          "modelVersion": "gemini-2.5-flash",
+          "usageMetadata": 7
+        }
+      ],
+      "expected": {
+        "attributes": {
+          "service_tier": "standard"
+        },
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 5,
+          "input.text": 45,
+          "output.reasoning": 2,
+          "output.text": 10
+        },
+        "model": "gemini-2.5-flash",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.video",
+          "input.cache_read.text",
+          "input.cache_read.audio",
+          "input.cache_read.image",
+          "input.cache_read.video",
+          "input.tool.text",
+          "input.tool.audio",
+          "input.tool.image",
+          "input.tool.video",
+          "output.text",
+          "output.audio",
+          "output.image",
+          "output.video",
+          "output.reasoning"
+        ]
+      },
+      "id": "gemini_stream_unreadable_usage",
+      "interrupted": false,
+      "provider": "google",
+      "report": {
+        "items": {},
+        "model": "gemini-2.5-flash",
+        "protocol": "google",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 1,
+        "usage": {
+          "cachedContentTokenCount": 5,
+          "candidatesTokenCount": 10,
+          "promptTokenCount": 50,
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 2
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": null
+            }
+          ],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 10
+          }
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": null
+            }
+          ],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 10
+          }
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 10
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.audio": 0,
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.image": 0,
+          "input.text": 10,
+          "output.audio": 0,
+          "output.reasoning": 0,
+          "output.text": 3
+        },
+        "lower_bounds": {},
+        "model": "m",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "openai_chat_stream_running_totals",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 10
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": null
+            }
+          ],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 10
+          }
+        },
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": null
+            }
+          ],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 10
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 10,
+          "output.text": 2
+        },
+        "model": "m",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "openai_chat_stream_running_totals_cut",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 10
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": null
+            }
+          ],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 10
+          }
+        },
+        {
+          "error": {
+            "message": "PRIVATE"
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 10,
+          "output.text": 2
+        },
+        "model": "m",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "openai_chat_stream_error_after_output",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": true,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 10
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "model": "m",
+          "usage": null
+        },
+        {
+          "choices": [],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 10
+          }
+        },
+        {
+          "choices": [],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 10
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.audio": 0,
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.image": 0,
+          "input.text": 10,
+          "output.audio": 0,
+          "output.reasoning": 0,
+          "output.text": 3
+        },
+        "lower_bounds": {},
+        "model": "m",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "openai_chat_stream_duplicate_final_chunk",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 10
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        7,
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "model": "m",
+          "usage": null
+        },
+        {
+          "choices": [],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 10
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 10,
+          "output.text": 3
+        },
+        "model": "m",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "openai_chat_stream_unreadable_event",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 1,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 10
+        }
+      }
+    },
+    {
+      "api": "chat.completions",
+      "events": [
+        {
+          "choices": [
+            {
+              "delta": {
+                "content": "x"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "model": "m",
+          "usage": null
+        },
+        {
+          "choices": [],
+          "model": "m",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 10
+          }
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.audio": 0,
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.image": 0,
+          "input.text": 10,
+          "output.audio": 0,
+          "output.reasoning": 0,
+          "output.text": 3
+        },
+        "lower_bounds": {},
+        "model": "m",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "openai_chat_stream_cancelled_after_totals",
+      "interrupted": true,
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": true,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 10
+        }
+      }
+    },
+    {
+      "api": "responses",
+      "events": [
+        {
+          "response": {
+            "model": "m"
+          },
+          "sequence_number": 0,
+          "type": "response.created"
+        },
+        {
+          "delta": "PRIVATE",
+          "sequence_number": 1,
+          "type": "response.output_text.delta"
+        },
+        {
+          "response": {
+            "error": {
+              "message": "PRIVATE"
+            },
+            "model": "m",
+            "output": [
+              {
+                "type": "message"
+              }
+            ],
+            "status": "failed",
+            "usage": {
+              "input_tokens": 20,
+              "output_tokens": 7
+            }
+          },
+          "sequence_number": 2,
+          "type": "response.failed"
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 20,
+          "output.reasoning": 0,
+          "output.text": 7
+        },
+        "lower_bounds": {},
+        "model": "m",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "openai_responses_stream_failed_after_output",
+      "interrupted": false,
+      "provider": "openai",
+      "report": {
+        "items": {
+          "message": 1
+        },
+        "model": "m",
+        "protocol": "openai",
+        "service_tier": null,
+        "status": "failed",
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "input_tokens": 20,
+          "output_tokens": 7
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "c",
+            "usage": {
+              "input_tokens": 50,
+              "output_tokens": 1
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "output_tokens": 9
+          }
+        },
+        {
+          "error": {
+            "message": "PRIVATE",
+            "type": "overloaded_error"
+          },
+          "type": "error"
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 50,
+          "output.text": 9
+        },
+        "model": "c",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "anthropic_stream_error_after_output",
+      "interrupted": false,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "c",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": true,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "input_tokens": 50,
+          "output_tokens": 9
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "c",
+            "usage": {
+              "input_tokens": 50,
+              "output_tokens": 1
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "output_tokens": 9
+          }
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "output_tokens": 20,
+            "server_tool_use": {
+              "web_search_requests": 1
+            }
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 50,
+          "output.reasoning": 0,
+          "output.text": 20,
+          "tool.web_fetch.calls": 0,
+          "tool.web_search.calls": 1
+        },
+        "lower_bounds": {},
+        "model": "c",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "anthropic_stream_cumulative_deltas",
+      "interrupted": false,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "c",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "input_tokens": 50,
+          "output_tokens": 20,
+          "server_tool_use": {
+            "web_search_requests": 1
+          }
+        }
+      }
+    },
+    {
+      "api": "messages",
+      "events": [
+        {
+          "message": {
+            "model": "c",
+            "usage": {
+              "a_0": 0,
+              "a_1": 0,
+              "a_10": 0,
+              "a_11": 0,
+              "a_12": 0,
+              "a_13": 0,
+              "a_14": 0,
+              "a_15": 0,
+              "a_16": 0,
+              "a_17": 0,
+              "a_18": 0,
+              "a_19": 0,
+              "a_2": 0,
+              "a_20": 0,
+              "a_21": 0,
+              "a_22": 0,
+              "a_23": 0,
+              "a_24": 0,
+              "a_25": 0,
+              "a_26": 0,
+              "a_27": 0,
+              "a_28": 0,
+              "a_29": 0,
+              "a_3": 0,
+              "a_30": 0,
+              "a_31": 0,
+              "a_32": 0,
+              "a_33": 0,
+              "a_34": 0,
+              "a_35": 0,
+              "a_36": 0,
+              "a_37": 0,
+              "a_38": 0,
+              "a_39": 0,
+              "a_4": 0,
+              "a_40": 0,
+              "a_41": 0,
+              "a_42": 0,
+              "a_43": 0,
+              "a_44": 0,
+              "a_45": 0,
+              "a_46": 0,
+              "a_47": 0,
+              "a_48": 0,
+              "a_49": 0,
+              "a_5": 0,
+              "a_50": 0,
+              "a_51": 0,
+              "a_52": 0,
+              "a_53": 0,
+              "a_54": 0,
+              "a_55": 0,
+              "a_56": 0,
+              "a_57": 0,
+              "a_58": 0,
+              "a_59": 0,
+              "a_6": 0,
+              "a_60": 0,
+              "a_61": 0,
+              "a_62": 0,
+              "a_63": 0,
+              "a_64": 0,
+              "a_65": 0,
+              "a_66": 0,
+              "a_67": 0,
+              "a_68": 0,
+              "a_69": 0,
+              "a_7": 0,
+              "a_70": 0,
+              "a_71": 0,
+              "a_72": 0,
+              "a_73": 0,
+              "a_74": 0,
+              "a_75": 0,
+              "a_76": 0,
+              "a_77": 0,
+              "a_78": 0,
+              "a_79": 0,
+              "a_8": 0,
+              "a_80": 0,
+              "a_81": 0,
+              "a_82": 0,
+              "a_83": 0,
+              "a_84": 0,
+              "a_85": 0,
+              "a_86": 0,
+              "a_87": 0,
+              "a_88": 0,
+              "a_89": 0,
+              "a_9": 0,
+              "a_90": 0,
+              "a_91": 0,
+              "a_92": 0,
+              "a_93": 0,
+              "a_94": 0,
+              "a_95": 0,
+              "a_96": 0,
+              "a_97": 0,
+              "a_98": 0,
+              "a_99": 0,
+              "input_tokens": 50,
+              "output_tokens": 1
+            }
+          },
+          "type": "message_start"
+        },
+        {
+          "type": "message_delta",
+          "usage": {
+            "b_0": 0,
+            "b_1": 0,
+            "b_10": 0,
+            "b_11": 0,
+            "b_12": 0,
+            "b_13": 0,
+            "b_14": 0,
+            "b_15": 0,
+            "b_16": 0,
+            "b_17": 0,
+            "b_18": 0,
+            "b_19": 0,
+            "b_2": 0,
+            "b_20": 0,
+            "b_21": 0,
+            "b_22": 0,
+            "b_23": 0,
+            "b_24": 0,
+            "b_25": 0,
+            "b_26": 0,
+            "b_27": 0,
+            "b_28": 0,
+            "b_29": 0,
+            "b_3": 0,
+            "b_30": 0,
+            "b_31": 0,
+            "b_32": 0,
+            "b_33": 0,
+            "b_34": 0,
+            "b_35": 0,
+            "b_36": 0,
+            "b_37": 0,
+            "b_38": 0,
+            "b_39": 0,
+            "b_4": 0,
+            "b_40": 0,
+            "b_41": 0,
+            "b_42": 0,
+            "b_43": 0,
+            "b_44": 0,
+            "b_45": 0,
+            "b_46": 0,
+            "b_47": 0,
+            "b_48": 0,
+            "b_49": 0,
+            "b_5": 0,
+            "b_50": 0,
+            "b_51": 0,
+            "b_52": 0,
+            "b_53": 0,
+            "b_54": 0,
+            "b_55": 0,
+            "b_56": 0,
+            "b_57": 0,
+            "b_58": 0,
+            "b_59": 0,
+            "b_6": 0,
+            "b_60": 0,
+            "b_61": 0,
+            "b_62": 0,
+            "b_63": 0,
+            "b_64": 0,
+            "b_65": 0,
+            "b_66": 0,
+            "b_67": 0,
+            "b_68": 0,
+            "b_69": 0,
+            "b_7": 0,
+            "b_70": 0,
+            "b_71": 0,
+            "b_72": 0,
+            "b_73": 0,
+            "b_74": 0,
+            "b_75": 0,
+            "b_76": 0,
+            "b_77": 0,
+            "b_78": 0,
+            "b_79": 0,
+            "b_8": 0,
+            "b_80": 0,
+            "b_81": 0,
+            "b_82": 0,
+            "b_83": 0,
+            "b_84": 0,
+            "b_85": 0,
+            "b_86": 0,
+            "b_87": 0,
+            "b_88": 0,
+            "b_89": 0,
+            "b_9": 0,
+            "b_90": 0,
+            "b_91": 0,
+            "b_92": 0,
+            "b_93": 0,
+            "b_94": 0,
+            "b_95": 0,
+            "b_96": 0,
+            "b_97": 0,
+            "b_98": 0,
+            "b_99": 0,
+            "output_tokens": 9
+          }
+        },
+        {
+          "type": "message_stop"
+        }
+      ],
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 50,
+          "output.text": 1
+        },
+        "model": "c",
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "anthropic_stream_too_many_counters",
+      "interrupted": false,
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "c",
+        "protocol": "anthropic",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 1,
+        "usage": {
+          "a_0": 0,
+          "a_1": 0,
+          "a_10": 0,
+          "a_11": 0,
+          "a_12": 0,
+          "a_13": 0,
+          "a_14": 0,
+          "a_15": 0,
+          "a_16": 0,
+          "a_17": 0,
+          "a_18": 0,
+          "a_19": 0,
+          "a_2": 0,
+          "a_20": 0,
+          "a_21": 0,
+          "a_22": 0,
+          "a_23": 0,
+          "a_24": 0,
+          "a_25": 0,
+          "a_26": 0,
+          "a_27": 0,
+          "a_28": 0,
+          "a_29": 0,
+          "a_3": 0,
+          "a_30": 0,
+          "a_31": 0,
+          "a_32": 0,
+          "a_33": 0,
+          "a_34": 0,
+          "a_35": 0,
+          "a_36": 0,
+          "a_37": 0,
+          "a_38": 0,
+          "a_39": 0,
+          "a_4": 0,
+          "a_40": 0,
+          "a_41": 0,
+          "a_42": 0,
+          "a_43": 0,
+          "a_44": 0,
+          "a_45": 0,
+          "a_46": 0,
+          "a_47": 0,
+          "a_48": 0,
+          "a_49": 0,
+          "a_5": 0,
+          "a_50": 0,
+          "a_51": 0,
+          "a_52": 0,
+          "a_53": 0,
+          "a_54": 0,
+          "a_55": 0,
+          "a_56": 0,
+          "a_57": 0,
+          "a_58": 0,
+          "a_59": 0,
+          "a_6": 0,
+          "a_60": 0,
+          "a_61": 0,
+          "a_62": 0,
+          "a_63": 0,
+          "a_64": 0,
+          "a_65": 0,
+          "a_66": 0,
+          "a_67": 0,
+          "a_68": 0,
+          "a_69": 0,
+          "a_7": 0,
+          "a_70": 0,
+          "a_71": 0,
+          "a_72": 0,
+          "a_73": 0,
+          "a_74": 0,
+          "a_75": 0,
+          "a_76": 0,
+          "a_77": 0,
+          "a_78": 0,
+          "a_79": 0,
+          "a_8": 0,
+          "a_80": 0,
+          "a_81": 0,
+          "a_82": 0,
+          "a_83": 0,
+          "a_84": 0,
+          "a_85": 0,
+          "a_86": 0,
+          "a_87": 0,
+          "a_88": 0,
+          "a_89": 0,
+          "a_9": 0,
+          "a_90": 0,
+          "a_91": 0,
+          "a_92": 0,
+          "a_93": 0,
+          "a_94": 0,
+          "a_95": 0,
+          "a_96": 0,
+          "a_97": 0,
+          "a_98": 0,
+          "a_99": 0,
+          "input_tokens": 50,
+          "output_tokens": 1
+        }
+      }
+    }
+  ],
+  "format": "usagegate.conformance.streaming/1"
+}

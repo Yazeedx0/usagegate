@@ -1,0 +1,261 @@
+{
+  "admission_denied": {
+    "body": {
+      "deadline": null,
+      "decision": "denied",
+      "denied_node": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5f",
+      "denied_reason": "insufficient_headroom",
+      "hold_nano": "1000000000",
+      "replay": false,
+      "reservation_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+      "state": "DENIED"
+    },
+    "expected": {
+      "name": "BudgetExceeded",
+      "node": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5f",
+      "reason": "insufficient_headroom",
+      "requested_nano": "1000000000"
+    }
+  },
+  "admission_http_errors": [
+    {
+      "body": {
+        "error": {
+          "code": "unauthenticated",
+          "message": "bad key"
+        }
+      },
+      "expected": {
+        "code": "unauthenticated",
+        "message": "bad key",
+        "name": "AdmissionRejected",
+        "status": 401
+      },
+      "id": "unauthorized",
+      "status": 401
+    },
+    {
+      "body": {
+        "error": {
+          "code": "durability_unverified",
+          "message": "strict requires durable mode"
+        }
+      },
+      "expected": {
+        "code": "durability_unverified",
+        "message": "strict requires durable mode",
+        "name": "AdmissionRejected",
+        "status": 422
+      },
+      "id": "validation",
+      "status": 422
+    },
+    {
+      "body": {
+        "error": {
+          "code": "idempotency_conflict",
+          "message": "different fingerprint"
+        }
+      },
+      "expected": {
+        "code": "idempotency_conflict",
+        "message": "different fingerprint",
+        "name": "AdmissionRejected",
+        "status": 409
+      },
+      "id": "conflict",
+      "status": 409
+    }
+  ],
+  "admission_retry_sequence": {
+    "expected_request_count": 2,
+    "expected_same_reservation_id": true,
+    "first_headers": {
+      "retry-after": "0"
+    },
+    "first_status": 503,
+    "response": {
+      "deadline": "2026-06-01T12:10:00Z",
+      "decision": "admitted",
+      "denied_node": null,
+      "denied_reason": null,
+      "hold_nano": "1000000000",
+      "replay": true,
+      "reservation_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+      "state": "HELD"
+    },
+    "second_status": 200
+  },
+  "contracts": [
+    {
+      "body": {
+        "error": {
+          "code": "unbounded_request",
+          "message": "no",
+          "reasons": [
+            "model cannot be priced"
+          ]
+        }
+      },
+      "expected": "UnboundedRequest",
+      "headers": {
+        "UsageGate-Contracts": "measurement=1, report=1"
+      },
+      "id": "unbounded",
+      "status": 422
+    },
+    {
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "no"
+        }
+      },
+      "expected": "AdmissionRejected",
+      "headers": {
+        "UsageGate-Contracts": "measurement=1, report=1"
+      },
+      "id": "invalid_but_current",
+      "status": 422
+    },
+    {
+      "body": {
+        "error": {
+          "code": "unsupported_contract",
+          "message": "no"
+        }
+      },
+      "expected": "IncompatibleServer",
+      "headers": {
+        "UsageGate-Contracts": "measurement=1, report=1"
+      },
+      "id": "unsupported_contract",
+      "status": 422
+    },
+    {
+      "body": {
+        "error": {
+          "code": "invalid_request",
+          "message": "bound_nano: Field required"
+        }
+      },
+      "expected": "IncompatibleServer",
+      "headers": {},
+      "id": "older_server",
+      "status": 422
+    },
+    {
+      "body": {
+        "deadline": null,
+        "decision": "admitted",
+        "denied_node": null,
+        "denied_reason": null,
+        "hold_nano": 5,
+        "replay": false,
+        "state": "HELD"
+      },
+      "expected": "IncompatibleServer",
+      "headers": {},
+      "id": "older_server_ignores_measurements",
+      "status": 200
+    },
+    {
+      "body": {
+        "bound_nano": 5,
+        "bound_quality": "partial",
+        "deadline": null,
+        "decision": "admitted",
+        "denied_node": null,
+        "denied_reason": null,
+        "hold_nano": 5,
+        "rates": null,
+        "reasons": [],
+        "replay": false,
+        "state": "HELD"
+      },
+      "expected": null,
+      "headers": {
+        "UsageGate-Contracts": "measurement=4, report=3, other=1"
+      },
+      "id": "newer_server",
+      "status": 200
+    }
+  ],
+  "format": "usagegate.conformance.errors/1",
+  "missing_price": {
+    "dimensions": [
+      "input.audio"
+    ],
+    "model": "acme-1",
+    "provider": "acme",
+    "reasons": [
+      "no_rule"
+    ]
+  },
+  "non_billable_registry": {
+    "at_expired": "2026-07-02T00:00:00Z",
+    "at_inside": "2026-06-01T00:00:00Z",
+    "entry": {
+      "api": "chat.completions",
+      "error_type": "invalid_request_error",
+      "experiment_ids": [
+        "X1"
+      ],
+      "expires_at": "2026-07-01T00:00:00Z",
+      "http_status": 400,
+      "provider": "openai",
+      "verified_at": "2026-01-01T00:00:00Z"
+    },
+    "expected_expired": "uncertain",
+    "expected_inside": "rejected_unbilled"
+  },
+  "outcome_classification": [
+    {
+      "error": {
+        "cause_code": "ECONNREFUSED",
+        "name": "APIConnectionError"
+      },
+      "expected": "not_dispatched",
+      "id": "pre_connect"
+    },
+    {
+      "error": {
+        "cause_code": "UND_ERR_CONNECT_TIMEOUT",
+        "name": "APIConnectionTimeoutError"
+      },
+      "expected": "not_dispatched",
+      "id": "connect_timeout"
+    },
+    {
+      "error": {
+        "name": "APITimeoutError"
+      },
+      "expected": "uncertain",
+      "id": "read_timeout"
+    },
+    {
+      "error": {
+        "name": "InternalServerError",
+        "status": 500
+      },
+      "expected": "uncertain",
+      "id": "http_500"
+    },
+    {
+      "error": {
+        "error_type": "invalid_request_error",
+        "name": "BadRequestError",
+        "status": 400
+      },
+      "expected": "uncertain",
+      "id": "http_400"
+    },
+    {
+      "error": {
+        "name": "Error"
+      },
+      "expected": "uncertain",
+      "id": "generic_error"
+    }
+  ]
+}

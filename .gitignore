@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+build/
+!/deploy/build/
+*.egg-info/
+.DS_Store
+
+# Local only: agent instructions and working notes
+CLAUDE.md
+*.local.md

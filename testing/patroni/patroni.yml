@@ -1,0 +1,28 @@
+# The rest comes from PATRONI_* environment variables: names, addresses and passwords.
+scope: usagegate-test
+restapi:
+  listen: 0.0.0.0:8008
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+      parameters:
+        max_connections: 200
+        wal_keep_size: 256MB
+        synchronous_commit: "on"
+        fsync: "on"
+  initdb:
+    - encoding: UTF8
+    - data-checksums
+postgresql:
+  listen: 0.0.0.0:5432
+  data_dir: /var/lib/patroni/data
+  bin_dir: /usr/lib/postgresql/17/bin
+  pg_hba:
+    - local all all trust
+    - host replication all all scram-sha-256
+    - host all all all scram-sha-256

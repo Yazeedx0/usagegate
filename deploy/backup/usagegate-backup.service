@@ -1,0 +1,11 @@
+[Unit]
+Description=UsageGate backup
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust --dir to the directory created by install.sh / usagegate init.
+ExecStart=%h/.local/bin/usagegate backup --dir /opt/usagegate --verify --create
+Nice=10
+IOSchedulingClass=idle

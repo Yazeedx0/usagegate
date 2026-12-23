@@ -1,0 +1,11 @@
+# Chat Completions caps output with `max_tokens` only; `max_completion_tokens` is ignored
+# (https://docs.bigmodel.cn/api-reference/模型-api/对话补全; same API as the pay-as-you-go endpoint, which was probed live 2026-10-24).
+# OpenAI Chat endpoint: POST https://open.bigmodel.cn/api/coding/paas/v4/chat/completions.
+# Coding Plan models currently available: glm-5.4, glm-5.3, glm-5.3-flash
+# (https://docs.bigmodel.cn/cn/coding-plan/overview, https://docs.bigmodel.cn/cn/coding-plan/faq, accessed 2026-12-12).
+name = "Zhipu AI Coding Plan"
+env = ["ZHIPU_API_KEY"]
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/zai-coding-plan/chat"
+doc = "https://docs.bigmodel.cn/cn/coding-plan/overview"
+api = "https://open.bigmodel.cn/api/coding/paas/v4"

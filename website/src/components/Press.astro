@@ -1,0 +1,23 @@
+---
+import { fitLine, setsByLetter, stretchLine } from '../scripts/fit';
+
+interface Props {
+  text: string;
+  /** Space available, in em. Server-side best guess; press.ts refits to real pixels. */
+  em: number;
+  /** The same guess for screens up to 820px, so phones are right before (and without) the script. */
+  phone?: number;
+  ramp?: number;
+  /** Optical trim, in em: open letters like E sit further from the bar than round ones. */
+  trim?: number;
+}
+const { text, em, phone = em, ramp = 85, trim = 0 } = Astro.props;
+const byLetter = setsByLetter(text);
+const fit = fitLine(text, em + trim, ramp);
+const small = fitLine(text, phone + trim, ramp);
+const whole = stretchLine(text, em);
+const tight = stretchLine(text, phone);
+---
+{byLetter
+  ? <span class="press" data-text={text} data-ramp={ramp} data-trim={trim} style={`--w:${fit.scale.toFixed(3)};--s:${small.scale.toFixed(3)}`}>{[...text].map((char, i) => <span style={`--w:${fit.widths[i]!.toFixed(1)}%;--s:${small.widths[i]!.toFixed(1)}%`}>{char}</span>)}</span>
+  : <span class="press whole" data-text={text}><span style={`--w:${whole.toFixed(3)};--s:${tight.toFixed(3)}`}>{text}</span></span>}

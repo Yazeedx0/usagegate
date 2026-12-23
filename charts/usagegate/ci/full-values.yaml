@@ -1,0 +1,46 @@
+secrets:
+  existingSecret: usagegate-secrets
+image:
+  repository: registry.example.test/usagegate
+  digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+imagePullSecrets:
+  - name: registry-credentials
+api:
+  autoscaling: {enabled: true}
+console:
+  enabled: true
+  ingress:
+    enabled: true
+    className: nginx
+    host: console.example.test
+    tlsSecretName: console-tls
+ingress:
+  enabled: true
+  className: nginx
+  host: usagegate.example.test
+  tlsSecretName: api-tls
+headlessInit:
+  enabled: true
+  config:
+    org_id: 33333333-3333-7333-8333-333333333333
+    org_name: Acme
+    admin_login: admin
+    project_name: Tutor
+    project_selector: '{"project":"tutor"}'
+    project_limit_nano: "10000000000"
+    root_limit_nano: "100000000000"
+  adminPasswordSecret:
+    name: usagegate-admin
+backup:
+  enabled: true
+  backupDsnSecretName: usagegate-backup
+networkPolicy:
+  enabled: true
+  database:
+    cidrs: ["10.20.0.0/16"]
+  ingressFrom:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: ingress-nginx}
+metrics:
+  serviceMonitor: {enabled: true}
+  prometheusRule: {enabled: true}

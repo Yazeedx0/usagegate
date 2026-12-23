@@ -1,0 +1,18 @@
+---
+import { Code } from 'astro:components';
+import { added, clean, mark, theme } from '../scripts/shiki-theme';
+
+interface Props { sources: { python?: string; typescript?: string; go?: string | null }; note?: Record<string, string> }
+const { sources, note = {} } = Astro.props;
+const langs = [['python', 'python'], ['typescript', 'typescript'], ['go', 'go']] as const;
+---
+{langs.map(([key, lang]) => {
+  const source = sources[key];
+  return (
+    <div class="dl sample" data-lang={key}>
+      {typeof source === 'string'
+        ? <Code code={clean(source)} lang={lang} theme={theme} transformers={[mark(added(source))]} />
+        : <p class="fine">{note[key] ?? 'Not available in this SDK.'}</p>}
+    </div>
+  );
+})}

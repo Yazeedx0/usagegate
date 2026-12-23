@@ -1,0 +1,19 @@
+{
+  "name": "usagegate",
+  "version": "0.1.0",
+  "description": "Zero-config UsageGate demo and self-hosting launcher",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "usagegate": "bin/usagegate.js"
+  },
+  "files": [
+    "bin",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

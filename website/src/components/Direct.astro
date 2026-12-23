@@ -1,0 +1,41 @@
+---
+import Jog from './Jog.astro';
+import Lines from './Lines.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+const { t } = speak(Astro.url);
+---
+<section class="sec direct" id="direct" style="--x:100%">
+  <Jog from="62%" to="100%" />
+  <div class="direct-head">
+    <h2><Lines key_="direct.title" widths={['w1', 'w2', 'w3']} /></h2>
+    <p>{t('direct.intro')}</p>
+  </div>
+
+  <div class="paths">
+    <div class="node app"><b>{t('direct.app')}</b><span>{t('direct.sdk')}</span></div>
+    <div class="road"><span>{t('direct.road')}</span></div>
+    <div class="node far"><b>OpenAI, Anthropic, Gemini</b><span>{t('direct.far')}</span></div>
+    <div class="lane-down"><span>{t('direct.lane')}</span></div>
+    <figure class="ask">
+      <figcaption>{t('direct.ask')}</figcaption>
+<pre tabindex="0" aria-label={t('direct.ask')}><code>POST /v1/admissions
+{`{
+  "reservation_id": "01a29a9a-d42e-7f33-8c1a-3b77aeb00f32",
+  "logical_call_id": "01a29a9a-d42e-7f33-8c1a-3b77aeb00f32",
+  "provider": "openai",
+  "api": "chat.completions",
+  "model": "gpt-4o-mini",
+  "tags": { "project": "ai-tutor" },
+  "bound_nano": 267500,
+  "bound_quality": "partial",
+  "lease_seconds": 600
+}`}</code></pre>
+    </figure>
+    <div class="ask-notes">
+      <p set:html={t('direct.no')} />
+      <p set:html={t('direct.silence')} />
+      <p set:html={t('direct.trade', { url: `${doc('docs/SDK_GUIDE.md')}#detecting-unmetered-calls` })} />
+    </div>
+  </div>
+</section>

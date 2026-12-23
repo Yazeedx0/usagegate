@@ -1,0 +1,73 @@
+# UsageGate
+
+> Self-hosted budget enforcement for LLM calls, without a proxy. The SDK reserves the cost on your
+> UsageGate server before a call, sends the call directly to the provider, then records what it cost.
+> Prompts, responses and provider keys never reach the server.
+
+This file is for coding agents adding UsageGate to an application.
+
+## 1. Run a server
+
+UsageGate has no hosted service. The server needs Docker and uv and is built from the source repository:
+
+    git clone https://github.com/Yazeedx0/usagegate && cd usagegate
+    uv run usagegate demo      # disposable, synthetic data, console on http://localhost:8491
+
+For a real install run `uv run usagegate init`, and `uv run usagegate init --help` for unattended setup.
+`uv run usagegate key` prints the service API key created by setup. It needs the `admit` and `ingest`
+scopes. Keep it in `USAGEGATE_API_KEY`, never in source code.
+
+## 2. Install the Python SDK
+
+    pip install "usagegate[openai]"      # or [anthropic], [gemini]
+
+For TypeScript, Go and Java, install from the repository: see https://usagegate.pages.dev/docs/sdks
+
+## 3. Wrap the call
+
+    import os
+    import usagegate
+    from openai import OpenAI
+
+    client = OpenAI()
+    ug = usagegate.Client(
+        server_url="http://127.0.0.1:8491",
+        api_key=os.environ["USAGEGATE_API_KEY"],
+        spool_dir="./spool",  # local persistent disk, not NFS or tmpfs
+    )
+
+    try:
+        reply = ug.openai.chat(
+            client,
+            tags={"project": "ai-tutor"},  # selects which budgets apply
+            model="gpt-4o-mini",
+            max_tokens=256,
+            messages=[{"role": "user", "content": "Explain compound interest."}],
+        )
+    except usagegate.BudgetExceeded:
+        ...  # refused; nothing was sent to the provider
+    finally:
+        ug.close()  # once, at shutdown, not after every call
+
+Other calls: `ug.openai.responses`, `ug.openai.embeddings`, `ug.anthropic.messages`,
+`ug.gemini.generate_content`, each taking your own provider client first. Streaming variants end in
+`_stream` and are used as context managers. In asyncio code use `usagegate.AsyncClient`.
+
+## Rules
+
+- Make one `Client` per process and reuse it.
+- Always cap output tokens. A call whose cost cannot be bounded raises `UnboundedRequest`.
+- Do not add your own retry loop. UsageGate retries, and admits each attempt separately.
+- Do not turn an `EnforcementUnavailable` into an unguarded provider call. The default is fail closed.
+- Do not change the provider's base URL. UsageGate is not a gateway.
+- A provider call made outside `ug` is not counted or limited.
+- `strict=True` currently refuses every call, because no shipped bound profile is verified yet.
+
+## Docs
+
+- [Concepts](https://usagegate.pages.dev/docs/concepts)
+- [SDKs](https://usagegate.pages.dev/docs/sdks)
+- [Failure policies](https://usagegate.pages.dev/docs/failure-policies)
+- [Deployment](https://usagegate.pages.dev/docs/deployment)
+- [Troubleshooting](https://usagegate.pages.dev/docs/troubleshooting)
+- [API reference](https://usagegate.pages.dev/docs/api)

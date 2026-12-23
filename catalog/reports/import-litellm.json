@@ -1,0 +1,466 @@
+{
+  "issue_counts": {
+    "duplicate_model": 22,
+    "unmapped_model": 53
+  },
+  "issues": [
+    {
+      "code": "duplicate_model",
+      "detail": "'gemini-3.1-flash-lite-preview' and 'gemini-3.1-flash-lite' resolve here with different prices; kept 'gemini-3.1-flash-lite'",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'ft:gpt-3.5-turbo-0125' and 'ft:gpt-3.5-turbo' resolve here with different prices; kept 'ft:gpt-3.5-turbo'",
+      "model": "ft:gpt-3.5-turbo-",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'ft:gpt-3.5-turbo-0613' and 'ft:gpt-3.5-turbo' resolve here with different prices; kept 'ft:gpt-3.5-turbo'",
+      "model": "ft:gpt-3.5-turbo-",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'ft:gpt-3.5-turbo-1106' and 'ft:gpt-3.5-turbo' resolve here with different prices; kept 'ft:gpt-3.5-turbo'",
+      "model": "ft:gpt-3.5-turbo-",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'ft:gpt-4o-2024-11-20' and 'ft:gpt-4o-2024-08-06' resolve here with different prices; kept 'ft:gpt-4o-2024-08-06'",
+      "model": "ft:gpt-4o",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-3.5-turbo-0125' and 'gpt-3.5-turbo' resolve here with different prices; kept 'gpt-3.5-turbo'",
+      "model": "gpt-3.5-turbo",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-4-0613' and 'ft:gpt-4-0613' resolve here with different prices; kept 'ft:gpt-4-0613'",
+      "model": "gpt-4",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-4-turbo-2024-04-09' and 'gpt-4-1106-preview' resolve here with different prices; kept 'gpt-4-1106-preview'",
+      "model": "gpt-4-turbo",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-4o-mini-search-preview' and 'gpt-4o-mini' resolve here with different prices; kept 'gpt-4o-mini'",
+      "model": "gpt-4o-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-4o-mini-search-preview-2025-03-11' and 'gpt-4o-mini' resolve here with different prices; kept 'gpt-4o-mini'",
+      "model": "gpt-4o-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5-chat' and 'gpt-5' resolve here with different prices; kept 'gpt-5'",
+      "model": "gpt-5",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5-chat-latest' and 'gpt-5' resolve here with different prices; kept 'gpt-5'",
+      "model": "gpt-5",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5-codex' and 'gpt-5' resolve here with different prices; kept 'gpt-5'",
+      "model": "gpt-5",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5.1-chat-latest' and 'gpt-5.1' resolve here with different prices; kept 'gpt-5.1'",
+      "model": "gpt-5.1",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5.1-codex' and 'gpt-5.1' resolve here with different prices; kept 'gpt-5.1'",
+      "model": "gpt-5.1",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5.1-codex-max' and 'gpt-5.1' resolve here with different prices; kept 'gpt-5.1'",
+      "model": "gpt-5.1",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5.2-chat-latest' and 'gpt-5.2' resolve here with different prices; kept 'gpt-5.2'",
+      "model": "gpt-5.2",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-5.2-codex' and 'gpt-5.2' resolve here with different prices; kept 'gpt-5.2'",
+      "model": "gpt-5.2",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-image-2-2026-04-21' and 'gpt-image-2' resolve here with different prices; kept 'gpt-image-2'",
+      "model": "gpt-image-2",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-image-2.5-flare-2026-09-08' and 'gpt-image-2.5-flare' resolve here with different prices; kept 'gpt-image-2.5-flare'",
+      "model": "gpt-image-2.5-flare",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-image-2.5-sunburst-2026-09-08' and 'gpt-image-2.5-sunburst' resolve here with different prices; kept 'gpt-image-2.5-sunburst'",
+      "model": "gpt-image-2.5-sunburst",
+      "provider": "openai"
+    },
+    {
+      "code": "duplicate_model",
+      "detail": "'text-embedding-ada-002-v2' and 'text-embedding-ada-002' resolve here with different prices; kept 'text-embedding-ada-002'",
+      "model": "text-embedding-ada-002",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "claude-mythos-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "claude-mythos-5-1",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "claude-mythos-preview",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "deep-research-max-preview-04-2026",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "deep-research-preview-04-2026",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "deep-research-pro-preview-12-2025",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-2.5-computer-use-preview-10-2025",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-4-helium-eap",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-4-live-translate",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-exp-1114",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-exp-1206",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-exp-1206",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-gemma-2-27b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-gemma-2-9b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-helium",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-live-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-live-duplex-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-nano-banana-3",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-transcribe-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-transcribe-live-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemma-3-27b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemma-4-26b-a4b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemma-4-31b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "learnlm-1.5-pro-experimental",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-3-clip-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-3-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-3.5",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-3.5-clip-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-3.5-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-4",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "lyria-realtime-exp",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "nano-banana-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "daybreak-blue-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "daybreak-red-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "ft:gpt-4.1-2025-04-14",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "ft:gpt-4.1-mini-2025-04-14",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "ft:gpt-4.1-nano-2025-04-14",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "ft:o4-mini-2025-04-16",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-4o-mini-transcribe-2025-03-20",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-4o-mini-transcribe-2025-12-15",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-4o-mini-tts-2025-03-20",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-4o-mini-tts-2025-12-15",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-5-search-api-2025-10-14",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-6-luna-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-6.1-terra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-6.3-astra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-daybreak-blue-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-daybreak-red-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-image-2.6-flare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-image-2.6-sunburst",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "omni-moderation-2024-09-26",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "omni-moderation-csam-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "omni-moderation-latest",
+      "provider": "openai"
+    }
+  ],
+  "models_imported": {
+    "anthropic": 16,
+    "google": 42,
+    "openai": 87
+  },
+  "revision": "35cdf1251fd25a6d40a9da1f7651eae14fdc390e",
+  "rules": 1515,
+  "source_id": "litellm"
+}

@@ -1,0 +1,104 @@
+rule_files:
+  - usagegate.rules.yml
+evaluation_interval: 1m
+tests:
+  - name: scrape target down
+    interval: 1m
+    input_series:
+      - series: 'up{job="usagegate", instance="api:8000"}'
+        values: '1 1 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: UsageGateTargetDown
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: UsageGateTargetDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: usagegate, instance: "api:8000"}
+            exp_annotations:
+              summary: "A UsageGate process cannot be scraped"
+              description: "api:8000 has not answered /metrics for 2 minutes. Admissions fail closed while the API is down; settlement waits while the worker is down."
+
+  - name: admission errors fire only after five minutes of errors
+    interval: 1m
+    input_series:
+      - series: 'usagegate_admissions_total{decision="error"}'
+        values: '0+1x20'
+      - series: 'usagegate_admissions_total{decision="admitted"}'
+        values: '0+10x20'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: UsageGateAdmissionErrors
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: UsageGateAdmissionErrors
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Admissions are ending in errors"
+              description: "Errors are not budget denials: the decision could not be made. Check the API logs and database health."
+
+  - name: denials alone are not errors
+    interval: 1m
+    input_series:
+      - series: 'usagegate_admissions_total{decision="denied"}'
+        values: '0+100x30'
+      - series: 'usagegate_admissions_total{decision="admitted"}'
+        values: '0+1x30'
+      - series: 'usagegate_admissions_total{decision="error"}'
+        values: '0x30'
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: UsageGateAdmissionErrors
+        exp_alerts: []
+      - eval_time: 25m
+        alertname: UsageGateHighDenialRatio
+        exp_alerts:
+          - exp_labels: {severity: info}
+            exp_annotations:
+              summary: "More than half of the admissions are denied"
+              description: "A budget is probably exhausted. Denials are the product working as designed; this alert tells the owner."
+    promql_expr_test:
+      - expr: usagegate:admissions_denied:ratio5m
+        eval_time: 25m
+        exp_samples:
+          - labels: '{__name__="usagegate:admissions_denied:ratio5m"}'
+            value: 0.9900990099009901
+
+  - name: two versions at once
+    interval: 1m
+    input_series:
+      - series: 'usagegate_build_info{version="0.1.0", instance="a"}'
+        values: '1x40'
+      - series: 'usagegate_build_info{version="0.2.0", instance="b"}'
+        values: '1x40'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: UsageGateMixedVersions
+        exp_alerts: []
+      - eval_time: 35m
+        alertname: UsageGateMixedVersions
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "More than one UsageGate version has been running for 30 minutes"
+              description: "A rolling upgrade should finish sooner. An old image against a newer schema fails readiness and receives no traffic."
+
+  - name: a worker without progress for more than ten minutes
+    interval: 1m
+    input_series:
+      - series: 'usagegate_worker_progress_timestamp_seconds{worker="settlement"}'
+        values: '0 60 120 120x20'
+      - series: 'usagegate_worker_progress_timestamp_seconds{worker="operations"}'
+        values: '0+60x25'
+    alert_rule_test:
+      - eval_time: 11m
+        alertname: UsageGateWorkerStalled
+        exp_alerts: []
+      - eval_time: 16m
+        alertname: UsageGateWorkerStalled
+        exp_alerts:
+          - exp_labels: {severity: critical, worker: settlement}
+            exp_annotations:
+              summary: "The settlement worker makes no progress"
+              description: "No pass has succeeded for 10 minutes. Reported usage is kept but not settled, so holds stay in place and budgets free up late. Check the worker log and the database."

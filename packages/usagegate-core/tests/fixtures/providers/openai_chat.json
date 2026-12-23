@@ -1,0 +1,54 @@
+{
+  "expected": {
+    "attributes": {
+      "service_tier": "default"
+    },
+    "confirmed": {
+      "input.audio": 0,
+      "input.cache_read.text": 1024,
+      "input.cache_write.text": 512,
+      "input.image": 0,
+      "input.text": 470,
+      "output.audio": 0,
+      "output.reasoning": 192,
+      "output.text": 108
+    },
+    "status": "complete"
+  },
+  "payload": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "[sanitized]",
+          "refusal": null,
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1797600000,
+    "id": "chatcmpl-fixture",
+    "model": "gpt-5.6-2026-11-01",
+    "object": "chat.completion",
+    "service_tier": "default",
+    "usage": {
+      "completion_tokens": 300,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 192,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens": 2006,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 512,
+        "cached_tokens": 1024,
+        "image_tokens": 0
+      },
+      "total_tokens": 2306
+    }
+  }
+}

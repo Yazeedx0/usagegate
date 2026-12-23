@@ -1,0 +1,27 @@
+# Same pipelines as collector.yaml with the debug exporter only: nothing is sent anywhere.
+# Use it to check what the collector reads before you point it at a backend.
+receivers:
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: usagegate
+          scrape_interval: 15s
+          static_configs:
+            - targets: ["${env:USAGEGATE_API_TARGET}"]
+
+processors:
+  batch: {}
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    metrics:
+      receivers: [prometheus]
+      processors: [batch]
+      exporters: [debug]
+  telemetry:
+    metrics:
+      level: none

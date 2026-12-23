@@ -1,0 +1,137 @@
+# Production stack using an existing/external PostgreSQL database (no bundled db container).
+# Usage: docker compose -f compose.external-db.yaml up -d
+# Provide USAGEGATE_DATABASE_URL / USAGEGATE_LISTEN_DATABASE_URL / USAGEGATE_OWNER_DSN.
+# SSL: include `?sslmode=require` (or verify-full with sslrootcert) in the DSNs.
+# PgBouncer transaction pooling: point USAGEGATE_DATABASE_URL at PgBouncer, keep
+# USAGEGATE_LISTEN_DATABASE_URL direct to PostgreSQL and set USAGEGATE_PGBOUNCER=1.
+name: usagegate
+x-app: &app
+  image: ${USAGEGATE_IMAGE:-usagegate:local}
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  stop_grace_period: 30s
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m,mode=1777
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 1024
+  # Optional CPU pinning, for example USAGEGATE_CPUSET=0-2 on a shared host. Empty = no pinning.
+  cpuset: ${USAGEGATE_CPUSET:-}
+  volumes:
+    - usagegate-data:/data
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+x-app-env: &app-env
+  USAGEGATE_ENV: ${USAGEGATE_ENV:-production}
+  USAGEGATE_DATABASE_URL: ${USAGEGATE_DATABASE_URL:?set external application DSN}
+  USAGEGATE_LISTEN_DATABASE_URL: ${USAGEGATE_LISTEN_DATABASE_URL:?set direct listen DSN}
+  USAGEGATE_API_KEY_PEPPER: ${USAGEGATE_API_KEY_PEPPER:?set USAGEGATE_API_KEY_PEPPER}
+  USAGEGATE_PGBOUNCER: ${USAGEGATE_PGBOUNCER:-}
+  USAGEGATE_POOL_MIN_SIZE: ${USAGEGATE_POOL_MIN_SIZE:-2}
+  USAGEGATE_POOL_MAX_SIZE: ${USAGEGATE_POOL_MAX_SIZE:-20}
+  USAGEGATE_FRONTEND_ORIGINS: ${USAGEGATE_FRONTEND_ORIGINS:-}
+  USAGEGATE_FRONTEND_DIST: /srv/frontend/dist
+  USAGEGATE_DASHBOARD: ${USAGEGATE_DASHBOARD:-true}
+  USAGEGATE_METRICS: ${USAGEGATE_METRICS:-false}
+services:
+  migrate:
+    <<: *app
+    restart: "no"
+    healthcheck:
+      disable: true
+    command: ["usagegate-role"]
+    environment:
+      <<: *app-env
+      USAGEGATE_ROLE: migrate
+      USAGEGATE_OWNER_DSN: ${USAGEGATE_OWNER_DSN:?set owner DSN for migrations}
+      USAGEGATE_ADMIN_DSN: ${USAGEGATE_EXTERNAL_ADMIN_DSN:-}
+      USAGEGATE_OWNER_PASSWORD: ${USAGEGATE_OWNER_PASSWORD:-}
+      USAGEGATE_APP_PASSWORD: ${USAGEGATE_APP_PASSWORD:-}
+
+  api:
+    <<: *app
+    environment:
+      <<: *app-env
+      USAGEGATE_ROLE: api
+      USAGEGATE_BOOTSTRAP_TOKEN: ${USAGEGATE_BOOTSTRAP_TOKEN:-}
+      USAGEGATE_PLANNERS: ${USAGEGATE_PLANNERS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${USAGEGATE_BIND:-127.0.0.1}:${USAGEGATE_PORT:-8491}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+
+  worker:
+    <<: *app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+    command: ["usagegate-role"]
+    environment:
+      <<: *app-env
+      USAGEGATE_ROLE: worker
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  operations:
+    <<: *app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+    command: ["usagegate-role"]
+    environment:
+      <<: *app-env
+      USAGEGATE_ROLE: operations
+      USAGEGATE_IMPORT_ROOT: ${USAGEGATE_IMPORT_ROOT:-/run/imports}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  init:
+    <<: *app
+    profiles: ["headless"]
+    restart: "no"
+    healthcheck:
+      disable: true
+    command: ["usagegate-role"]
+    environment:
+      <<: *app-env
+      USAGEGATE_ROLE: init
+      USAGEGATE_OWNER_DSN: ${USAGEGATE_OWNER_DSN:?set owner DSN for migrations}
+      USAGEGATE_HEADLESS_CONFIG: ${USAGEGATE_HEADLESS_CONFIG:-}
+      USAGEGATE_HEADLESS_ORG_ID: ${USAGEGATE_HEADLESS_ORG_ID:-}
+      USAGEGATE_HEADLESS_ORG_NAME: ${USAGEGATE_HEADLESS_ORG_NAME:-}
+      USAGEGATE_HEADLESS_ADMIN_LOGIN: ${USAGEGATE_HEADLESS_ADMIN_LOGIN:-}
+      USAGEGATE_HEADLESS_ADMIN_PASSWORD: ${USAGEGATE_HEADLESS_ADMIN_PASSWORD:-}
+      USAGEGATE_HEADLESS_PROJECT_ID: ${USAGEGATE_HEADLESS_PROJECT_ID:-}
+      USAGEGATE_HEADLESS_PROJECT_NAME: ${USAGEGATE_HEADLESS_PROJECT_NAME:-}
+      USAGEGATE_HEADLESS_PROJECT_SELECTOR: ${USAGEGATE_HEADLESS_PROJECT_SELECTOR:-}
+      USAGEGATE_HEADLESS_PROJECT_LIMIT_NANO: ${USAGEGATE_HEADLESS_PROJECT_LIMIT_NANO:-}
+      USAGEGATE_HEADLESS_ROOT_LIMIT_NANO: ${USAGEGATE_HEADLESS_ROOT_LIMIT_NANO:-}
+      USAGEGATE_HEADLESS_WINDOW: ${USAGEGATE_HEADLESS_WINDOW:-month}
+      USAGEGATE_HEADLESS_SERVICE_KEY_FILE: /data/initial-api-key
+      USAGEGATE_HEADLESS_SERVICE_KEY_SCOPES: ${USAGEGATE_HEADLESS_SERVICE_KEY_SCOPES:-admit,ingest,read}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  usagegate-data: {}

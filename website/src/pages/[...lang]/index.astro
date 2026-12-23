@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import Hero from '../../components/Hero.astro';
+import Race from '../../components/Race.astro';
+import Plug from '../../components/Plug.astro';
+import Direct from '../../components/Direct.astro';
+import Integrate from '../../components/Integrate.astro';
+import Tightest from '../../components/Tightest.astro';
+import Ledger from '../../components/Ledger.astro';
+import Console from '../../components/Console.astro';
+import Measured from '../../components/Measured.astro';
+import Run from '../../components/Run.astro';
+import Foot from '../../components/Foot.astro';
+import { LANGUAGES } from '../../i18n';
+
+export const getStaticPaths = () => Object.keys(LANGUAGES).map((code) => ({ params: { lang: code === 'en' ? undefined : code } }));
+---
+<Page home>
+  <Hero />
+  <Race />
+  <Direct />
+  <Integrate />
+  <Tightest />
+  <Plug />
+  <Ledger />
+  <Console />
+  <Measured />
+  <Run />
+  <Foot slot="footer" />
+</Page>

@@ -1,0 +1,1325 @@
+{
+  "cases": [
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 64,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_plain",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 64,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": null,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_no_cap",
+      "provider": "openai",
+      "request": {
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 1,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 19,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_utf8",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 1,
+        "messages": [
+          {
+            "content": "\u0645\u0631\u062d\u0628\u0627 \ud83d\udc4b",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 3,
+        "messages": 1,
+        "output_cap": 32,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "flex"
+        },
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_newer_cap_wins",
+      "provider": "openai",
+      "request": {
+        "max_completion_tokens": 32,
+        "max_tokens": 64,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "m",
+        "n": 3,
+        "service_tier": "flex"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 8,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 278,
+        "token_ids": 0,
+        "tools": 2,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_tools_and_schema",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 8,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "m",
+        "response_format": {
+          "type": "json_object"
+        },
+        "tools": [
+          {
+            "function": {
+              "name": "weather",
+              "parameters": {
+                "properties": {
+                  "citt\u00e0": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "name": "weather",
+              "parameters": {
+                "properties": {
+                  "citt\u00e0": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "function"
+          }
+        ]
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 8,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 53,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_tool_round_trip",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 8,
+        "messages": [
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"city\":\"Amman\"}",
+                  "name": "weather"
+                },
+                "id": "c1",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "sunny",
+            "role": "tool",
+            "tool_call_id": "c1"
+          }
+        ],
+        "model": "m"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 8,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 45,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_arguments_given_as_an_object",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": {
+                    "city": "Amman",
+                    "days": [
+                      1,
+                      2
+                    ]
+                  },
+                  "name": "weather"
+                }
+              }
+            ]
+          }
+        ],
+        "model": "m"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 8,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 35,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "multimodal_input"
+        ],
+        "v": 1
+      },
+      "id": "chat_images",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 8,
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "what",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": "http://x/y.png"
+                },
+                "type": "image_url"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "model": "m"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 8,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "audio_output",
+          "cache_pricing",
+          "predicted_output",
+          "server_tools"
+        ],
+        "v": 1
+      },
+      "id": "chat_every_unbounded_option",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 8,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "modalities": [
+          "text",
+          "audio"
+        ],
+        "model": "m",
+        "prediction": {
+          "content": "x",
+          "type": "content"
+        },
+        "prompt_cache_options": {
+          "ttl": "3h"
+        },
+        "web_search_options": {}
+      }
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "cache_writes": [
+          "12h"
+        ],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 8,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "chat_cache_retention",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 8,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "m",
+        "prompt_cache_options": {
+          "ttl": "12h"
+        }
+      }
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 16,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 13,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "responses_text",
+      "provider": "openai",
+      "request": {
+        "input": "hello",
+        "instructions": "be brief",
+        "max_output_tokens": 16,
+        "model": "m"
+      }
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 16,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 66,
+        "token_ids": 0,
+        "tools": 2,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "responses_own_tools_only",
+      "provider": "openai",
+      "request": {
+        "input": "hello",
+        "max_output_tokens": 16,
+        "model": "m",
+        "tools": [
+          {
+            "name": "f",
+            "type": "function"
+          },
+          {
+            "name": "g",
+            "type": "custom"
+          }
+        ]
+      }
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 16,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 28,
+        "token_ids": 0,
+        "tools": 1,
+        "unsupported": [
+          "server_tools"
+        ],
+        "v": 1
+      },
+      "id": "responses_hosted_tool",
+      "provider": "openai",
+      "request": {
+        "input": "hello",
+        "max_output_tokens": 16,
+        "model": "m",
+        "tools": [
+          {
+            "type": "web_search"
+          }
+        ]
+      }
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 16,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 24,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "reasoning_replay",
+          "server_context"
+        ],
+        "v": 1
+      },
+      "id": "responses_hidden_context",
+      "provider": "openai",
+      "request": {
+        "input": [
+          {
+            "id": "r1",
+            "type": "reasoning"
+          },
+          {
+            "content": "hi",
+            "role": "user",
+            "type": "message"
+          }
+        ],
+        "max_output_tokens": 16,
+        "model": "m",
+        "previous_response_id": "resp_1"
+      }
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": null,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 31,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "responses_text_format",
+      "provider": "openai",
+      "request": {
+        "input": "hello",
+        "model": "m",
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        }
+      }
+    },
+    {
+      "api": "embeddings",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 0,
+        "protocol": "openai",
+        "reasoning_disabled": true,
+        "requested": {},
+        "text_bytes": 10,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "embeddings_strings",
+      "provider": "openai",
+      "request": {
+        "input": [
+          "hello",
+          "world"
+        ],
+        "model": "e"
+      }
+    },
+    {
+      "api": "embeddings",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 0,
+        "output_cap": 0,
+        "protocol": "openai",
+        "reasoning_disabled": true,
+        "requested": {},
+        "text_bytes": 0,
+        "token_ids": 3,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "embeddings_token_ids",
+      "provider": "openai",
+      "request": {
+        "input": [
+          1,
+          2,
+          3
+        ],
+        "model": "e"
+      }
+    },
+    {
+      "api": "embeddings",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 0,
+        "output_cap": 0,
+        "protocol": "openai",
+        "reasoning_disabled": true,
+        "requested": {},
+        "text_bytes": 0,
+        "token_ids": 4,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "embeddings_token_arrays",
+      "provider": "openai",
+      "request": {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "model": "e"
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "messages_plain",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c"
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [
+          "5m",
+          "1h"
+        ],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 32,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "messages_system_and_cache",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c",
+        "system": [
+          {
+            "cache_control": {
+              "ttl": "1h",
+              "type": "ephemeral"
+            },
+            "text": "be brief",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {
+          "inference_geo": "us",
+          "service_tier": "auto",
+          "speed": "fast"
+        },
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "messages_price_parameters",
+      "provider": "anthropic",
+      "request": {
+        "inference_geo": "us",
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c",
+        "service_tier": "auto",
+        "speed": "fast"
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 150,
+        "token_ids": 0,
+        "tools": 1,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "messages_tool_use",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": [
+              {
+                "id": "t1",
+                "input": {
+                  "city": "Amman",
+                  "days": [
+                    1,
+                    2
+                  ]
+                },
+                "name": "weather",
+                "type": "tool_use"
+              }
+            ],
+            "role": "assistant"
+          }
+        ],
+        "model": "c",
+        "tools": [
+          {
+            "input_schema": {
+              "properties": {
+                "citt\u00e0": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "name": "weather"
+          }
+        ]
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 65,
+        "token_ids": 0,
+        "tools": 1,
+        "unsupported": [
+          "multimodal_input",
+          "server_tools"
+        ],
+        "v": 1
+      },
+      "id": "messages_server_tool_and_document",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": [
+              {
+                "title": "t",
+                "type": "document"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "model": "c",
+        "tools": [
+          {
+            "name": "web_search",
+            "type": "web_search_20250305"
+          }
+        ]
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "server_context"
+        ],
+        "v": 1
+      },
+      "id": "messages_compaction_at_a_threshold",
+      "provider": "anthropic",
+      "request": {
+        "context_management": {
+          "edits": [
+            {
+              "type": "clear_tool_uses_20250919"
+            },
+            {
+              "type": "compact_20260112"
+            }
+          ]
+        },
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c"
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "messages_context_edits_only_remove",
+      "provider": "anthropic",
+      "request": {
+        "context_management": {
+          "edits": [
+            {
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c"
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 61,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "server_context"
+        ],
+        "v": 1
+      },
+      "id": "messages_compaction_on_demand",
+      "provider": "anthropic",
+      "request": {
+        "compaction": {
+          "instructions": "keep the names",
+          "type": "summarize"
+        },
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c"
+      }
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 100,
+        "protocol": "anthropic",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "server_context"
+        ],
+        "v": 1
+      },
+      "id": "messages_fallback_to_another_model",
+      "provider": "anthropic",
+      "request": {
+        "fallbacks": [
+          {
+            "max_tokens": 9000,
+            "model": "d"
+          }
+        ],
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "c"
+      }
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "cache_writes": [],
+        "choices": 2,
+        "messages": 1,
+        "output_cap": 64,
+        "protocol": "google",
+        "reasoning_disabled": true,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "gemini_rest_spelling",
+      "provider": "google",
+      "request": {
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "hello"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "generationConfig": {
+          "candidateCount": 2,
+          "maxOutputTokens": 64,
+          "thinkingConfig": {
+            "thinkingBudget": 0
+          }
+        },
+        "model": "g"
+      }
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 64,
+        "protocol": "google",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 67,
+        "token_ids": 0,
+        "tools": 2,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "gemini_config",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64,
+          "systemInstruction": "be brief",
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "a"
+                },
+                {
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "contents": "hello",
+        "model": "g"
+      }
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": null,
+        "protocol": "google",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 38,
+        "token_ids": 0,
+        "tools": 1,
+        "unsupported": [
+          "cache_storage",
+          "multimodal_input",
+          "server_tools"
+        ],
+        "v": 1
+      },
+      "id": "gemini_everything_unbounded",
+      "provider": "google",
+      "request": {
+        "config": {
+          "cachedContent": "cachedContents/1",
+          "tools": [
+            {
+              "googleSearch": {}
+            }
+          ]
+        },
+        "contents": [
+          {
+            "parts": [
+              {
+                "inlineData": {
+                  "data": "QUJD",
+                  "mimeType": "image/png"
+                }
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "model": "g"
+      }
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 64,
+        "protocol": "google",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 5,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "audio_output"
+        ],
+        "v": 1
+      },
+      "id": "gemini_other_output_than_text",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64,
+          "responseModalities": [
+            "TEXT",
+            "IMAGE"
+          ]
+        },
+        "contents": "hello",
+        "model": "g"
+      }
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 64,
+        "protocol": "google",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 5,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "id": "gemini_text_output",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64,
+          "responseModalities": [
+            "TEXT"
+          ]
+        },
+        "contents": "hello",
+        "model": "g"
+      }
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 2,
+        "output_cap": 64,
+        "protocol": "google",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "priority"
+        },
+        "text_bytes": 13,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "cache_storage",
+          "server_context"
+        ],
+        "v": 1
+      },
+      "id": "gemini_rest_settings_beside_config",
+      "provider": "google",
+      "request": {
+        "cachedContent": "cachedContents/1",
+        "contents": "hello",
+        "continuationToken": "t",
+        "generationConfig": {
+          "maxOutputTokens": 64
+        },
+        "model": "g",
+        "serviceTier": "priority",
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "be brief"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 4,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 32,
+        "token_ids": 0,
+        "tools": 1,
+        "unsupported": [
+          "server_tools"
+        ],
+        "v": 1
+      },
+      "id": "responses_type_is_not_text",
+      "provider": "openai",
+      "request": {
+        "input": [
+          {
+            "content": "hello",
+            "type": [
+              "reasoning"
+            ]
+          }
+        ],
+        "max_output_tokens": 4,
+        "model": "m",
+        "tools": [
+          {
+            "type": {
+              "a": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "api": "chat.completions",
+      "id": "no_model",
+      "provider": "openai",
+      "request": {
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ]
+      }
+    },
+    {
+      "api": "chat.completions",
+      "id": "negative_cap",
+      "provider": "openai",
+      "request": {
+        "max_tokens": -1,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "m"
+      }
+    },
+    {
+      "api": "messages",
+      "id": "messages_not_a_list",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 1,
+        "messages": 7,
+        "model": "c"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "id": "tier_is_not_an_identifier",
+      "provider": "openai",
+      "request": {
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "m",
+        "service_tier": "a secret, with text"
+      }
+    },
+    {
+      "api": "embeddings",
+      "id": "embedding_of_objects",
+      "provider": "openai",
+      "request": {
+        "input": [
+          {
+            "a": 1
+          }
+        ],
+        "model": "e"
+      }
+    }
+  ],
+  "format": "usagegate.conformance.measurements/1"
+}

@@ -1,0 +1,877 @@
+{
+  "benchmark": "B4 with Patroni",
+  "at": "2026-12-22T15:24:34.466348+00:00",
+  "environment": {
+    "machine": "arm64",
+    "system": "Darwin 27.3.0",
+    "python": "3.14.11",
+    "patroni": "patroni 4.1.6",
+    "etcd": "quay.io/coreos/etcd:v3.5.21",
+    "docker": "29.10.1"
+  },
+  "config": {
+    "rounds": 5,
+    "rate": 200.0,
+    "workers": 32,
+    "before": 3.0,
+    "after": 1.0,
+    "unfenced": 10.0,
+    "commit_timeout": 2.0,
+    "ttl": 20,
+    "loop_wait": 5,
+    "retry_timeout": 5,
+    "modes": [
+      "sync",
+      "async"
+    ],
+    "scenarios": [
+      "kill",
+      "partition",
+      "frozen"
+    ]
+  },
+  "summary": {
+    "async/frozen": {
+      "rounds": 5,
+      "acknowledged": 33200,
+      "lost_acknowledged": 10965,
+      "lost_per_round": [
+        1876,
+        2758,
+        1853,
+        2599,
+        1879
+      ],
+      "lost_from_isolated_primary": 10965,
+      "overshoot_nano": 0,
+      "D_nano_per_round": [
+        562800000,
+        827400000,
+        555900000,
+        0,
+        563700000
+      ],
+      "D_usd_total": 2.5098,
+      "failover_loss_flagged": 8366,
+      "flagged_but_not_lost": 0,
+      "lost_but_not_flagged": 2599,
+      "unresolved_requests": 0,
+      "pause_s": {
+        "p50": 0.09013820900008795,
+        "p99": 0.3155137499998091,
+        "max": 0.3155137499998091
+      },
+      "promotion_s_p50": 20.48494487500011
+    },
+    "async/kill": {
+      "rounds": 5,
+      "acknowledged": 4000,
+      "lost_acknowledged": 0,
+      "lost_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost_from_isolated_primary": 0,
+      "overshoot_nano": 0,
+      "D_nano_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "D_usd_total": 0.0,
+      "failover_loss_flagged": 0,
+      "flagged_but_not_lost": 0,
+      "lost_but_not_flagged": 0,
+      "unresolved_requests": 0,
+      "pause_s": {
+        "p50": 29.192861167000046,
+        "p99": 29.724367250000114,
+        "max": 29.724367250000114
+      },
+      "promotion_s_p50": 19.307169666999926
+    },
+    "async/partition": {
+      "rounds": 5,
+      "acknowledged": 5241,
+      "lost_acknowledged": 1241,
+      "lost_per_round": [
+        247,
+        249,
+        248,
+        250,
+        247
+      ],
+      "lost_from_isolated_primary": 1241,
+      "overshoot_nano": 1241000000,
+      "D_nano_per_round": [
+        74100000,
+        74700000,
+        74400000,
+        75000000,
+        74100000
+      ],
+      "D_usd_total": 0.3723,
+      "failover_loss_flagged": 1241,
+      "flagged_but_not_lost": 0,
+      "lost_but_not_flagged": 0,
+      "unresolved_requests": 0,
+      "pause_s": {
+        "p50": 19.141736332999926,
+        "p99": 20.1839422500002,
+        "max": 20.1839422500002
+      },
+      "promotion_s_p50": 17.511177000000316
+    },
+    "sync/frozen": {
+      "rounds": 5,
+      "acknowledged": 22529,
+      "lost_acknowledged": 0,
+      "lost_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost_from_isolated_primary": 0,
+      "overshoot_nano": 0,
+      "D_nano_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "D_usd_total": 0.0,
+      "failover_loss_flagged": 0,
+      "flagged_but_not_lost": 0,
+      "lost_but_not_flagged": 0,
+      "unresolved_requests": 0,
+      "pause_s": {
+        "p50": 11.073295832999975,
+        "p99": 11.12275958400005,
+        "max": 11.12275958400005
+      },
+      "promotion_s_p50": 18.553745832999994
+    },
+    "sync/kill": {
+      "rounds": 5,
+      "acknowledged": 4000,
+      "lost_acknowledged": 0,
+      "lost_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost_from_isolated_primary": 0,
+      "overshoot_nano": 0,
+      "D_nano_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "D_usd_total": 0.0,
+      "failover_loss_flagged": 0,
+      "flagged_but_not_lost": 0,
+      "lost_but_not_flagged": 0,
+      "unresolved_requests": 0,
+      "pause_s": {
+        "p50": 28.88597645799996,
+        "p99": 29.172499875000085,
+        "max": 29.172499875000085
+      },
+      "promotion_s_p50": 17.911333707999802
+    },
+    "sync/partition": {
+      "rounds": 5,
+      "acknowledged": 4000,
+      "lost_acknowledged": 0,
+      "lost_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lost_from_isolated_primary": 0,
+      "overshoot_nano": 0,
+      "D_nano_per_round": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "D_usd_total": 0.0,
+      "failover_loss_flagged": 0,
+      "flagged_but_not_lost": 0,
+      "lost_but_not_flagged": 0,
+      "unresolved_requests": 0,
+      "pause_s": {
+        "p50": 19.064179333000084,
+        "p99": 20.95811479100007,
+        "max": 20.95811479100007
+      },
+      "promotion_s_p50": 18.623101833999954
+    }
+  },
+  "rounds": [
+    {
+      "mode": "sync",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 29.172499875000085,
+      "promotion_s": 19.605394083999954,
+      "rebuild_s": 13.23192920800011,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "failover": 15,
+        "outcome_unknown": 1
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 28.88597645799996,
+      "promotion_s": 17.29271470799995,
+      "rebuild_s": 15.263655334000077,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "failover": 15,
+        "outcome_unknown": 1
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 28.525509416999967,
+      "promotion_s": 18.35485349999999,
+      "rebuild_s": 15.199043875000143,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 15
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 29.161435457999914,
+      "promotion_s": 17.56197870899996,
+      "rebuild_s": 15.344207124999912,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 15
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 28.705803915999923,
+      "promotion_s": 17.911333707999802,
+      "rebuild_s": 14.489002333000144,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "failover": 15,
+        "outcome_unknown": 1
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "partition",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 20.95811479100007,
+      "promotion_s": 19.37777633299993,
+      "rebuild_s": 10.075475459000018,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "unavailable": 28,
+        "failover": 9,
+        "commit_unconfirmed": 4
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "partition",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 19.064179333000084,
+      "promotion_s": 18.623101833999954,
+      "rebuild_s": 11.46045499999991,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "unavailable": 28,
+        "failover": 8,
+        "commit_unconfirmed": 4
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "partition",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 18.2440515830001,
+      "promotion_s": 16.599583292000034,
+      "rebuild_s": 13.357307917000071,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 244,
+        "commit_unconfirmed": 3,
+        "outcome_unknown": 2,
+        "failover": 27
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "partition",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 20.824452916999917,
+      "promotion_s": 19.872469124999952,
+      "rebuild_s": 10.192374749999999,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "unavailable": 28,
+        "failover": 9,
+        "commit_unconfirmed": 4
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "partition",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 18.474079000000074,
+      "promotion_s": 17.672599167000044,
+      "rebuild_s": 12.348732707999943,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "unavailable": 25,
+        "failover": 8,
+        "commit_unconfirmed": 7
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "frozen",
+      "acked": 4326,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 11.073295832999975,
+      "promotion_s": 17.89885904100015,
+      "rebuild_s": 16.00934499999994,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 383,
+        "commit_unconfirmed": 10,
+        "outcome_unknown": 3,
+        "failover": 17
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "frozen",
+      "acked": 4794,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 11.106213541999978,
+      "promotion_s": 20.46693154200011,
+      "rebuild_s": 16.56803187499986,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 380,
+        "commit_unconfirmed": 10,
+        "outcome_unknown": 6,
+        "failover": 12
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "frozen",
+      "acked": 4453,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 11.12275958400005,
+      "promotion_s": 18.553745832999994,
+      "rebuild_s": 16.82295612500002,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 383,
+        "commit_unconfirmed": 10,
+        "outcome_unknown": 3,
+        "failover": 21
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "frozen",
+      "acked": 4417,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 11.073095084000215,
+      "promotion_s": 18.213373208999883,
+      "rebuild_s": 16.33616916599999,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 383,
+        "commit_unconfirmed": 10,
+        "outcome_unknown": 3,
+        "failover": 17
+      }
+    },
+    {
+      "mode": "sync",
+      "scenario": "frozen",
+      "acked": 4539,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 11.061964957999862,
+      "promotion_s": 18.757989666999947,
+      "rebuild_s": 16.491260624999995,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 383,
+        "commit_unconfirmed": 10,
+        "outcome_unknown": 3,
+        "failover": 21
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 29.724367250000114,
+      "promotion_s": 19.43223054200007,
+      "rebuild_s": 13.910413124999877,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 15
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 29.68711204100009,
+      "promotion_s": 17.800831041000038,
+      "rebuild_s": 15.804370709000068,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 15
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 15.974332290999882,
+      "promotion_s": 15.5090638329998,
+      "rebuild_s": 6.360812959000214,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "failover": 9,
+        "outcome_unknown": 1
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 28.270621666999887,
+      "promotion_s": 20.214799958999947,
+      "rebuild_s": 11.773035291000042,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 15
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "kill",
+      "acked": 800,
+      "lost": 0,
+      "lost_after_isolation": 0,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 29.192861167000046,
+      "promotion_s": 19.307169666999926,
+      "rebuild_s": 13.50596362500005,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 0,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 15
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "partition",
+      "acked": 1047,
+      "lost": 247,
+      "lost_after_isolation": 247,
+      "unresolved": 0,
+      "overshoot_nano": 247000000,
+      "pause_s": 19.141736332999926,
+      "promotion_s": 17.83603062499992,
+      "rebuild_s": 11.918186542000058,
+      "standby_names_after_promotion": "",
+      "flagged": 247,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 74100000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 8
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "partition",
+      "acked": 1049,
+      "lost": 249,
+      "lost_after_isolation": 249,
+      "unresolved": 0,
+      "overshoot_nano": 249000000,
+      "pause_s": 20.1839422500002,
+      "promotion_s": 19.384530750000067,
+      "rebuild_s": 10.467034457999944,
+      "standby_names_after_promotion": "",
+      "flagged": 249,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 74700000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 8
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "partition",
+      "acked": 1048,
+      "lost": 248,
+      "lost_after_isolation": 248,
+      "unresolved": 0,
+      "overshoot_nano": 248000000,
+      "pause_s": 16.92331137500014,
+      "promotion_s": 15.681578875000014,
+      "rebuild_s": 14.448702665999917,
+      "standby_names_after_promotion": "",
+      "flagged": 248,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 74400000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 8
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "partition",
+      "acked": 1050,
+      "lost": 250,
+      "lost_after_isolation": 250,
+      "unresolved": 0,
+      "overshoot_nano": 250000000,
+      "pause_s": 17.762648624999656,
+      "promotion_s": 16.658458040999903,
+      "rebuild_s": 13.268842958999812,
+      "standby_names_after_promotion": "",
+      "flagged": 250,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 75000000,
+      "errors": {
+        "failover": 8,
+        "outcome_unknown": 1
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "partition",
+      "acked": 1047,
+      "lost": 247,
+      "lost_after_isolation": 247,
+      "unresolved": 0,
+      "overshoot_nano": 247000000,
+      "pause_s": 19.277549207999982,
+      "promotion_s": 17.511177000000316,
+      "rebuild_s": 12.255846624999776,
+      "standby_names_after_promotion": "",
+      "flagged": 247,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 74100000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 8
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "frozen",
+      "acked": 6667,
+      "lost": 1876,
+      "lost_after_isolation": 1876,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 0.04229591700004676,
+      "promotion_s": 20.48494487500011,
+      "rebuild_s": 16.278156791999663,
+      "standby_names_after_promotion": "",
+      "flagged": 1876,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 562800000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 2
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "frozen",
+      "acked": 7472,
+      "lost": 2758,
+      "lost_after_isolation": 2758,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 0.09013820900008795,
+      "promotion_s": 25.27654725000002,
+      "rebuild_s": 16.236779249999927,
+      "standby_names_after_promotion": "",
+      "flagged": 2758,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 827400000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 4
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "frozen",
+      "acked": 6402,
+      "lost": 1853,
+      "lost_after_isolation": 1853,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 0.04712154199978613,
+      "promotion_s": 19.275792874999752,
+      "rebuild_s": 16.162311500000214,
+      "standby_names_after_promotion": "",
+      "flagged": 1853,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 555900000,
+      "errors": {
+        "outcome_unknown": 1,
+        "failover": 4
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "frozen",
+      "acked": 6639,
+      "lost": 2599,
+      "lost_after_isolation": 2599,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 0.3155137499998091,
+      "promotion_s": 22.809129332999873,
+      "rebuild_s": 17.062805000000026,
+      "standby_names_after_promotion": "",
+      "flagged": 0,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 2599,
+      "d_charged_nano": 0,
+      "errors": {
+        "contention": 48,
+        "failover": 20,
+        "outcome_unknown": 1
+      }
+    },
+    {
+      "mode": "async",
+      "scenario": "frozen",
+      "acked": 6020,
+      "lost": 1879,
+      "lost_after_isolation": 1879,
+      "unresolved": 0,
+      "overshoot_nano": 0,
+      "pause_s": 0.12341199999991659,
+      "promotion_s": 19.238268291999702,
+      "rebuild_s": 16.438160958000026,
+      "standby_names_after_promotion": "",
+      "flagged": 1879,
+      "flagged_not_lost": 0,
+      "lost_not_flagged": 0,
+      "d_charged_nano": 563700000,
+      "errors": {
+        "contention": 22,
+        "outcome_unknown": 3,
+        "failover": 16
+      }
+    }
+  ]
+}

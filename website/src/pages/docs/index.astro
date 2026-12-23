@@ -1,0 +1,45 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Sample from '../../components/Sample.astro';
+import openaiPy from '../../snippets/openai.py?raw';
+import openaiTs from '../../snippets/openai.ts?raw';
+import openaiGo from '../../snippets/openai.go?raw';
+import { NAV } from '../../docs/nav';
+
+const headings = [
+  { depth: 2, slug: 'what-it-does', text: 'What it does' },
+  { depth: 2, slug: 'first-call', text: 'Your first guarded call' },
+  { depth: 2, slug: 'where-next', text: 'Where next' },
+];
+---
+<Docs title="Start here" description="UsageGate reserves the money before an AI call leaves your app. Learn what it does and make your first guarded call." headings={headings}>
+  <article class="prose">
+    <h1>Control AI spending without a gateway.</h1>
+    <p class="dlead">UsageGate is open-source, self-hosted budget enforcement for AI calls. It reserves the money before a request leaves your app. Your prompts still go straight to the provider.</p>
+
+    <h2 id="what-it-does">What it does</h2>
+    <ul>
+      <li><b>Stops overspending.</b> Many workers can share one budget. A call is sent only if the most it could cost fits in every budget it belongs to.</li>
+      <li><b>Keeps the books honest.</b> After the call, the hold is replaced by the real cost. Money that is not certain stays visibly uncertain.</li>
+      <li><b>Stays out of your traffic.</b> It sees ids, tags, token counts and money. It never sees prompts or completions.</li>
+    </ul>
+    <p>It is not a gateway, a model router or an observability tool. <a href="/docs/concepts">How a call is metered</a> explains the rules.</p>
+
+    <p>Using a coding agent? Give it <a href="/llms.txt">llms.txt</a>.</p>
+    <h2 id="first-call">Your first guarded call</h2>
+    <ol>
+      <li><b>Start a server.</b> From a clone of the repository, <code>uv run usagegate demo</code> starts a local stack with synthetic data. For a real setup, see <a href="/docs/deployment">Deployment</a>.</li>
+      <li><b>Create an API key</b> in the console, and put it in <code>USAGEGATE_API_KEY</code>.</li>
+      <li><b>Install an SDK.</b> For Python, <code>pip install usagegate</code>. <a href="/docs/sdks">SDKs</a> has the commands for each language.</li>
+      <li><b>Wrap the call you already make.</b> The highlighted lines are the ones UsageGate adds.</li>
+    </ol>
+    <Sample sources={{ python: openaiPy, typescript: openaiTs, go: openaiGo }} />
+    <p class="fine">Choose Python, TypeScript or Go with the switch in the header. The same example for Anthropic and Gemini is on <a href="/docs/examples">Examples</a>, with how each one was checked.</p>
+    <p>If the budget has no room, the call raises an error and nothing is sent. Then open <b>Budgets</b> in the console to see which budget said no.</p>
+
+    <h2 id="where-next">Where next</h2>
+    <div class="dgrid">
+      {NAV.filter((n) => n.href !== '/docs').map((n) => <a href={n.href}><b>{n.title}</b>{n.summary}</a>)}
+    </div>
+  </article>
+</Docs>

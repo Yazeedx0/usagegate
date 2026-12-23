@@ -1,0 +1,396 @@
+---
+import Jog from './Jog.astro';
+import Lines from './Lines.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+import { number } from '../scripts/numbers';
+const { t, tag, pack } = speak(Astro.url);
+---
+<section class="sec race" id="race" style="--x:62%" data-race data-t={pack('race.a.note', 'race.b.note', 'race.b.none', 'race.settled', 'race.unsettled', 'race.hint', 'race.nobody', 'race.call', 'race.sent', 'race.stopped', 'race.through', 'race.refused')}>
+  <div class="hot"></div>
+  <Jog from="var(--hero-x, 74%)" to="62%" />
+  <div class="race-head">
+    <h2><Lines key_="race.title" widths={['w1', 'w2', 'w3']} /></h2>
+    <p>{t('race.intro')}</p>
+  </div>
+
+  <div class="stage" data-stage>
+    <div class="lane-text lane-a">
+      <div><h3>{t('race.a.title')}</h3><p>{t('race.a.text')}</p></div>
+      <p class="tally"><b data-naive>{`$${number(1000, tag)}`}</b><span data-naive-note>{t('race.a.note', { limit: '$10' })}</span></p>
+    </div>
+    <div class="lane-gap"></div>
+    <div class="strip-space"></div>
+    <div class="lane-gap"></div>
+    <div class="lane-text lane-b">
+      <div><h3>{t('race.b.title')}</h3><p>{t('race.b.text')}</p></div>
+      <p class="tally"><b data-latched>$10</b><span data-latched-note>{t('race.b.note', { count: 990 })}</span><span class="settle" data-settled>{t('race.settled', { spent: '$4', returned: '$6' })}</span></p>
+    </div>
+    <canvas data-canvas aria-hidden="true"></canvas>
+    <div class="latch"></div>
+  </div>
+
+  <div class="race-panel">
+    <p class="inspect" data-inspect aria-live="polite">{t('race.hint')}</p>
+    <div class="knobs">
+      <label><span>{t('race.limit')} <output data-out="limit">$10</output></span><input type="range" class="slide" data-in="limit" min="1" max="100" value="10" /></label>
+      <label><span>{t('race.calls')} <output data-out="calls">{number(1000, tag)}</output></span><input type="range" class="slide" data-in="calls" min="10" max="1000" step="10" value="1000" /></label>
+      <label><span>{t('race.hold')} <output data-out="hold">$1</output></span><input type="range" class="slide" data-in="hold" min="25" max="500" step="25" value="100" /></label>
+      <label><span>{t('race.spread')} <output data-out="spread">4 ms</output></span><input type="range" class="slide" data-in="spread" min="0" max="100" value="15" /></label>
+      <label><span>{t('race.cost')} <output data-out="cost">40%</output></span><input type="range" class="slide" data-in="cost" min="10" max="100" step="5" value="40" /></label>
+      <label><span>{t('race.takes')} <output data-out="takes">800 ms</output></span><input type="range" class="slide" data-in="takes" min="100" max="5000" step="100" value="800" /></label>
+      <label class="pick"><span>{t('race.pick')} <output data-out="pick">{t('race.nobody')}</output></span><input type="range" class="slide" data-in="pick" min="0" max="1000" value="0" /></label>
+    </div>
+    <div class="race-act">
+      <button class="btn" type="button" data-send>{t('race.again')}</button>
+      <button class="plain" type="button" data-preset="spread">{t('race.slow')}</button>
+      <button class="plain" type="button" data-preset="documented">{t('race.reset')}</button>
+    </div>
+    <p class="fine">
+      {t('race.fine')}{' '}
+      <a href={doc('docs/sdks/CONFORMANCE.md')}>{t('race.test')}</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import { calm } from '../scripts/press';
+  import { number } from '../scripts/numbers';
+  import { put, language, say, strings } from '../scripts/strings';
+  import { dollars as money, race, type Call, type RaceInput, type RaceResult } from '../scripts/race';
+
+  const root = document.querySelector<HTMLElement>('[data-race]')!;
+  const t = strings(root);
+  const tag = language();
+  const dollars = (cents: number): string => money(cents, tag);
+  const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+  const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
+  const pen = canvas.getContext('2d')!;
+  const input = (name: string): HTMLInputElement => root.querySelector(`[data-in="${name}"]`)!;
+  const output = (name: string): HTMLOutputElement => root.querySelector(`[data-out="${name}"]`)!;
+  const text = (name: string, value: string): void => { root.querySelector(`[data-${name}]`)!.textContent = value; };
+
+  const styles = getComputedStyle(document.documentElement);
+  const INK = styles.getPropertyValue('--ink').trim();
+  const PAPER = styles.getPropertyValue('--paper').trim();
+  const HOT = styles.getPropertyValue('--hot').trim();
+
+  const RUN_MS = 3400;
+  let setup: RaceInput = { limitCents: 1000, calls: 1000, holdCents: 100, spreadMs: 4, costPercent: 40, callMs: 800 };
+  let result: RaceResult = race(setup);
+  let progress = 1;
+  let frame = 0;
+  let picked = -1;
+  let ratio = 1;
+  let size = { w: 0, h: 0 };
+  let box = { x0: 0, bar: 0, barWidth: 0, aTop: 0, aBottom: 0, sTop: 0, sBottom: 0, bTop: 0, bBottom: 0 };
+
+  function measure(): void {
+    const area = stage.getBoundingClientRect();
+    const rect = (selector: string, i = 0): DOMRect => stage.querySelectorAll(selector)[i]!.getBoundingClientRect();
+    const latch = rect('.latch');
+    ratio = Math.min(2, devicePixelRatio || 1);
+    size = { w: area.width, h: area.height };
+    canvas.width = Math.round(size.w * ratio);
+    canvas.height = Math.round(size.h * ratio);
+    const top = (r: DOMRect): number => r.top - area.top;
+    const a = rect('.lane-gap', 0);
+    const s = rect('.strip-space');
+    const b = rect('.lane-gap', 1);
+    box = {
+      x0: rect('h3').left - area.left,
+      bar: latch.left - area.left,
+      barWidth: latch.width,
+      aTop: top(a), aBottom: top(a) + a.height,
+      sTop: top(s), sBottom: top(s) + s.height,
+      bTop: top(b), bBottom: top(b) + b.height,
+    };
+  }
+
+  // Sim time to run progress. The first milliseconds get most of the animation: that is where the race is.
+  // Arrivals and decisions use the first 86% of the run, with most of it on the first milliseconds.
+  // Settlements that happen after the last arrival share the rest, in time order.
+  const when = (ms: number): number => {
+    const end = result.arrivalsEnd;
+    if (ms <= end) return 0.86 * (ms / end) ** 0.45;
+    return result.endMs > end ? Math.min(1, 0.86 + 0.14 * ((ms - end) / (result.endMs - end))) : 1;
+  };
+  const stripX = (call: Call): number => box.x0 + (call.arrival / setup.spreadMs) * (size.w - box.x0 * 2);
+
+  /** Left edge of the nth unit past the limit: near full width at first, then piling up on the page edge. */
+  function pastX(n: number, total: number): number {
+    const start = box.bar + box.barWidth;
+    return start + (size.w - start) * (Math.log1p(n) / Math.log1p(Math.max(total, 6)));
+  }
+
+  function unitX(n: number, capacity: number, overflow: number): [number, number] {
+    if (n < capacity) {
+      const step = (box.bar - box.x0) / capacity;
+      return [box.x0 + n * step, box.x0 + (n + 1) * step];
+    }
+    return [pastX(n - capacity, overflow), pastX(n - capacity + 1, overflow)];
+  }
+
+  function hatch(x: number, y: number, w: number, h: number): void {
+    pen.save();
+    pen.beginPath();
+    pen.rect(x, y, w, h);
+    pen.clip();
+    pen.beginPath();
+    for (let i = -h; i < w; i += 7) { pen.moveTo(x + i, y + h); pen.lineTo(x + i + h, y); }
+    pen.lineWidth = 2;
+    pen.strokeStyle = INK;
+    pen.stroke();
+    pen.restore();
+    pen.lineWidth = 2;
+    pen.strokeRect(x + 1, y + 1, Math.max(0, w - 2), h - 2);
+  }
+
+  /** Height of the budget bar under the held places. */
+  const STRIP = 16;
+
+  /** Money held, money settled and the busiest moment so far, at the current point of the run. */
+  function latchNow(): { held: number; spent: number; peak: number } {
+    let held = 0;
+    let spent = 0;
+    let peak = 0;
+    for (const call of result.calls) {
+      if (!call.latchHeld || progress < when(call.latchAt)) continue;
+      peak = Math.max(peak, call.committedAfter);
+      if (progress >= when(call.settleAt)) spent += call.actualCents;
+      else held += setup.holdCents;
+    }
+    return { held, spent, peak };
+  }
+
+  function draw(): void {
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    pen.clearRect(0, 0, size.w, size.h);
+    pen.strokeStyle = INK;
+    pen.fillStyle = INK;
+    const capacity = Math.floor(setup.limitCents / setup.holdCents);
+    const overflow = Math.max(0, result.naiveSent - capacity);
+    const laneA = box.aBottom - box.aTop;
+    const laneB = box.bBottom - box.bTop;
+
+    // In the naive lane the limit is only a mark on the wall.
+    pen.fillStyle = PAPER;
+    pen.fillRect(box.bar - 1, 0, box.barWidth + 2, box.sTop);
+    pen.fillStyle = INK;
+    for (let y = 6; y < box.sTop - 4; y += 18) pen.fillRect(box.bar + box.barWidth / 2 - 1.5, y, 3, 9);
+
+    let sent = 0;
+    for (const call of result.calls) {
+      if (call.naiveSent) {
+        const age = Math.min(1, (progress - when(call.arrival)) / 0.14);
+        const n = sent;
+        sent += 1;
+        if (age > 0) {
+          const [left, right] = unitX(n, capacity, overflow);
+          const w = right - left;
+          const ease = 1 - (1 - age) ** 3;
+          const y = box.aTop + (box.sTop - box.aTop) * (1 - ease);
+          pen.fillStyle = INK;
+          pen.strokeStyle = INK;
+          if (n < capacity && w > 9) hatch(left + 1.5, y, w - 3, laneA - 10);
+          else if (w > 3) pen.fillRect(left + 1, y, w - 2, laneA - 10);
+          else {
+            // Hairlines on whole device pixels: they stay crisp until there is no gap left, then it is a wall.
+            pen.fillRect(Math.round(left * ratio) / ratio, y, Math.max(1, Math.round(w * 0.6 * ratio)) / ratio, laneA - 10);
+          }
+        }
+      }
+      if (call.latchHeld) {
+        const age = Math.min(1, (progress - when(call.latchAt)) / 0.14);
+        if (age > 0) {
+          const [left, right] = unitX(call.slot, capacity, 0);
+          const ease = 1 - (1 - age) ** 3;
+          const height = laneB - 10 - STRIP;
+          const y = box.sBottom - laneB + 10 + (box.bTop - box.sBottom + laneB) * ease;
+          pen.strokeStyle = INK;
+          pen.fillStyle = INK;
+          if (progress < when(call.settleAt)) {
+            // In flight: hatched, because the money is held but not spent.
+            if (right - left > 9) hatch(left + 1.5, y, right - left - 3, height);
+            else pen.fillRect(left, y, Math.max(1, right - left - 1.5), height);
+          } else {
+            // Settled: an empty place, with the real cost filled in from the bottom.
+            const w = Math.max(1, right - left - 1.5);
+            const real = Math.max(2, Math.round((height * call.actualCents) / setup.holdCents));
+            pen.lineWidth = 1.5;
+            pen.strokeRect(left + 0.75, y + 0.75, Math.max(0, w - 1.5), height - 1.5);
+            pen.fillRect(left, y + height - real, w, real);
+          }
+        }
+      }
+    }
+
+    // The budget as it stands now: settled money is solid, held money hatched, free money dashed.
+    const state = latchNow();
+    const wide = box.bar - box.x0;
+    const bar = box.bBottom - STRIP + 3;
+    pen.lineWidth = 2;
+    pen.setLineDash([5, 4]);
+    pen.strokeRect(box.x0 + 1, bar + 1, wide - 2, STRIP - 6);
+    pen.setLineDash([]);
+    const spentW = (state.spent / setup.limitCents) * wide;
+    const heldW = (state.held / setup.limitCents) * wide;
+    pen.fillStyle = INK;
+    pen.fillRect(box.x0, bar, spentW, STRIP - 4);
+    if (heldW > 3) hatch(box.x0 + spentW, bar, heldW, STRIP - 4);
+
+    // The arrivals: one tick per call, Python above, TypeScript below. They are the same in both lanes.
+    pen.fillStyle = INK;
+    pen.fillRect(0, box.sTop, size.w, box.sBottom - box.sTop);
+    const row = (box.sBottom - box.sTop) / 2;
+    const tick = Math.max(1, Math.min(4, ((size.w - box.x0 * 2) / setup.calls) * 0.9));
+    for (const call of result.calls) {
+      const done = progress >= when(call.latchAt);
+      const top = box.sTop + (call.sdk === 'Python' ? 0 : row);
+      const tall = done && !call.latchHeld ? row * 0.3 : row * 0.66;
+      pen.fillStyle = !done ? PAPER : call.latchHeld ? '#fff' : HOT;
+      pen.globalAlpha = done || progress >= when(call.arrival) ? 1 : 0.45;
+      const wide = done && call.latchHeld ? Math.max(3, tick) : tick;
+      pen.fillRect(stripX(call), top + (row - tall) / 2, wide, tall);
+    }
+    pen.globalAlpha = 1;
+    if (progress < 0.86) {
+      const reach = ((progress / 0.86) ** (1 / 0.45) * result.arrivalsEnd) / setup.spreadMs;
+      if (reach < 1) { pen.fillStyle = '#fff'; pen.fillRect(box.x0 + reach * (size.w - box.x0 * 2), box.sTop, 2, box.sBottom - box.sTop); }
+    }
+
+    const call = result.calls[picked];
+    if (call) {
+      pen.fillStyle = '#fff';
+      pen.fillRect(stripX(call) - 1, box.sTop - 6, 4, box.sBottom - box.sTop + 12);
+    }
+  }
+
+  function counts(): void {
+    const sent = result.calls.filter((c) => c.naiveSent && progress >= when(c.arrival)).length;
+    const refused = result.calls.filter((c) => !c.latchHeld && progress >= when(c.latchAt)).length;
+    const now = latchNow();
+    text('naive', dollars(sent * setup.holdCents));
+    text('latched', dollars(now.peak));
+    text('naive-note', say(t['race.a.note'], { limit: dollars(setup.limitCents) }));
+    text('latched-note', refused === 0 ? t['race.b.none']! : say(t['race.b.note'], { count: number(refused, tag) }));
+    // Settled so far: what those calls really cost, and the part of their holds that went back.
+    const settledCalls = result.calls.filter((c) => c.latchHeld && progress >= when(c.settleAt)).length;
+    const returned = settledCalls * (setup.holdCents - Math.ceil((setup.holdCents * setup.costPercent) / 100));
+    text('settled', settledCalls === 0 ? t['race.unsettled']! : say(t['race.settled'], { spent: dollars(now.spent), returned: dollars(returned) }));
+  }
+
+  function show(): void { counts(); draw(); }
+
+  function run(): void {
+    cancelAnimationFrame(frame);
+    if (calm()) { progress = 1; show(); return; }
+    const start = performance.now();
+    const step = (now: number): void => {
+      progress = Math.min(1, (now - start) / RUN_MS);
+      show();
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  const spreadFrom = (value: number): number => 10 ** (value / 25);
+  const time = (ms: number): string => {
+    const [value, unit] = ms < 9.5 ? [ms.toPrecision(2), 'ms'] : ms < 1000 ? [String(Math.round(ms)), 'ms'] : [(ms / 1000).toPrecision(2), 's'];
+    const short = String(Number(value));
+    return `${number(Number(short), tag, short.split('.')[1]?.length ?? 0)} ${unit}`;
+  };
+
+  function fill(slider: HTMLInputElement): void {
+    const share = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+    slider.style.setProperty('--v', String(share));
+  }
+
+  function pick(index: number): void {
+    picked = index;
+    const call = result.calls[index];
+    output('pick').textContent = call ? `#${index + 1}` : t['race.nobody']!;
+    input('pick').value = String(index + 1);
+    fill(input('pick'));
+    text('inspect', call
+      ? say(t['race.call'], {
+        n: number(index + 1, tag),
+        sdk: call.sdk,
+        time: time(Math.max(0.01, call.arrival)),
+        saw: dollars(Math.max(0, call.naiveSaw)),
+        naive: t[call.naiveSent ? 'race.sent' : 'race.stopped']!,
+        found: dollars(call.latchSaw),
+        latched: call.latchHeld
+          ? put(t['race.through'], { hold: dollars(setup.holdCents), cost: dollars(call.actualCents), time: time(setup.callMs) })
+          : t['race.refused']!,
+      })
+      : t['race.hint']!);
+    draw();
+  }
+
+  function read(): void {
+    setup = {
+      limitCents: Number(input('limit').value) * 100,
+      calls: Number(input('calls').value),
+      holdCents: Number(input('hold').value),
+      spreadMs: input('spread').value === '15' ? 4 : spreadFrom(Number(input('spread').value)),
+      costPercent: Number(input('cost').value),
+      callMs: Number(input('takes').value),
+    };
+    output('limit').textContent = dollars(setup.limitCents);
+    output('calls').textContent = number(setup.calls, tag);
+    output('hold').textContent = dollars(setup.holdCents);
+    output('spread').textContent = time(setup.spreadMs);
+    output('cost').textContent = `${setup.costPercent}%`;
+    output('takes').textContent = time(setup.callMs);
+    input('pick').max = String(setup.calls);
+    root.querySelectorAll<HTMLInputElement>('.slide').forEach(fill);
+    result = race(setup);
+    cancelAnimationFrame(frame);
+    progress = 1;
+    if (picked >= setup.calls) picked = -1;
+    pick(picked);
+    counts();
+  }
+
+  for (const name of ['limit', 'calls', 'hold', 'spread', 'cost', 'takes']) input(name).addEventListener('input', read);
+  input('pick').addEventListener('input', () => { progress = 1; cancelAnimationFrame(frame); counts(); pick(Number(input('pick').value) - 1); });
+  root.querySelector('[data-send]')!.addEventListener('click', run);
+  root.querySelectorAll<HTMLElement>('[data-preset]').forEach((button) => button.addEventListener('click', () => {
+    input('limit').value = '10';
+    input('calls').value = '1000';
+    input('hold').value = '100';
+    input('cost').value = '40';
+    input('takes').value = '800';
+    input('spread').value = button.dataset.preset === 'spread' ? '100' : '15';
+    read();
+    run();
+  }));
+
+  canvas.addEventListener('pointermove', (event) => {
+    if (progress < 1) return;
+    const area = canvas.getBoundingClientRect();
+    const y = event.clientY - area.top;
+    if (y < box.sTop - 12 || y > box.sBottom + 12) return;
+    const python = y < (box.sTop + box.sBottom) / 2;
+    const at = event.clientX - area.left;
+    let best = -1;
+    let distance = 40;
+    for (const call of result.calls) {
+      const d = Math.abs(stripX(call) - at);
+      if ((call.sdk === 'Python') === python && d < distance) { distance = d; best = call.index; }
+    }
+    if (best >= 0 && best !== picked) pick(best);
+  });
+
+  new ResizeObserver(() => { measure(); draw(); }).observe(stage);
+  measure();
+  read();
+  // Run once, when the stage is mostly on screen.
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    seen.disconnect();
+    run();
+  }, { threshold: 0.45 });
+  seen.observe(stage);
+</script>

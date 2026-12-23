@@ -1,0 +1,119 @@
+{
+  "name": "usagegate-sdk",
+  "version": "0.1.0",
+  "description": "UsageGate TypeScript/JavaScript SDK: proxyless budget admission, guarded provider calls and durable cost accounting.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./openai": {
+      "import": {
+        "types": "./dist/openai.d.ts",
+        "default": "./dist/openai.js"
+      },
+      "require": {
+        "types": "./dist/openai.d.cts",
+        "default": "./dist/openai.cjs"
+      }
+    },
+    "./anthropic": {
+      "import": {
+        "types": "./dist/anthropic.d.ts",
+        "default": "./dist/anthropic.js"
+      },
+      "require": {
+        "types": "./dist/anthropic.d.cts",
+        "default": "./dist/anthropic.cjs"
+      }
+    },
+    "./google": {
+      "import": {
+        "types": "./dist/google.d.ts",
+        "default": "./dist/google.js"
+      },
+      "require": {
+        "types": "./dist/google.d.cts",
+        "default": "./dist/google.cjs"
+      }
+    },
+    "./compatible": {
+      "import": {
+        "types": "./dist/compatible.d.ts",
+        "default": "./dist/compatible.js"
+      },
+      "require": {
+        "types": "./dist/compatible.d.cts",
+        "default": "./dist/compatible.cjs"
+      }
+    },
+    "./vercel": {
+      "import": {
+        "types": "./dist/vercel.d.ts",
+        "default": "./dist/vercel.js"
+      },
+      "require": {
+        "types": "./dist/vercel.d.cts",
+        "default": "./dist/vercel.cjs"
+      }
+    },
+    "./management": {
+      "import": {
+        "types": "./dist/management.d.ts",
+        "default": "./dist/management.js"
+      },
+      "require": {
+        "types": "./dist/management.d.cts",
+        "default": "./dist/management.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "data/NOTICE",
+    "data/non_billable_registry.json",
+    "data/provider_capabilities.json",
+    "README.md",
+    "MIGRATION.md",
+    "PROVIDER_MATRIX.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "test:types": "tsc -p tsconfig.type-tests.json --noEmit",
+    "pack:check": "npm pack --dry-run",
+    "generate:api": "node scripts/generate-openapi-bindings.mjs",
+    "check:consumer": "npm run build && node scripts/check-consumer.mjs",
+    "bench": "node --expose-gc benchmarks/bench.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@google/genai": "^3.12.0",
+    "@types/node": "^26.6.12",
+    "ai": "^7.1.16",
+    "fast-check": "^5.0.1",
+    "openai": "^7.80.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

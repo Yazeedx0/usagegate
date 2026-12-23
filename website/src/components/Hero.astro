@@ -1,0 +1,159 @@
+---
+import Press from './Press.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+const { t, lines, pack } = speak(Astro.url);
+const words = lines('hero.words');
+---
+<section class="sec hero" style="--x:74%" data-hero data-t={pack('hero.value')}>
+  <div class="hot"></div>
+  <div class="hero-words">
+    <h1 aria-label={t('hero.title')}>
+      <span aria-hidden="true">
+        {words.map((word) => <Press text={word} em={4.22} phone={2.75} ramp={word === 'HERE' ? 48 : 85} trim={word === 'HERE' ? 0.055 : 0} />)}
+      </span>
+    </h1>
+  </div>
+
+  <div class="hero-say">
+    <p class="lead" set:html={t('hero.lead')} />
+    <div class="hero-act">
+      <a class="btn" href="#run">{t('hero.run')}</a>
+      <a class="plain" href={doc('docs/SDK_GUIDE.md')}>{t('hero.guide')}</a>
+    </div>
+  </div>
+
+  <div class="hero-past">
+    <p>{t('hero.past')}</p>
+    <p class="hero-count" aria-live="polite" set:html={t('hero.count', { held: '<b data-held>10</b>', denied: '<b data-denied>990</b>' })} />
+  </div>
+
+  <div class="ruler" aria-hidden="true" data-ruler></div>
+
+  <div class="latch" data-latch></div>
+  <div class="grip" role="slider" tabindex="0" aria-label={t('hero.limit')} aria-valuemin="4" aria-valuemax="12" aria-valuenow="10" aria-valuetext={t('hero.value', { money: '$10', held: 10 })} data-grip>
+    <span class="grip-money" data-limit>$10</span>
+    <svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true"><path d="M7 1 2 6l5 5M21 1l5 5-5 5M2 6h24" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+    <span class="grip-hint">{t('hero.drag')}</span>
+  </div>
+</section>
+
+<script>
+  import { calm, pressLine, spring } from '../scripts/press';
+  import { say as fill, strings } from '../scripts/strings';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const grip = hero.querySelector<HTMLElement>('[data-grip]')!;
+  const words = hero.querySelector<HTMLElement>('.hero-words')!;
+  const lines = [...hero.querySelectorAll<HTMLElement>('.press')];
+  const ruler = hero.querySelector<HTMLElement>('[data-ruler]')!;
+  const say = (name: string, text: string): void => { hero.querySelector(`[data-${name}]`)!.textContent = text; };
+
+  const t = strings(hero);
+
+  const DEFAULT_DOLLARS = 10;
+  // Not innerWidth: that grows with the content on phones.
+  const wide = (): number => document.documentElement.clientWidth;
+  const HOME = (): number => (wide() <= 820 ? 0.8 : 0.74);
+  let limit = DEFAULT_DOLLARS;
+  let x = 0;
+  let stop = (): void => undefined;
+
+  const origin = (): number => parseFloat(getComputedStyle(words).paddingLeft);
+  const perDollar = (): number => (wide() * HOME() - origin()) / DEFAULT_DOLLARS;
+  // The limit can go as low as the letters can be squeezed, and as high as the page allows.
+  const lowest = (): number => (wide() <= 820 ? 6 : 5);
+  const highest = (): number => (wide() <= 820 ? 11 : 12);
+  const xFor = (dollars: number): number => origin() + dollars * perDollar();
+
+  function paint(next: number): void {
+    x = next;
+    const size = parseFloat(getComputedStyle(words).fontSize);
+    hero.style.setProperty('--x', `${x}px`);
+    document.documentElement.style.setProperty('--hero-x', `${x}px`);
+    const room = x - origin() - size * 0.045;
+    for (const line of lines) pressLine(line, room, size);
+  }
+
+  function describe(): void {
+    grip.setAttribute('aria-valuemin', String(lowest()));
+    grip.setAttribute('aria-valuemax', String(highest()));
+    grip.setAttribute('aria-valuenow', String(limit));
+    grip.setAttribute('aria-valuetext', fill(t['hero.value'], { money: `$${limit}`, held: limit }));
+    say('limit', `$${limit}`);
+    say('held', String(limit));
+    say('denied', String(1000 - limit));
+  }
+
+  function rule(): void {
+    const step = perDollar();
+    ruler.style.setProperty('--step', `${step}px`);
+    ruler.replaceChildren(...Array.from({ length: highest() }, (_, i) => {
+      const cell = document.createElement('i');
+      cell.style.left = `${origin() + i * step}px`;
+      cell.style.width = `${step - 3}px`;
+      cell.className = i < limit ? 'held' : 'out';
+      cell.textContent = i === 0 ? '$1' : String(i + 1);
+      return cell;
+    }));
+  }
+
+  function settle(dollars: number, from = x): void {
+    limit = Math.min(highest(), Math.max(lowest(), dollars));
+    describe();
+    [...ruler.children].forEach((cell, i) => { cell.className = i < limit ? 'held' : 'out'; });
+    stop();
+    stop = spring(from, xFor(limit), paint);
+  }
+
+  // The whole bar is a handle, not only the grip.
+  for (const handle of [grip, hero.querySelector<HTMLElement>('[data-latch]')!]) {
+    handle.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      grip.focus({ preventScroll: true });
+      stop();
+      handle.setPointerCapture(event.pointerId);
+      const offset = event.clientX - x;
+      hero.classList.add('dragging');
+      const move = (e: PointerEvent): void => {
+        paint(Math.min(xFor(highest()), Math.max(xFor(lowest()), e.clientX - offset)));
+        const now = Math.floor((x - origin()) / perDollar() + 0.001);
+        if (now !== limit) {
+          limit = now;
+          describe();
+          [...ruler.children].forEach((cell, i) => { cell.className = i < limit ? 'held' : 'out'; });
+        }
+      };
+      const end = (): void => {
+        handle.removeEventListener('pointermove', move);
+        hero.classList.remove('dragging');
+        settle(Math.round((x - origin()) / perDollar()));
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', end, { once: true });
+      handle.addEventListener('pointercancel', end, { once: true });
+    });
+  }
+  grip.addEventListener('keydown', (event) => {
+    const by = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+    if (by) settle(limit + by);
+    else if (event.key === 'Home') settle(lowest());
+    else if (event.key === 'End') settle(highest());
+    else return;
+    event.preventDefault();
+  });
+
+  let width = wide();
+  const place = (): void => { rule(); stop(); paint(xFor(limit)); };
+  addEventListener('resize', () => {
+    // Mobile browsers fire resize when their toolbars collapse; only the width matters here.
+    if (wide() !== width || width > 820) { width = wide(); limit = Math.min(highest(), Math.max(lowest(), limit)); describe(); place(); }
+  });
+  void document.fonts.ready.then(() => {
+    rule();
+    describe();
+    if (calm() || scrollY > innerHeight / 2) place();
+    // One entrance: the latch hits the words from where it already stands, and they push it back.
+    else stop = spring(xFor(limit), xFor(limit), paint, 170, 15, -wide() * 1.1);
+  });
+</script>

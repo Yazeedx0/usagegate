@@ -1,0 +1,136 @@
+{
+  "benchmark": "B5",
+  "at": "2026-12-21T11:07:17+00:00",
+  "host": {
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.11.18",
+    "cpus": 10
+  },
+  "results": [
+    {
+      "checkpoint": "O1-O2",
+      "runs": 1000,
+      "killed_by_sigkill": 1000,
+      "other_exits": {},
+      "reservations": 1000,
+      "expected_state": "RELEASED",
+      "states": {
+        "RELEASED": 1000
+      },
+      "matrix_match_pct": 100.0,
+      "audit_differences": 0,
+      "counter": {
+        "limit_nano": 1000000000000000,
+        "held_nano": 0,
+        "uncertain_nano": 0,
+        "spent_nano": 0
+      },
+      "adoption_ship_ms": {
+        "p50": 11.03,
+        "p99": 18.0,
+        "max": 29.11
+      },
+      "post_all_s": 0.47
+    },
+    {
+      "checkpoint": "O2-O3",
+      "runs": 1000,
+      "killed_by_sigkill": 1000,
+      "other_exits": {},
+      "reservations": 1000,
+      "expected_state": "HELD",
+      "states": {
+        "HELD": 1000
+      },
+      "matrix_match_pct": 100.0,
+      "audit_differences": 0,
+      "counter": {
+        "limit_nano": 1000000000000000,
+        "held_nano": 70250000,
+        "uncertain_nano": 0,
+        "spent_nano": 0
+      },
+      "adoption_ship_ms": {
+        "p50": 10.31,
+        "p99": 13.74,
+        "max": 36.87
+      },
+      "post_all_s": 0.38
+    },
+    {
+      "checkpoint": "O3-O4",
+      "runs": 1000,
+      "killed_by_sigkill": 1000,
+      "other_exits": {},
+      "reservations": 1000,
+      "expected_state": "HELD",
+      "states": {
+        "HELD": 1000
+      },
+      "matrix_match_pct": 100.0,
+      "audit_differences": 0,
+      "counter": {
+        "limit_nano": 1000000000000000,
+        "held_nano": 70250000,
+        "uncertain_nano": 0,
+        "spent_nano": 0
+      },
+      "adoption_ship_ms": {
+        "p50": 11.81,
+        "p99": 14.01,
+        "max": 21.31
+      },
+      "post_all_s": 0.44
+    },
+    {
+      "checkpoint": "O4-O5",
+      "runs": 1000,
+      "killed_by_sigkill": 1000,
+      "other_exits": {},
+      "reservations": 1000,
+      "expected_state": "HELD",
+      "states": {
+        "HELD": 1000
+      },
+      "matrix_match_pct": 100.0,
+      "audit_differences": 0,
+      "counter": {
+        "limit_nano": 1000000000000000,
+        "held_nano": 70250000,
+        "uncertain_nano": 0,
+        "spent_nano": 0
+      },
+      "adoption_ship_ms": {
+        "p50": 11.84,
+        "p99": 16.96,
+        "max": 29.25
+      },
+      "post_all_s": 0.4
+    },
+    {
+      "checkpoint": "O5-O6",
+      "runs": 1000,
+      "killed_by_sigkill": 1000,
+      "other_exits": {},
+      "reservations": 1000,
+      "expected_state": "SETTLED_EXACT",
+      "states": {
+        "SETTLED_EXACT": 1000
+      },
+      "matrix_match_pct": 100.0,
+      "audit_differences": 0,
+      "counter": {
+        "limit_nano": 1000000000000000,
+        "held_nano": 0,
+        "uncertain_nano": 0,
+        "spent_nano": 6150000
+      },
+      "adoption_ship_ms": {
+        "p50": 13.43,
+        "p99": 19.07,
+        "max": 403.44
+      },
+      "post_all_s": 1.65
+    }
+  ]
+}

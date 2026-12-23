@@ -1,0 +1,180 @@
+# UsageGate Helm chart values.
+#
+# EXPERIMENTAL: checked with lint, rendering and schemas only, never installed on a real cluster.
+# Docker Compose is the supported install.
+#
+# The chart deploys the application only. PostgreSQL (15-17) must already exist: use a managed
+# service or an operator-run cluster (see docs/DEPLOYMENT.md for the durability checklist).
+image:
+  repository: usagegate
+  # Empty means the chart's appVersion. Pin a digest for production.
+  tag: ""
+  digest: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# Secrets. Production should use an existing Secret (for example from an external secrets
+# operator): secrets.create=false and secrets.existingSecret=<name>. The Secret needs the keys
+# database-url, listen-database-url, owner-dsn, owner-password, app-password and api-key-pepper,
+# and optionally admin-dsn, bootstrap-token and backup-dsn.
+secrets:
+  create: false
+  existingSecret: ""
+  # Used only with create=true. The chart refuses to render without them: there are no defaults.
+  databaseUrl: ""
+  listenDatabaseUrl: ""
+  ownerDsn: ""
+  adminDsn: ""
+  apiKeyPepper: ""
+  ownerPassword: ""
+  appPassword: ""
+  bootstrapToken: ""
+
+env:
+  USAGEGATE_ENV: production
+  USAGEGATE_PGBOUNCER: ""
+  USAGEGATE_POOL_MIN_SIZE: "2"
+  USAGEGATE_POOL_MAX_SIZE: "20"
+  USAGEGATE_FRONTEND_ORIGINS: ""
+  USAGEGATE_METRICS: "true"
+  USAGEGATE_IMPORT_ROOT: /run/imports
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+# Admission, ingestion and management API. When console.enabled is true this deployment does not
+# serve the web console, so dashboards cannot compete with admissions for the same processes.
+api:
+  replicas: 2
+  port: 8000
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}
+    limits: {cpu: "1", memory: 768Mi}
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  podDisruptionBudget: {enabled: true, minAvailable: 1}
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+# The built web console as its own workload (same image, role "dashboard"). The console uses a
+# same-origin session cookie, so it needs its own host name and serves its own /v1 management API.
+console:
+  enabled: false
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 192Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  ingress:
+    enabled: false
+    className: ""
+    host: console.usagegate.local
+    tlsSecretName: ""
+    annotations: {}
+
+# Settlement worker. It has no HTTP endpoint, so there is no probe: Kubernetes restarts it when
+# the process exits, and `usagegate doctor` / the console report stale heartbeats.
+worker:
+  enabled: true
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 192Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+  podDisruptionBudget: {enabled: true, minAvailable: 1}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# Alerts, jobs, imports and webhook/email delivery.
+operations:
+  enabled: true
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 192Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+dashboard:
+  enabled: true
+
+migration:
+  enabled: true
+  backoffLimit: 3
+  activeDeadlineSeconds: 600
+  resources:
+    requests: {cpu: 100m, memory: 192Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+
+headlessInit:
+  enabled: false
+  # Non-secret settings, as in USAGEGATE_HEADLESS_*: org_id, org_name, admin_login, project_name,
+  # project_selector (JSON text), project_limit_nano, root_limit_nano, window.
+  config: {}
+  # The administrator password comes from a Secret, never from values.
+  adminPasswordSecret:
+    name: ""
+    key: admin-password
+  persistence:
+    size: 16Mi
+    storageClassName: ""
+
+backup:
+  enabled: false
+  schedule: "0 2 * * *"
+  image: postgres:17-alpine
+  retentionDays: 14
+  persistence:
+    size: 20Gi
+    storageClassName: ""
+  # Secret holding a privileged read DSN (the application roles are limited by row security).
+  backupDsnSecretName: ""
+  backupDsnKey: backup-dsn
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+
+metrics:
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+    additionalLabels: {}
+  prometheusRule:
+    enabled: false
+    additionalLabels: {}
+  grafanaDashboard:
+    enabled: true
+    additionalLabels: {}
+
+networkPolicy:
+  enabled: false
+  # Who may reach the API port. Empty allows any pod in the cluster; list namespace/pod selectors
+  # (or ipBlocks) to restrict it, for example your ingress controller and Prometheus.
+  ingressFrom: []
+  # PostgreSQL egress. Give the CIDR of a managed database; empty allows the port to any address.
+  database:
+    cidrs: []
+    port: 5432
+  # The operations worker delivers webhooks and email. These ports stay open to any address; remove
+  # entries (or set the list empty) when no outbound delivery is configured.
+  operationsEgressPorts: [443, 587, 465]
+
+ingress:
+  enabled: false
+  className: ""
+  host: usagegate.local
+  tlsSecretName: ""
+  annotations: {}

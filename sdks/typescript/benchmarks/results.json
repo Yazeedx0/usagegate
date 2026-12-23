@@ -1,0 +1,82 @@
+{
+  "initialization": {
+    "n": 20,
+    "p50_ms": 35.387,
+    "p95_ms": 40.038,
+    "p99_ms": 40.038,
+    "max_ms": 43.212
+  },
+  "admission_overhead": {
+    "n": 100,
+    "p50_ms": 4.934,
+    "p95_ms": 6.296,
+    "p99_ms": 7.335,
+    "max_ms": 17.195
+  },
+  "durable_write_overhead": {
+    "n": 100,
+    "p50_ms": 4.006,
+    "p95_ms": 4.782,
+    "p99_ms": 5.242,
+    "max_ms": 6.745
+  },
+  "direct_provider": {
+    "n": 50,
+    "p50_ms": 0.457,
+    "p95_ms": 0.743,
+    "p99_ms": 1.05,
+    "max_ms": 1.245
+  },
+  "guarded_call": {
+    "n": 100,
+    "p50_ms": 18.069,
+    "p95_ms": 22.035,
+    "p99_ms": 22.965,
+    "max_ms": 30.987
+  },
+  "guarded_added_p50_ms": 17.612,
+  "guarded_added_p99_ms": 21.915,
+  "event_loop_delay_ms": {
+    "p50": 1.152,
+    "p99": 1.953,
+    "max": 3.768
+  },
+  "guarded_flushed": true,
+  "payload_bytes": {
+    "admission": 430,
+    "attempt_finished": 912
+  },
+  "direct_stream": {
+    "n": 20,
+    "p50_ms": 1.02,
+    "p95_ms": 2.942,
+    "p99_ms": 2.942,
+    "max_ms": 6.905
+  },
+  "guarded_stream": {
+    "n": 20,
+    "p50_ms": 12.157,
+    "p95_ms": 15.008,
+    "p99_ms": 15.008,
+    "max_ms": 51.138
+  },
+  "stream_added_p50_ms": 11.137,
+  "background_shipping": {
+    "facts": 300,
+    "ingest_requests": 1,
+    "elapsed_ms": 52.191,
+    "facts_per_second": 5748,
+    "flushed": true
+  },
+  "memory": {
+    "rss_delta_mb": 18.08,
+    "heap_used_delta_mb": 0.17,
+    "rss_after_close_delta_mb": 16.49
+  },
+  "package": {
+    "runtime_dependencies": 0,
+    "dist_bytes": 6299306,
+    "data_bytes": 351899,
+    "dist_plus_data_mb": 6.34
+  }
+}

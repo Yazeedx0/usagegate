@@ -1,0 +1,342 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "bound_nano": "180",
+        "input_tokens": 32,
+        "label": "standard",
+        "output_tokens": 10,
+        "quality": "provisional"
+      },
+      "id": "output_heavy",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 10,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 20,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "117",
+        "input_tokens": 32,
+        "label": "cached, citt\u00e0",
+        "output_tokens": 1,
+        "quality": "provisional"
+      },
+      "id": "input_heavy",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 1,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 20,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "121",
+        "input_tokens": 33,
+        "label": "cached, citt\u00e0",
+        "output_tokens": 1,
+        "quality": "provisional"
+      },
+      "id": "rounds_up",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 1,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 21,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "400",
+        "input_tokens": 120,
+        "label": "cached, citt\u00e0",
+        "output_tokens": 10,
+        "quality": "provisional"
+      },
+      "id": "higher_tier_is_cheaper",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 10,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 108,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "460",
+        "input_tokens": 64,
+        "label": "standard",
+        "output_tokens": 30,
+        "quality": "provisional"
+      },
+      "id": "tools_and_choices",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 3,
+        "messages": 1,
+        "output_cap": 10,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 20,
+        "token_ids": 0,
+        "tools": 2,
+        "unsupported": [],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "10080",
+        "input_tokens": 32,
+        "label": "standard",
+        "output_tokens": 1000,
+        "quality": "provisional"
+      },
+      "id": "no_cap_uses_the_window",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": null,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 20,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "180",
+        "input_tokens": 32,
+        "label": "standard",
+        "output_tokens": 10,
+        "quality": "partial"
+      },
+      "id": "unsupported_feature",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 10,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 20,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [
+          "multimodal_input"
+        ],
+        "v": 1
+      }
+    },
+    {
+      "expected": {
+        "bound_nano": "10001250000000015",
+        "input_tokens": 1000000000012,
+        "label": "standard, long",
+        "output_tokens": 1000000000000000,
+        "quality": "provisional"
+      },
+      "id": "above_2_53",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1000,
+        "messages": 1,
+        "output_cap": 1000000000000,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {
+          "service_tier": "auto"
+        },
+        "text_bytes": 1000000000000,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    }
+  ],
+  "envelope": {
+    "api": "chat.completions",
+    "bills_output": true,
+    "cache_writes": [],
+    "canonical_model": "acme-1",
+    "catalogs": [
+      {
+        "catalog_id": "acme",
+        "fingerprint": "sha256:00",
+        "version": "1"
+      }
+    ],
+    "default_output_cap": 1000,
+    "envelope_id": "sha256:10a48189674d99c3b16e571bd1ec8c9a66cafcd264ac6eb906f25a92b67a1cea",
+    "message_tokens": 4,
+    "model": "acme-latest",
+    "profiles": [
+      "acme.chat.completions.text_input@1"
+    ],
+    "protocol": "openai",
+    "provider": "acme",
+    "quality": "provisional",
+    "reasoning_disabled": false,
+    "reasons": [
+      "prices are not provider-verified"
+    ],
+    "request_tokens": 8,
+    "requested": {
+      "service_tier": "auto"
+    },
+    "scale": 4,
+    "segments": [
+      {
+        "above": 0,
+        "rates": [
+          {
+            "input": 10,
+            "label": "standard",
+            "output": 40
+          },
+          {
+            "input": 14,
+            "label": "cached, citt\u00e0",
+            "output": 20
+          }
+        ]
+      },
+      {
+        "above": 100,
+        "rates": [
+          {
+            "input": 5,
+            "label": "standard, long",
+            "output": 40
+          }
+        ]
+      }
+    ],
+    "tool_tokens": 16,
+    "v": 1,
+    "valid_from": "2026-01-01T00:00:00+00:00",
+    "valid_until": "2027-01-01T00:00:00+00:00"
+  },
+  "format": "usagegate.conformance.envelopes/1",
+  "other_class": [
+    {
+      "cache_writes": [],
+      "choices": 1,
+      "messages": 1,
+      "output_cap": 10,
+      "protocol": "openai",
+      "reasoning_disabled": false,
+      "requested": {},
+      "text_bytes": 20,
+      "token_ids": 0,
+      "tools": 0,
+      "unsupported": [],
+      "v": 1
+    },
+    {
+      "cache_writes": [],
+      "choices": 1,
+      "messages": 1,
+      "output_cap": 10,
+      "protocol": "openai",
+      "reasoning_disabled": true,
+      "requested": {
+        "service_tier": "auto"
+      },
+      "text_bytes": 20,
+      "token_ids": 0,
+      "tools": 0,
+      "unsupported": [],
+      "v": 1
+    },
+    {
+      "cache_writes": [
+        "1h"
+      ],
+      "choices": 1,
+      "messages": 1,
+      "output_cap": 10,
+      "protocol": "openai",
+      "reasoning_disabled": false,
+      "requested": {
+        "service_tier": "auto"
+      },
+      "text_bytes": 20,
+      "token_ids": 0,
+      "tools": 0,
+      "unsupported": [],
+      "v": 1
+    }
+  ],
+  "usable": [
+    {
+      "at": "2026-06-01T00:00:00Z",
+      "expected": true
+    },
+    {
+      "at": "2025-12-31T23:59:59Z",
+      "expected": false
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "expected": false
+    }
+  ]
+}

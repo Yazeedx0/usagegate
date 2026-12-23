@@ -1,0 +1,341 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+/* Arabic glyphs only: the face declares an Arabic unicode-range, so Latin pages never download it. */
+@import "@fontsource-variable/noto-sans-arabic";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * UsageGate design tokens. Every component references roles, never raw hex.
+ * Dark is the reference theme: layered graphite surfaces separated by 2–4% lightness.
+ * Light is selected separately (not inverted) so contrast ratios hold in both.
+ * Financial-state colors were validated with the dataviz palette checker
+ * (adjacent CVD ΔE ≥ 14.6, normal-vision ΔE ≥ 19.4 in both modes).
+ */
+:root {
+  color-scheme: light;
+  /* Precision control-plane surfaces: cool neutral canvas, crisp panels, quiet hairlines. */
+  --bg-0: #f3f5f7;
+  --bg-shell: #edf1f4;
+  --bg-1: #ffffff;
+  --bg-2: #f8fafb;
+  --bg-3: #eaf0f3;
+  --bg-elevated: #ffffff;
+  --bg-inset: #f1f4f6;
+  --line: #dce3e8;
+  --line-strong: #c4cfd7;
+  --fg-1: #101820;
+  --fg-2: #3f4d59;
+  --fg-3: #5e6c78;
+  --fg-4: #66747f;
+  --accent: #007a68;
+  --accent-mark: #00967d;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff2ed;
+  --accent-line: #8fcfc0;
+  --focus: #007a68;
+  --on-danger: #ffffff;
+  --chart-label: #ffffff;
+
+  --fin-confirmed: #087f5b;
+  --fin-held: #246bfd;
+  --fin-provisional: #874c00;
+  --fin-uncertain: #c23572;
+  --fin-unpriced: #687680;
+  --fin-denied: #bd3038;
+  --fin-anomaly: #b54b09;
+  --fin-stale: #687680;
+
+  --ok: #13734a;
+  --ok-soft: #e0f2e8;
+  --warn: #956000;
+  --warn-soft: #f8edd7;
+  --danger: #bd3038;
+  --danger-soft: #f9e3e5;
+  --info: #245fb8;
+  --info-soft: #e2ebf8;
+
+  /* Okabe–Ito-inspired categorical palette; text labels and shapes remain mandatory. */
+  --series-1: #246bfd;
+  --series-2: #d55e00;
+  --series-3: #008b74;
+  --series-4: #b57a00;
+  --series-5: #cc79a7;
+  --series-6: #397d2c;
+  --series-7: #7254c7;
+  --series-8: #c43e45;
+  --series-other: #7b8790;
+
+  --shadow-pop: 0 1px 2px rgb(16 24 32 / 0.07), 0 16px 40px -16px rgb(16 24 32 / 0.24);
+  --shadow-panel: 0 1px 0 rgb(16 24 32 / 0.025);
+  --scrim: rgb(10 16 22 / 0.38);
+  --surface-canvas: var(--bg-0);
+  --surface-shell: var(--bg-shell);
+  --surface-panel: var(--bg-1);
+  --surface-elevated: var(--bg-elevated);
+  --surface-sunken: var(--bg-inset);
+  --control-height: 2rem;
+  --table-row-height: 2rem;
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 240ms;
+  --z-dropdown: 70;
+  --z-modal: 90;
+  --z-toast: 100;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-0: #0c1117;
+  --bg-shell: #090e14;
+  --bg-1: #111820;
+  --bg-2: #151e27;
+  --bg-3: #1c2731;
+  --bg-elevated: #18222c;
+  --bg-inset: #0d141b;
+  --line: #24303a;
+  --line-strong: #35444f;
+  --fg-1: #e7edf2;
+  --fg-2: #a9b6c1;
+  --fg-3: #8b99a5;
+  --fg-4: #82909c;
+  --accent: #43d6b6;
+  --accent-mark: #20b99a;
+  --accent-fg: #061713;
+  --accent-soft: #102d29;
+  --accent-line: #236a5c;
+  --focus: #58dfc0;
+  --on-danger: #160708;
+  --chart-label: #ffffff;
+
+  --fin-confirmed: #39c993;
+  --fin-held: #69a3ff;
+  --fin-provisional: #e0a43a;
+  --fin-uncertain: #ed72a5;
+  --fin-unpriced: #84919b;
+  --fin-denied: #f0777d;
+  --fin-anomaly: #ee995e;
+  --fin-stale: #84919b;
+
+  --ok: #4bc58a;
+  --ok-soft: #11291f;
+  --warn: #e2ad4f;
+  --warn-soft: #2b2315;
+  --danger: #f0777d;
+  --danger-soft: #30191d;
+  --info: #7baaf3;
+  --info-soft: #15243a;
+
+  --series-1: #69a3ff;
+  --series-2: #ee995e;
+  --series-3: #43d6b6;
+  --series-4: #e0b44f;
+  --series-5: #e38bb6;
+  --series-6: #79bd68;
+  --series-7: #aa96ed;
+  --series-8: #f0777d;
+  --series-other: #74828d;
+
+  --shadow-pop: 0 1px 0 rgb(255 255 255 / 0.035) inset, 0 20px 48px -16px rgb(0 0 0 / 0.72);
+  --shadow-panel: none;
+  --scrim: rgb(0 0 0 / 0.62);
+}
+
+/*
+ * Design preview: the Finance direction from the Design Lab, applied as tokens only. It is off by
+ * default; the attribute is set by the "Design preview" preference and removing it restores the
+ * established design exactly. Financial-state colors are not changed.
+ */
+[data-design="finance"] {
+  --r-xs: 1px;
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --shadow-panel: none;
+}
+[data-design="finance"][data-theme="light"] {
+  --bg-0: #f4f2ec;
+  --bg-shell: #ece9e1;
+  --bg-1: #fffdf8;
+  --bg-2: #faf7f0;
+  --bg-3: #efebe0;
+  --bg-elevated: #fffdf8;
+  --bg-inset: #f1eee5;
+  --line: #d9d4c6;
+  --line-strong: #bdb6a3;
+  --fg-1: #1b1a17;
+  --fg-2: #413e36;
+  --fg-3: #615d52;
+  --fg-4: #6a665a;
+  --accent: #1d3f8f;
+  --accent-mark: #2a54b8;
+  --accent-fg: #ffffff;
+  --accent-soft: #e3e9f6;
+  --accent-line: #9fb2dd;
+  --focus: #1d3f8f;
+  /* A shade darker than the default so blue text keeps 4.5:1 on the warmer paper. */
+  --fin-held: #1c5ce0;
+  --series-1: #1c5ce0;
+}
+[data-design="finance"][data-theme="dark"] {
+  --bg-0: #0d0e10;
+  --bg-shell: #0a0b0d;
+  --bg-1: #131416;
+  --bg-2: #181a1d;
+  --bg-3: #1f2125;
+  --bg-elevated: #1a1c1f;
+  --bg-inset: #0f1012;
+  --line: #2a2c30;
+  --line-strong: #3c3f45;
+  --fg-1: #ece9e1;
+  --fg-2: #b4b1a8;
+  --fg-3: #99968d;
+  --fg-4: #8a877e;
+  --accent: #8fb0ff;
+  --accent-mark: #6f95f0;
+  --accent-fg: #0a1020;
+  --accent-soft: #17213a;
+  --accent-line: #34498a;
+  --focus: #9dbaff;
+}
+[data-design="finance"] .eyebrow { letter-spacing: 0.08em; }
+
+[data-density="comfortable"] {
+  --control-height: 2.25rem;
+  --table-row-height: 2.5rem;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", "Noto Sans Arabic Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-bg-0: var(--bg-0);
+  --color-bg-shell: var(--bg-shell);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-inset: var(--bg-inset);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-accent: var(--accent);
+  --color-accent-mark: var(--accent-mark);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-confirmed: var(--fin-confirmed);
+  --color-held: var(--fin-held);
+  --color-provisional: var(--fin-provisional);
+  --color-uncertain: var(--fin-uncertain);
+  --color-unpriced: var(--fin-unpriced);
+  --color-denied: var(--fin-denied);
+  --color-anomaly: var(--fin-anomaly);
+  --color-stale: var(--fin-stale);
+  --color-on-danger: var(--on-danger);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.5rem;
+
+  --radius-xs: var(--r-xs, 3px);
+  --radius-sm: var(--r-sm, 5px);
+  --radius-md: var(--r-md, 7px);
+  --radius-lg: var(--r-lg, 10px);
+
+  --shadow-pop: var(--shadow-pop);
+  --shadow-panel: var(--shadow-panel);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: var(--surface-canvas);
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    /* Unitless, so small and large text keep a line box that fits their own size. */
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  button, input, textarea, select { font: inherit; }
+  img, canvas { max-width: 100%; }
+  svg { flex-shrink: 0; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--accent-soft); }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  [dir="rtl"] {
+    font-family: "Noto Sans Arabic Variable", "Geist Variable", ui-sans-serif, sans-serif;
+    line-height: 1.75;
+    font-feature-settings: normal;
+  }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; }
+  [dir="rtl"] .slide-in { animation-name: slide-in-rtl; }
+}
+
+@layer components {
+  /* Figures align in columns without switching typeface; mono is for identifiers only. */
+  .num { font-variant-numeric: tabular-nums lining-nums; direction: ltr; unicode-bidi: isolate; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .eyebrow { font-size: 0.6875rem; line-height: 1rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 550; color: var(--fg-3); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-3) 0%, var(--line) 50%, var(--bg-3) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 4px;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--fin-unpriced) 0 1.5px, transparent 1.5px 5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .skeleton { animation: none; }
+}
+
+@keyframes ug-sweep {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translate(var(--tw-translate-x, 0), 4px) scale(0.985); } to { opacity: 1; transform: translate(var(--tw-translate-x, 0), 0) scale(1); } }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slide-in-rtl { from { transform: translateX(-24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes flash { 0% { background-color: var(--accent-soft); } 100% { background-color: transparent; } }

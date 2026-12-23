@@ -1,0 +1,54 @@
+name: publish-dry-run
+
+# Builds the PyPI and npm packages and checks them as the registries would. Nothing is uploaded and
+# no registry credential is used. The image has its own dry run in deploy.yml.
+# CI_AUTO pauses automatic runs; see ci.yml.
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - ".github/workflows/publish-dry-run.yml"
+      - "packages/*/pyproject.toml"
+      - "sdks/typescript/package.json"
+      - "npm/usagegate/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    if: vars.CI_AUTO != 'false' || github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      # Not --all-packages: usagegate-devtools is an internal tool and is never published.
+      - run: for name in usagegate-core usagegate-server usagegate; do uv build --package "$name"; done
+      - run: uvx twine check --strict dist/*
+      - name: Install the built wheels alone and start the CLI
+        run: |
+          uv venv "$RUNNER_TEMP/clean"
+          uv pip install --python "$RUNNER_TEMP/clean" dist/*.whl
+          "$RUNNER_TEMP/clean/bin/usagegate" --help
+
+  npm:
+    if: vars.CI_AUTO != 'false' || github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+        working-directory: sdks/typescript
+      - run: npm run build
+        working-directory: sdks/typescript
+      - run: npm publish --dry-run --access public
+        working-directory: sdks/typescript
+      - run: npm publish --dry-run --access public
+        working-directory: npm/usagegate

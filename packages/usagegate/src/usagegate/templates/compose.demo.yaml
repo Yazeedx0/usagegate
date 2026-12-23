@@ -1,0 +1,69 @@
+# Zero-configuration local demo (synthetic 90-day data, disposable credentials).
+# Production single-server deployment lives in compose.yaml.
+# Prefer `uv run usagegate demo` / `usagegate init --mode demo`.
+name: usagegate-demo
+x-server: &server
+  image: usagegate-demo:local
+  build:
+    context: .
+    dockerfile: Dockerfile.backend
+  environment:
+    USAGEGATE_FRONTEND_ORIGINS: ${USAGEGATE_FRONTEND_ORIGINS:-http://localhost:5173}
+  volumes: [runtime:/run/usagegate:ro]
+  depends_on:
+    init: {condition: service_completed_successfully}
+  entrypoint: ["/bin/sh", "-ec", 'set -a; . /run/usagegate/runtime; exec "$$@"', "--"]
+services:
+  secrets:
+    image: postgres:17-alpine
+    user: root
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        test -s /secret/db || head -c 48 /dev/urandom | base64 > /secret/db
+        chown postgres /secret/db
+    volumes: [secret:/secret]
+  db:
+    image: postgres:17-alpine
+    depends_on:
+      secrets: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_PASSWORD_FILE: /secret/db
+      POSTGRES_DB: usagegate_demo
+    volumes: [secret:/secret:ro, data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "usagegate_demo"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+  init:
+    <<: *server
+    user: root
+    entrypoint: ["python", "packages/usagegate-server/benchmarks/dev_database.py"]
+    depends_on:
+      db: {condition: service_healthy}
+    volumes: [secret:/secret, runtime:/run/usagegate]
+  api:
+    <<: *server
+    environment:
+      USAGEGATE_FRONTEND_ORIGINS: ${USAGEGATE_FRONTEND_ORIGINS:-http://localhost:5173}
+      USAGEGATE_BOOTSTRAP_TOKEN: ${USAGEGATE_BOOTSTRAP_TOKEN:-}
+    ports: ["127.0.0.1:${USAGEGATE_PORT:-8491}:8000"]
+    command: ["uvicorn", "usagegate_server.api:app_from_env", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+  settlement:
+    <<: *server
+    command: ["usagegate-server", "worker"]
+  operations:
+    <<: *server
+    command: ["python", "-m", "usagegate_server.backend.worker"]
+  traffic:
+    <<: *server
+    profiles: ["tools"]
+    environment:
+      USAGEGATE_DEMO_ORG: ${USAGEGATE_DEMO_ORG:-}
+    command: ["python", "-m", "usagegate_server.demo_traffic", "--requests", "1000", "--budget", "10"]
+volumes:
+  secret: {}
+  runtime: {}
+  data: {}

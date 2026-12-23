@@ -1,0 +1,50 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Sample from '../../components/Sample.astro';
+import openaiPy from '../../snippets/openai.py?raw';
+import anthropicPy from '../../snippets/anthropic.py?raw';
+import geminiPy from '../../snippets/gemini.py?raw';
+import openaiTs from '../../snippets/openai.ts?raw';
+import anthropicTs from '../../snippets/anthropic.ts?raw';
+import geminiTs from '../../snippets/gemini.ts?raw';
+import openaiGo from '../../snippets/openai.go?raw';
+import anthropicGo from '../../snippets/anthropic.go?raw';
+
+const noGemini = { go: 'The Go SDK has no Gemini guard yet. For a Gemini call from Go, use Reserve and Settle yourself. See the Go guide in sdks/go.' };
+const examples = [
+  { id: 'openai', title: 'OpenAI chat completion', sources: { python: openaiPy, typescript: openaiTs, go: openaiGo }, note: {} },
+  { id: 'anthropic', title: 'Anthropic message', sources: { python: anthropicPy, typescript: anthropicTs, go: anthropicGo }, note: {} },
+  { id: 'gemini', title: 'Google Gemini', sources: { python: geminiPy, typescript: geminiTs, go: null }, note: noGemini },
+];
+const headings = [
+  ...examples.map((e) => ({ depth: 2, slug: e.id, text: e.title })),
+  { depth: 2, slug: 'how-checked', text: 'How these were checked' },
+];
+---
+<Docs title="Examples" description="Guarded calls for OpenAI, Anthropic and Gemini in Python, TypeScript and Go, each checked against the SDK in this repository." headings={headings}>
+  <article class="prose">
+    <h1>Examples</h1>
+    <p class="dlead">The same call for each provider and language. The highlighted lines are what UsageGate adds. Everything else is the code you already have.</p>
+    <p>Use the language switch in the header. These samples start the call with <code>tags</code> that choose the budgets. They do not set a failure policy, so every budget uses its own, which is <code>fail_closed</code> unless you changed it.</p>
+    {examples.map((e) => (
+      <section>
+        <h2 id={e.id}>{e.title}</h2>
+        <Sample sources={e.sources} note={e.note} />
+      </section>
+    ))}
+
+    <h2 id="how-checked">How these were checked</h2>
+    <p>The files shown above are the files that were checked. Nothing is sent to a provider by the checks.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Language</th><th>Check</th><th>Against</th></tr></thead>
+      <tbody>
+        <tr><td>Python</td><td><code>mypy --strict</code>, then the SDK computes the hold it would reserve for the call</td><td><code>packages/usagegate</code> in this repository, with the real provider packages</td></tr>
+        <tr><td>TypeScript</td><td><code>tsc</code> in strict mode</td><td><code>sdks/typescript</code> and the real <code>openai</code>, <code>@anthropic-ai/sdk</code> and <code>@google/genai</code> packages</td></tr>
+        <tr><td>Go</td><td><code>go vet</code>, which compiles the program, in the pinned Go container</td><td><code>sdks/go</code>, <code>openai-go/v4</code> and <code>anthropic-sdk-go</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>To run them yourself, from <code>website/</code>:</p>
+    <pre class="astro-code" tabindex="0"><code>npm run check:snippets</code></pre>
+    <p class="fine">These checks prove the code compiles and uses the SDK's real names and types. They do not prove a call succeeds against a live provider. No paid provider call was made.</p>
+  </article>
+</Docs>

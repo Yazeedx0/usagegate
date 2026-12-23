@@ -1,0 +1,6133 @@
+{
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "started": "2026-12-20T19:50:55.137891+00:00",
+  "runs": [
+    {
+      "case": {
+        "rate": 1000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 1,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 10000
+      },
+      "elapsed_s": 10.000377209,
+      "clock_drift_ms": -0.005209,
+      "wall_start_utc": "2026-12-20T19:50:55.322443+00:00",
+      "wall_end_utc": "2026-12-20T19:51:05.422815+00:00",
+      "within_window": 9999,
+      "throughput": 999.9622805228126,
+      "client_cores": 0.2579876684729563,
+      "db_cores": 0.5182260520469134,
+      "database": {
+        "wal_sync": 10096,
+        "wal_sync_time": 898.1320000000001,
+        "wal_bytes": 12332818,
+        "deadlocks": 0,
+        "cpu_us": 5182456,
+        "counter_updates": 10000,
+        "counter_hot_updates": 9998,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 10000,
+          "p50_ms": 0.071,
+          "p95_ms": 0.246,
+          "p99_ms": 0.307,
+          "p99.9_ms": 8.437,
+          "p100_ms": 17.979
+        },
+        "pool": {
+          "n": 10000,
+          "p50_ms": 0.005,
+          "p95_ms": 0.011,
+          "p99_ms": 0.015,
+          "p99.9_ms": 0.02,
+          "p100_ms": 0.671
+        },
+        "transaction": {
+          "n": 10000,
+          "p50_ms": 0.788,
+          "p95_ms": 1.101,
+          "p99_ms": 2.545,
+          "p99.9_ms": 26.263,
+          "p100_ms": 35.603
+        },
+        "service": {
+          "n": 10000,
+          "p50_ms": 0.812,
+          "p95_ms": 1.142,
+          "p99_ms": 2.593,
+          "p99.9_ms": 26.305,
+          "p100_ms": 35.631
+        },
+        "arrival": {
+          "n": 10000,
+          "p50_ms": 0.926,
+          "p95_ms": 1.438,
+          "p99_ms": 2.903,
+          "p99.9_ms": 27.676,
+          "p100_ms": 35.962
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 10000,
+          "p50_ms": 0.926,
+          "p95_ms": 1.438,
+          "p99_ms": 2.903,
+          "p99.9_ms": 27.676,
+          "p100_ms": 35.962
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 951,
+      "progress": [
+        {
+          "at": "2026-12-20T19:50:55.33044+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 477,
+        "Lock:transactionid": 13,
+        "Lock:tuple": 41,
+        "IO:WalSync": 43,
+        "Client:ClientRead": 22,
+        "IO:WalWrite": 4,
+        "IO:WalInitSync": 1
+      },
+      "lock_age": {
+        "n": 52,
+        "p50_ms": 0.591,
+        "p95_ms": 1.69,
+        "p99_ms": 2.454,
+        "p99.9_ms": 2.454,
+        "p100_ms": 2.454
+      },
+      "commit_probe": {
+        "n": 96,
+        "p50_ms": 0.292,
+        "p95_ms": 0.554,
+        "p99_ms": 0.808,
+        "p99.9_ms": 0.808,
+        "p100_ms": 0.808
+      },
+      "statements": [
+        {
+          "calls": 10000,
+          "mean_ms": 0.4988,
+          "total_ms": 4987.57,
+          "shared_blks_hit": 444951,
+          "shared_blks_read": 5,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0653,
+          "total_ms": 653.14,
+          "shared_blks_hit": 31877,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0366,
+          "total_ms": 365.68,
+          "shared_blks_hit": 20326,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0354,
+          "total_ms": 353.57,
+          "shared_blks_hit": 140924,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.027,
+          "total_ms": 270.27,
+          "shared_blks_hit": 20992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0157,
+          "total_ms": 157.02,
+          "shared_blks_hit": 80980,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0152,
+          "total_ms": 152.38,
+          "shared_blks_hit": 50151,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.006,
+          "total_ms": 59.89,
+          "shared_blks_hit": 19881,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0036,
+          "total_ms": 36.26,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0035,
+          "total_ms": 34.82,
+          "shared_blks_hit": 20000,
+          "shared_blks_read": 0,
+          "sql": "(SELECT o.admission_paused FROM orgs o WHERE o.org_id = p_org)"
+        }
+      ],
+      "held": 10000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 10000,
+      "mismatches": 0,
+      "counter_lock_statements": 10000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 1000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 1,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 10000
+      },
+      "elapsed_s": 10.011007625,
+      "clock_drift_ms": -0.004625,
+      "wall_start_utc": "2026-12-20T19:51:06.805076+00:00",
+      "wall_end_utc": "2026-12-20T19:51:16.916079+00:00",
+      "within_window": 9962,
+      "throughput": 998.9004478457782,
+      "client_cores": 0.26834991048166346,
+      "db_cores": 0.6505534951083408,
+      "database": {
+        "wal_sync": 10075,
+        "wal_sync_time": 886.2179999999998,
+        "wal_bytes": 20809355,
+        "deadlocks": 0,
+        "cpu_us": 6512696,
+        "counter_updates": 227,
+        "counter_hot_updates": 227,
+        "lease_updates": 10171
+      },
+      "latency": {
+        "schedule": {
+          "n": 10000,
+          "p50_ms": 0.089,
+          "p95_ms": 0.24,
+          "p99_ms": 0.315,
+          "p99.9_ms": 1.674,
+          "p100_ms": 5.04
+        },
+        "pool": {
+          "n": 10000,
+          "p50_ms": 0.004,
+          "p95_ms": 0.012,
+          "p99_ms": 0.015,
+          "p99.9_ms": 0.21,
+          "p100_ms": 9.025
+        },
+        "transaction": {
+          "n": 10000,
+          "p50_ms": 0.902,
+          "p95_ms": 1.266,
+          "p99_ms": 1.984,
+          "p99.9_ms": 37.675,
+          "p100_ms": 66.391
+        },
+        "service": {
+          "n": 10000,
+          "p50_ms": 0.929,
+          "p95_ms": 1.316,
+          "p99_ms": 2.021,
+          "p99.9_ms": 37.696,
+          "p100_ms": 66.415
+        },
+        "arrival": {
+          "n": 10000,
+          "p50_ms": 1.07,
+          "p95_ms": 1.586,
+          "p99_ms": 2.417,
+          "p99.9_ms": 39.293,
+          "p100_ms": 66.691
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 10000,
+          "p50_ms": 1.07,
+          "p95_ms": 1.586,
+          "p99_ms": 2.417,
+          "p99.9_ms": 39.293,
+          "p100_ms": 66.691
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 947,
+      "progress": [
+        {
+          "at": "2026-12-20T19:51:06.81396+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 1,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 597,
+        "Lock:tuple": 52,
+        "Lock:transactionid": 9,
+        "LWLock:WALWrite": 5,
+        "IO:WalSync": 60,
+        "Client:ClientRead": 20,
+        "IO:WalWrite": 1
+      },
+      "lock_age": {
+        "n": 58,
+        "p50_ms": 0.961,
+        "p95_ms": 4.649,
+        "p99_ms": 5.655,
+        "p99.9_ms": 5.655,
+        "p100_ms": 5.655
+      },
+      "commit_probe": {
+        "n": 96,
+        "p50_ms": 0.289,
+        "p95_ms": 0.679,
+        "p99_ms": 5.145,
+        "p99.9_ms": 5.145,
+        "p100_ms": 5.145
+      },
+      "statements": [
+        {
+          "calls": 10000,
+          "mean_ms": 0.6404,
+          "total_ms": 6403.9,
+          "shared_blks_hit": 767181,
+          "shared_blks_read": 11,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 251,
+          "mean_ms": 2.7028,
+          "total_ms": 678.41,
+          "shared_blks_hit": 1524,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 9976,
+          "mean_ms": 0.0565,
+          "total_ms": 563.27,
+          "shared_blks_hit": 179088,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0355,
+          "total_ms": 354.9,
+          "shared_blks_hit": 142079,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0355,
+          "total_ms": 354.55,
+          "shared_blks_hit": 20108,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0286,
+          "total_ms": 286.23,
+          "shared_blks_hit": 20994,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 9976,
+          "mean_ms": 0.0269,
+          "total_ms": 267.97,
+          "shared_blks_hit": 119716,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0172,
+          "total_ms": 171.67,
+          "shared_blks_hit": 61639,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0149,
+          "total_ms": 148.74,
+          "shared_blks_hit": 80868,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 9976,
+          "mean_ms": 0.0069,
+          "total_ms": 69.02,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($38, k.n, $39, k.s, $40, k.w)\n                         || CASE WHEN k.l IS"
+        }
+      ],
+      "held": 10000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 10000,
+      "mismatches": 0,
+      "counter_lock_statements": 251,
+      "lease_lock_statements": 10000,
+      "escrow": {
+        "leases": 8,
+        "refills": 195,
+        "lease_admissions": 9976,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 1000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 10000
+      },
+      "elapsed_s": 10.000251916,
+      "clock_drift_ms": -0.005916,
+      "wall_start_utc": "2026-12-20T19:51:18.312817+00:00",
+      "wall_end_utc": "2026-12-20T19:51:28.413063+00:00",
+      "within_window": 9999,
+      "throughput": 999.9748090346008,
+      "client_cores": 0.2869307717547703,
+      "db_cores": 0.701754121690868,
+      "database": {
+        "wal_sync": 10111,
+        "wal_sync_time": 899.738,
+        "wal_bytes": 19809170,
+        "deadlocks": 0,
+        "cpu_us": 7017718,
+        "counter_updates": 30000,
+        "counter_hot_updates": 29987,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 10000,
+          "p50_ms": 0.166,
+          "p95_ms": 0.272,
+          "p99_ms": 0.317,
+          "p99.9_ms": 0.378,
+          "p100_ms": 1.097
+        },
+        "pool": {
+          "n": 10000,
+          "p50_ms": 0.006,
+          "p95_ms": 0.011,
+          "p99_ms": 0.014,
+          "p99.9_ms": 0.02,
+          "p100_ms": 1.753
+        },
+        "transaction": {
+          "n": 10000,
+          "p50_ms": 1.008,
+          "p95_ms": 1.358,
+          "p99_ms": 1.828,
+          "p99.9_ms": 32.106,
+          "p100_ms": 50.154
+        },
+        "service": {
+          "n": 10000,
+          "p50_ms": 1.041,
+          "p95_ms": 1.394,
+          "p99_ms": 1.848,
+          "p99.9_ms": 32.14,
+          "p100_ms": 50.183
+        },
+        "arrival": {
+          "n": 10000,
+          "p50_ms": 1.277,
+          "p95_ms": 1.62,
+          "p99_ms": 2.045,
+          "p99.9_ms": 32.279,
+          "p100_ms": 50.416
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 10000,
+          "p50_ms": 1.277,
+          "p95_ms": 1.62,
+          "p99_ms": 2.045,
+          "p99.9_ms": 32.279,
+          "p100_ms": 50.416
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 945,
+      "progress": [
+        {
+          "at": "2026-12-20T19:51:18.320982+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 614,
+        "Lock:transactionid": 10,
+        "Lock:tuple": 44,
+        "LWLock:LockManager": 2,
+        "IO:WalSync": 59,
+        "IO:DataFileExtend": 3,
+        "Client:ClientRead": 42,
+        "IO:WalInitWrite": 1,
+        "IO:WalWrite": 1
+      },
+      "lock_age": {
+        "n": 52,
+        "p50_ms": 0.618,
+        "p95_ms": 2.923,
+        "p99_ms": 10.328,
+        "p99.9_ms": 10.328,
+        "p100_ms": 10.328
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.286,
+        "p95_ms": 0.448,
+        "p99_ms": 7.346,
+        "p99.9_ms": 7.346,
+        "p100_ms": 7.346
+      },
+      "statements": [
+        {
+          "calls": 10000,
+          "mean_ms": 0.6855,
+          "total_ms": 6855.2,
+          "shared_blks_hit": 4700862,
+          "shared_blks_read": 6,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0284,
+          "total_ms": 850.77,
+          "shared_blks_hit": 121483,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 2802,
+          "mean_ms": 0.1856,
+          "total_ms": 519.95,
+          "shared_blks_hit": 3921908,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0501,
+          "total_ms": 501.47,
+          "shared_blks_hit": 109821,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0154,
+          "total_ms": 461.19,
+          "shared_blks_hit": 193847,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0453,
+          "total_ms": 452.79,
+          "shared_blks_hit": 20992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0356,
+          "total_ms": 355.59,
+          "shared_blks_hit": 141555,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0157,
+          "total_ms": 156.85,
+          "shared_blks_hit": 80989,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0058,
+          "total_ms": 58.03,
+          "shared_blks_hit": 19881,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0056,
+          "total_ms": 56.37,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 10000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 10000,
+      "mismatches": 0,
+      "counter_lock_statements": 30000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 1000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 10000
+      },
+      "elapsed_s": 10.000843834,
+      "clock_drift_ms": -0.005834,
+      "wall_start_utc": "2026-12-20T19:51:29.813801+00:00",
+      "wall_end_utc": "2026-12-20T19:51:39.914639+00:00",
+      "within_window": 9999,
+      "throughput": 999.9156237199575,
+      "client_cores": 0.24990541213164594,
+      "db_cores": 0.9098356249765234,
+      "database": {
+        "wal_sync": 10071,
+        "wal_sync_time": 951.1979999999999,
+        "wal_bytes": 36335674,
+        "deadlocks": 0,
+        "cpu_us": 9099124,
+        "counter_updates": 10420,
+        "counter_hot_updates": 10410,
+        "lease_updates": 20380
+      },
+      "latency": {
+        "schedule": {
+          "n": 10000,
+          "p50_ms": 0.182,
+          "p95_ms": 0.238,
+          "p99_ms": 0.301,
+          "p99.9_ms": 1.215,
+          "p100_ms": 5.026
+        },
+        "pool": {
+          "n": 10000,
+          "p50_ms": 0.005,
+          "p95_ms": 0.011,
+          "p99_ms": 0.014,
+          "p99.9_ms": 0.025,
+          "p100_ms": 3.544
+        },
+        "transaction": {
+          "n": 10000,
+          "p50_ms": 1.167,
+          "p95_ms": 1.585,
+          "p99_ms": 3.651,
+          "p99.9_ms": 33.303,
+          "p100_ms": 46.62
+        },
+        "service": {
+          "n": 10000,
+          "p50_ms": 1.195,
+          "p95_ms": 1.62,
+          "p99_ms": 3.669,
+          "p99.9_ms": 33.333,
+          "p100_ms": 46.651
+        },
+        "arrival": {
+          "n": 10000,
+          "p50_ms": 1.417,
+          "p95_ms": 1.858,
+          "p99_ms": 4.18,
+          "p99.9_ms": 33.48,
+          "p100_ms": 46.888
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 10000,
+          "p50_ms": 1.417,
+          "p95_ms": 1.858,
+          "p99_ms": 4.18,
+          "p99.9_ms": 33.48,
+          "p100_ms": 46.888
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 948,
+      "progress": [
+        {
+          "at": "2026-12-20T19:51:29.823288+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 856,
+        "Lock:transactionid": 27,
+        "IO:DataFileExtend": 1,
+        "Lock:tuple": 21,
+        "IO:WalSync": 79,
+        "LWLock:BufferContent": 2,
+        "LWLock:LockManager": 2,
+        "Client:ClientRead": 17,
+        "LWLock:WALWrite": 19,
+        "IO:WalWrite": 3,
+        "IO:WalInitSync": 2
+      },
+      "lock_age": {
+        "n": 46,
+        "p50_ms": 2.295,
+        "p95_ms": 9.356,
+        "p99_ms": 14.638,
+        "p99.9_ms": 14.638,
+        "p100_ms": 14.638
+      },
+      "commit_probe": {
+        "n": 96,
+        "p50_ms": 0.313,
+        "p95_ms": 0.433,
+        "p99_ms": 0.63,
+        "p99.9_ms": 0.63,
+        "p100_ms": 0.63
+      },
+      "statements": [
+        {
+          "calls": 10000,
+          "mean_ms": 0.8758,
+          "total_ms": 8757.54,
+          "shared_blks_hit": 5205378,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 19988,
+          "mean_ms": 0.0529,
+          "total_ms": 1056.74,
+          "shared_blks_hit": 359395,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0619,
+          "total_ms": 618.69,
+          "shared_blks_hit": 109739,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 2802,
+          "mean_ms": 0.1993,
+          "total_ms": 558.39,
+          "shared_blks_hit": 3924301,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0526,
+          "total_ms": 526.1,
+          "shared_blks_hit": 20993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 10432,
+          "mean_ms": 0.0465,
+          "total_ms": 485.45,
+          "shared_blks_hit": 41837,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.038,
+          "total_ms": 379.69,
+          "shared_blks_hit": 142121,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0275,
+          "total_ms": 275.47,
+          "shared_blks_hit": 120165,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 10012,
+          "mean_ms": 0.0182,
+          "total_ms": 181.96,
+          "shared_blks_hit": 74015,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0086,
+          "total_ms": 172.94,
+          "shared_blks_hit": 130144,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        }
+      ],
+      "held": 10000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 10000,
+      "mismatches": 0,
+      "counter_lock_statements": 10432,
+      "lease_lock_statements": 20000,
+      "escrow": {
+        "leases": 16,
+        "refills": 392,
+        "lease_admissions": 19988,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 1,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000326708,
+      "clock_drift_ms": -0.006708,
+      "wall_start_utc": "2026-12-20T19:51:41.326738+00:00",
+      "wall_end_utc": "2026-12-20T19:51:51.427058+00:00",
+      "within_window": 19999,
+      "throughput": 1999.9346605346927,
+      "client_cores": 0.2591845322339843,
+      "db_cores": 1.0211902368980086,
+      "database": {
+        "wal_sync": 20100,
+        "wal_sync_time": 1686.1220000000003,
+        "wal_bytes": 24707456,
+        "deadlocks": 0,
+        "cpu_us": 10212236,
+        "counter_updates": 20000,
+        "counter_hot_updates": 19996,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.068,
+          "p95_ms": 0.085,
+          "p99_ms": 0.116,
+          "p99.9_ms": 0.17,
+          "p100_ms": 0.536
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.004,
+          "p99_ms": 2.377,
+          "p99.9_ms": 24.813,
+          "p100_ms": 28.067
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 0.716,
+          "p95_ms": 0.845,
+          "p99_ms": 6.081,
+          "p99.9_ms": 39.438,
+          "p100_ms": 70.838
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 0.73,
+          "p95_ms": 0.86,
+          "p99_ms": 18.462,
+          "p99.9_ms": 49.579,
+          "p100_ms": 73.63
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 0.823,
+          "p95_ms": 0.955,
+          "p99_ms": 18.647,
+          "p99.9_ms": 49.74,
+          "p100_ms": 73.738
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 0.823,
+          "p95_ms": 0.955,
+          "p99_ms": 18.647,
+          "p99.9_ms": 49.74,
+          "p100_ms": 73.738
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 958,
+      "progress": [
+        {
+          "at": "2026-12-20T19:51:41.337028+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "Lock:transactionid": 120,
+        "running": 877,
+        "IO:WalSync": 151,
+        "Lock:tuple": 102,
+        "Client:ClientRead": 18,
+        "LWLock:LockManager": 35,
+        "IO:DataFileExtend": 1,
+        "IO:WalWrite": 1
+      },
+      "lock_age": {
+        "n": 168,
+        "p50_ms": 0.662,
+        "p95_ms": 1.377,
+        "p99_ms": 1.628,
+        "p99.9_ms": 2.745,
+        "p100_ms": 2.745
+      },
+      "commit_probe": {
+        "n": 97,
+        "p50_ms": 0.28,
+        "p95_ms": 0.493,
+        "p99_ms": 5.448,
+        "p99.9_ms": 5.448,
+        "p100_ms": 5.448
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 0.5985,
+          "total_ms": 11970.63,
+          "shared_blks_hit": 840372,
+          "shared_blks_read": 6,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1511,
+          "total_ms": 3021.69,
+          "shared_blks_hit": 73736,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0405,
+          "total_ms": 810.54,
+          "shared_blks_hit": 41830,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.037,
+          "total_ms": 739.68,
+          "shared_blks_hit": 281998,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.027,
+          "total_ms": 540.39,
+          "shared_blks_hit": 40992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0161,
+          "total_ms": 321.83,
+          "shared_blks_hit": 161534,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0155,
+          "total_ms": 310.14,
+          "shared_blks_hit": 100648,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0062,
+          "total_ms": 123.41,
+          "shared_blks_hit": 39819,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0034,
+          "total_ms": 68.46,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0033,
+          "total_ms": 66.95,
+          "shared_blks_hit": 40000,
+          "shared_blks_read": 0,
+          "sql": "(SELECT o.admission_paused FROM orgs o WHERE o.org_id = p_org)"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 1,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.00086525,
+      "clock_drift_ms": -0.00625,
+      "wall_start_utc": "2026-12-20T19:51:52.840657+00:00",
+      "wall_end_utc": "2026-12-20T19:52:02.941516+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8269649718557,
+      "client_cores": 0.35759345922594044,
+      "db_cores": 1.2991957870845223,
+      "database": {
+        "wal_sync": 20023,
+        "wal_sync_time": 1555.576,
+        "wal_bytes": 41744323,
+        "deadlocks": 0,
+        "cpu_us": 12993082,
+        "counter_updates": 430,
+        "counter_hot_updates": 430,
+        "lease_updates": 20370
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.051,
+          "p95_ms": 0.152,
+          "p99_ms": 0.216,
+          "p99.9_ms": 2.616,
+          "p100_ms": 5.573
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.011,
+          "p99_ms": 0.013,
+          "p99.9_ms": 22.318,
+          "p100_ms": 40.817
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 0.858,
+          "p95_ms": 1.204,
+          "p99_ms": 2.74,
+          "p99.9_ms": 38.1,
+          "p100_ms": 91.173
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 0.876,
+          "p95_ms": 1.243,
+          "p99_ms": 4.82,
+          "p99.9_ms": 43.383,
+          "p100_ms": 91.207
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 0.964,
+          "p95_ms": 1.425,
+          "p99_ms": 5.107,
+          "p99.9_ms": 43.536,
+          "p100_ms": 91.33
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 0.964,
+          "p95_ms": 1.425,
+          "p99_ms": 5.107,
+          "p99.9_ms": 43.536,
+          "p100_ms": 91.33
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 950,
+      "progress": [
+        {
+          "at": "2026-12-20T19:51:52.849627+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 1,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1140,
+        "Lock:tuple": 60,
+        "Lock:transactionid": 21,
+        "LWLock:LockManager": 1,
+        "IO:WalSync": 137,
+        "LWLock:WALWrite": 11,
+        "Client:ClientRead": 44,
+        "IO:WalWrite": 4,
+        "IO:DataFileExtend": 1
+      },
+      "lock_age": {
+        "n": 78,
+        "p50_ms": 1.451,
+        "p95_ms": 3.849,
+        "p99_ms": 4.296,
+        "p99.9_ms": 4.296,
+        "p100_ms": 4.296
+      },
+      "commit_probe": {
+        "n": 96,
+        "p50_ms": 0.314,
+        "p95_ms": 0.642,
+        "p99_ms": 4.07,
+        "p99.9_ms": 4.07,
+        "p100_ms": 4.07
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 0.642,
+          "total_ms": 12840.31,
+          "shared_blks_hit": 1472474,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 19974,
+          "mean_ms": 0.0569,
+          "total_ms": 1136.72,
+          "shared_blks_hit": 361772,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 456,
+          "mean_ms": 1.9717,
+          "total_ms": 899.08,
+          "shared_blks_hit": 2228,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0384,
+          "total_ms": 767.37,
+          "shared_blks_hit": 284439,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0349,
+          "total_ms": 698.46,
+          "shared_blks_hit": 40380,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0304,
+          "total_ms": 608.06,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 19974,
+          "mean_ms": 0.027,
+          "total_ms": 539.66,
+          "shared_blks_hit": 239715,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.016,
+          "total_ms": 320.55,
+          "shared_blks_hit": 127758,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.016,
+          "total_ms": 319.14,
+          "shared_blks_hit": 161348,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 19974,
+          "mean_ms": 0.007,
+          "total_ms": 139.96,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($38, k.n, $39, k.s, $40, k.w)\n                         || CASE WHEN k.l IS"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 456,
+      "lease_lock_statements": 20000,
+      "escrow": {
+        "leases": 8,
+        "refills": 396,
+        "lease_admissions": 19974,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000537708,
+      "clock_drift_ms": -0.006708,
+      "wall_start_utc": "2026-12-20T19:52:04.359784+00:00",
+      "wall_end_utc": "2026-12-20T19:52:14.460315+00:00",
+      "within_window": 19999,
+      "throughput": 1999.892464182287,
+      "client_cores": 0.36481738347743653,
+      "db_cores": 1.5129102496055506,
+      "database": {
+        "wal_sync": 20102,
+        "wal_sync_time": 1634.6149999999998,
+        "wal_bytes": 37482951,
+        "deadlocks": 0,
+        "cpu_us": 15129916,
+        "counter_updates": 60000,
+        "counter_hot_updates": 59915,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.062,
+          "p95_ms": 0.152,
+          "p99_ms": 0.219,
+          "p99.9_ms": 0.864,
+          "p100_ms": 3.04
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.011,
+          "p99_ms": 15.854,
+          "p99.9_ms": 40.25,
+          "p100_ms": 44.513
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 0.937,
+          "p95_ms": 2.588,
+          "p99_ms": 17.85,
+          "p99.9_ms": 50.975,
+          "p100_ms": 96.639
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 0.962,
+          "p95_ms": 2.788,
+          "p99_ms": 33.443,
+          "p99.9_ms": 69.205,
+          "p100_ms": 126.309
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.083,
+          "p95_ms": 2.944,
+          "p99_ms": 33.589,
+          "p99.9_ms": 69.39,
+          "p100_ms": 126.408
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.083,
+          "p95_ms": 2.944,
+          "p99_ms": 33.589,
+          "p99.9_ms": 69.39,
+          "p100_ms": 126.408
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 943,
+      "progress": [
+        {
+          "at": "2026-12-20T19:52:04.370199+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1325,
+        "Lock:transactionid": 388,
+        "IO:WalSync": 157,
+        "Lock:tuple": 428,
+        "LWLock:LockManager": 53,
+        "Client:ClientRead": 39,
+        "IO:WalWrite": 2,
+        "IO:WalInitWrite": 1,
+        "LWLock:BufferContent": 1
+      },
+      "lock_age": {
+        "n": 686,
+        "p50_ms": 0.648,
+        "p95_ms": 3.213,
+        "p99_ms": 28.364,
+        "p99.9_ms": 44.359,
+        "p100_ms": 44.359
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.327,
+        "p95_ms": 0.623,
+        "p99_ms": 1.407,
+        "p99.9_ms": 1.407,
+        "p100_ms": 1.407
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1814,
+          "total_ms": 23627.59,
+          "shared_blks_hit": 10924881,
+          "shared_blks_read": 6,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.1556,
+          "total_ms": 9334.21,
+          "shared_blks_hit": 285144,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1128,
+          "total_ms": 2256.95,
+          "shared_blks_hit": 224766,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.3226,
+          "total_ms": 1393.62,
+          "shared_blks_hit": 9387132,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0491,
+          "total_ms": 982.03,
+          "shared_blks_hit": 40992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.0159,
+          "total_ms": 955.41,
+          "shared_blks_hit": 387191,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0386,
+          "total_ms": 772.83,
+          "shared_blks_hit": 283329,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0165,
+          "total_ms": 330.6,
+          "shared_blks_hit": 161554,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0072,
+          "total_ms": 143.3,
+          "shared_blks_hit": 39822,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0057,
+          "total_ms": 114.77,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 60000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000781708,
+      "clock_drift_ms": -0.006708,
+      "wall_start_utc": "2026-12-20T19:52:15.881378+00:00",
+      "wall_end_utc": "2026-12-20T19:52:25.982153+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8436706203927,
+      "client_cores": 0.36198100365535946,
+      "db_cores": 1.8938978524897527,
+      "database": {
+        "wal_sync": 19939,
+        "wal_sync_time": 1787.460000000001,
+        "wal_bytes": 72880533,
+        "deadlocks": 0,
+        "cpu_us": 18940459,
+        "counter_updates": 20825,
+        "counter_hot_updates": 20806,
+        "lease_updates": 40771
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.089,
+          "p95_ms": 0.139,
+          "p99_ms": 0.193,
+          "p99.9_ms": 0.286,
+          "p100_ms": 0.679
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.004,
+          "p95_ms": 0.011,
+          "p99_ms": 0.015,
+          "p99.9_ms": 30.134,
+          "p100_ms": 39.372
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.171,
+          "p95_ms": 2.046,
+          "p99_ms": 5.137,
+          "p99.9_ms": 48.419,
+          "p100_ms": 101.494
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.193,
+          "p95_ms": 2.071,
+          "p99_ms": 10.241,
+          "p99.9_ms": 57.956,
+          "p100_ms": 101.516
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.333,
+          "p95_ms": 2.21,
+          "p99_ms": 10.461,
+          "p99.9_ms": 58.29,
+          "p100_ms": 101.64
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.333,
+          "p95_ms": 2.21,
+          "p99_ms": 10.461,
+          "p99.9_ms": 58.29,
+          "p100_ms": 101.64
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 939,
+      "progress": [
+        {
+          "at": "2026-12-20T19:52:15.891526+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1659,
+        "Lock:transactionid": 134,
+        "Lock:tuple": 60,
+        "IO:WalSync": 195,
+        "LWLock:WALWrite": 49,
+        "LWLock:BufferContent": 2,
+        "LWLock:LockManager": 5,
+        "IO:WalInitSync": 2,
+        "IO:WalWrite": 11,
+        "Client:ClientRead": 45,
+        "IO:DataFileExtend": 2,
+        "IO:WalInitWrite": 1
+      },
+      "lock_age": {
+        "n": 193,
+        "p50_ms": 1.591,
+        "p95_ms": 32.756,
+        "p99_ms": 51.576,
+        "p99.9_ms": 57.215,
+        "p100_ms": 57.215
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.379,
+        "p95_ms": 1.05,
+        "p99_ms": 2.248,
+        "p99.9_ms": 2.248,
+        "p100_ms": 2.248
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 0.9851,
+          "total_ms": 19702.45,
+          "shared_blks_hit": 11863227,
+          "shared_blks_read": 11,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 39981,
+          "mean_ms": 0.0548,
+          "total_ms": 2192.45,
+          "shared_blks_hit": 736065,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0997,
+          "total_ms": 1994.56,
+          "shared_blks_hit": 213117,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.3292,
+          "total_ms": 1422.27,
+          "shared_blks_hit": 9366525,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0535,
+          "total_ms": 1070.47,
+          "shared_blks_hit": 40994,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20844,
+          "mean_ms": 0.0498,
+          "total_ms": 1037.14,
+          "shared_blks_hit": 84070,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0415,
+          "total_ms": 829.09,
+          "shared_blks_hit": 284538,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0196,
+          "total_ms": 784.09,
+          "shared_blks_hit": 263056,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0286,
+          "total_ms": 572.14,
+          "shared_blks_hit": 240260,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20019,
+          "mean_ms": 0.0181,
+          "total_ms": 362.33,
+          "shared_blks_hit": 141796,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20844,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 16,
+        "refills": 790,
+        "lease_admissions": 39981,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 3000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 1,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 30000
+      },
+      "elapsed_s": 11.530145042,
+      "clock_drift_ms": -0.007042,
+      "wall_start_utc": "2026-12-20T19:52:27.420657+00:00",
+      "wall_end_utc": "2026-12-20T19:52:39.050795+00:00",
+      "within_window": 25793,
+      "throughput": 2601.875335541855,
+      "client_cores": 0.479042282632198,
+      "db_cores": 3.551805276587951,
+      "database": {
+        "wal_sync": 30140,
+        "wal_sync_time": 5203.515000000001,
+        "wal_bytes": 47369807,
+        "deadlocks": 0,
+        "cpu_us": 40952830,
+        "counter_updates": 30000,
+        "counter_hot_updates": 29235,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 30000,
+          "p50_ms": 81.198,
+          "p95_ms": 1423.583,
+          "p99_ms": 1440.092,
+          "p99.9_ms": 1441.012,
+          "p100_ms": 1441.186
+        },
+        "pool": {
+          "n": 30000,
+          "p50_ms": 83.279,
+          "p95_ms": 160.042,
+          "p99_ms": 279.821,
+          "p99.9_ms": 380.871,
+          "p100_ms": 425.875
+        },
+        "transaction": {
+          "n": 30000,
+          "p50_ms": 8.736,
+          "p95_ms": 33.336,
+          "p99_ms": 54.731,
+          "p99.9_ms": 118.191,
+          "p100_ms": 188.361
+        },
+        "service": {
+          "n": 30000,
+          "p50_ms": 93.374,
+          "p95_ms": 177.49,
+          "p99_ms": 303.109,
+          "p99.9_ms": 425.07,
+          "p100_ms": 540.004
+        },
+        "arrival": {
+          "n": 30000,
+          "p50_ms": 179.103,
+          "p95_ms": 1505.904,
+          "p99_ms": 1548.782,
+          "p99.9_ms": 1568.443,
+          "p100_ms": 1609.147
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 30000,
+          "p50_ms": 179.103,
+          "p95_ms": 1505.904,
+          "p99_ms": 1548.782,
+          "p99.9_ms": 1568.443,
+          "p100_ms": 1609.147
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 970,
+      "progress": [
+        {
+          "at": "2026-12-20T19:52:27.428997+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 2707,
+        "Lock:transactionid": 11877,
+        "Lock:tuple": 8619,
+        "IO:WalSync": 402,
+        "LWLock:LockManager": 5672,
+        "Client:ClientRead": 61,
+        "LWLock:BufferContent": 28,
+        "IO:DataFileExtend": 4,
+        "IO:WalWrite": 14,
+        "IO:WalInitSync": 2,
+        "LWLock:ProcArray": 1,
+        "Timeout:SpinDelay": 11
+      },
+      "lock_age": {
+        "n": 16899,
+        "p50_ms": 0.64,
+        "p95_ms": 1.495,
+        "p99_ms": 2.464,
+        "p99.9_ms": 5.176,
+        "p100_ms": 9.782
+      },
+      "commit_probe": {
+        "n": 112,
+        "p50_ms": 0.677,
+        "p95_ms": 1.956,
+        "p99_ms": 4.467,
+        "p99.9_ms": 6.389,
+        "p100_ms": 6.389
+      },
+      "statements": [
+        {
+          "calls": 30000,
+          "mean_ms": 11.3713,
+          "total_ms": 341138.58,
+          "shared_blks_hit": 3245096,
+          "shared_blks_read": 5,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 9.8291,
+          "total_ms": 294871.9,
+          "shared_blks_hit": 1568403,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.9018,
+          "total_ms": 27054.4,
+          "shared_blks_hit": 435195,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0623,
+          "total_ms": 1869.66,
+          "shared_blks_hit": 431656,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.04,
+          "total_ms": 1200.82,
+          "shared_blks_hit": 60992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0374,
+          "total_ms": 1121.67,
+          "shared_blks_hit": 309361,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0322,
+          "total_ms": 965.94,
+          "shared_blks_hit": 252497,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0089,
+          "total_ms": 265.99,
+          "shared_blks_hit": 67073,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0058,
+          "total_ms": 175.37,
+          "shared_blks_hit": 60000,
+          "shared_blks_read": 0,
+          "sql": "(SELECT o.admission_paused FROM orgs o WHERE o.org_id = p_org)"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0048,
+          "total_ms": 143.08,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 30000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 30000,
+      "mismatches": 0,
+      "counter_lock_statements": 30000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 3000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 1,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 30000
+      },
+      "elapsed_s": 10.00081225,
+      "clock_drift_ms": -0.00625,
+      "wall_start_utc": "2026-12-20T19:52:40.477640+00:00",
+      "wall_end_utc": "2026-12-20T19:52:50.578446+00:00",
+      "within_window": 29997,
+      "throughput": 2999.7563447908947,
+      "client_cores": 0.46566867606178697,
+      "db_cores": 2.6702765067907364,
+      "database": {
+        "wal_sync": 27767,
+        "wal_sync_time": 4111.845000000001,
+        "wal_bytes": 64848644,
+        "deadlocks": 0,
+        "cpu_us": 26704934,
+        "counter_updates": 623,
+        "counter_hot_updates": 623,
+        "lease_updates": 30575
+      },
+      "latency": {
+        "schedule": {
+          "n": 30000,
+          "p50_ms": 0.069,
+          "p95_ms": 0.144,
+          "p99_ms": 0.402,
+          "p99.9_ms": 1.447,
+          "p100_ms": 5.671
+        },
+        "pool": {
+          "n": 30000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.015,
+          "p99_ms": 23.415,
+          "p99.9_ms": 36.275,
+          "p100_ms": 42.815
+        },
+        "transaction": {
+          "n": 30000,
+          "p50_ms": 1.279,
+          "p95_ms": 4.471,
+          "p99_ms": 13.92,
+          "p99.9_ms": 35.417,
+          "p100_ms": 115.059
+        },
+        "service": {
+          "n": 30000,
+          "p50_ms": 1.3,
+          "p95_ms": 8.325,
+          "p99_ms": 33.928,
+          "p99.9_ms": 47.605,
+          "p100_ms": 115.082
+        },
+        "arrival": {
+          "n": 30000,
+          "p50_ms": 1.406,
+          "p95_ms": 8.643,
+          "p99_ms": 34.159,
+          "p99.9_ms": 48.073,
+          "p100_ms": 115.222
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 30000,
+          "p50_ms": 1.406,
+          "p95_ms": 8.643,
+          "p99_ms": 34.159,
+          "p99.9_ms": 48.073,
+          "p100_ms": 115.222
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 911,
+      "progress": [
+        {
+          "at": "2026-12-20T19:52:40.485948+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 1,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 2278,
+        "Lock:transactionid": 405,
+        "Lock:tuple": 208,
+        "IO:WalSync": 346,
+        "LWLock:WALWrite": 297,
+        "LWLock:BufferContent": 9,
+        "LWLock:WALInsert": 2,
+        "Client:ClientRead": 56,
+        "IO:WalWrite": 15,
+        "IO:WalInitWrite": 1,
+        "LWLock:LockManager": 3,
+        "LWLock:ProcArray": 2
+      },
+      "lock_age": {
+        "n": 537,
+        "p50_ms": 1.817,
+        "p95_ms": 5.413,
+        "p99_ms": 8.47,
+        "p99.9_ms": 15.252,
+        "p100_ms": 15.252
+      },
+      "commit_probe": {
+        "n": 94,
+        "p50_ms": 0.59,
+        "p95_ms": 2.922,
+        "p99_ms": 5.776,
+        "p99.9_ms": 5.776,
+        "p100_ms": 5.776
+      },
+      "statements": [
+        {
+          "calls": 30000,
+          "mean_ms": 1.0633,
+          "total_ms": 31899.44,
+          "shared_blks_hit": 2237120,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.243,
+          "total_ms": 7288.73,
+          "shared_blks_hit": 207266,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 29980,
+          "mean_ms": 0.0747,
+          "total_ms": 2240.79,
+          "shared_blks_hit": 591846,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0667,
+          "total_ms": 2000.5,
+          "shared_blks_hit": 61706,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0523,
+          "total_ms": 1570.2,
+          "shared_blks_hit": 427230,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0424,
+          "total_ms": 1272.38,
+          "shared_blks_hit": 60994,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 29980,
+          "mean_ms": 0.0357,
+          "total_ms": 1069.69,
+          "shared_blks_hit": 359842,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 643,
+          "mean_ms": 1.4858,
+          "total_ms": 955.34,
+          "shared_blks_hit": 2568,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0214,
+          "total_ms": 641.48,
+          "shared_blks_hit": 240745,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0108,
+          "total_ms": 324.24,
+          "shared_blks_hit": 59886,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        }
+      ],
+      "held": 30000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 30000,
+      "mismatches": 0,
+      "counter_lock_statements": 643,
+      "lease_lock_statements": 30000,
+      "escrow": {
+        "leases": 8,
+        "refills": 595,
+        "lease_admissions": 29980,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 3000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 30000
+      },
+      "elapsed_s": 13.105466625,
+      "clock_drift_ms": -0.008625,
+      "wall_start_utc": "2026-12-20T19:52:52.016212+00:00",
+      "wall_end_utc": "2026-12-20T19:53:05.221670+00:00",
+      "within_window": 22843,
+      "throughput": 2289.1210865221674,
+      "client_cores": 0.46325401252166404,
+      "db_cores": 3.625295791404146,
+      "database": {
+        "wal_sync": 30169,
+        "wal_sync_time": 4029.054,
+        "wal_bytes": 66053076,
+        "deadlocks": 0,
+        "cpu_us": 47511193,
+        "counter_updates": 90000,
+        "counter_hot_updates": 88446,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 30000,
+          "p50_ms": 1424.868,
+          "p95_ms": 2836.34,
+          "p99_ms": 2971.941,
+          "p99.9_ms": 2999.847,
+          "p100_ms": 3002.999
+        },
+        "pool": {
+          "n": 30000,
+          "p50_ms": 91.097,
+          "p95_ms": 203.742,
+          "p99_ms": 224.005,
+          "p99.9_ms": 235.549,
+          "p100_ms": 241.988
+        },
+        "transaction": {
+          "n": 30000,
+          "p50_ms": 9.92,
+          "p95_ms": 38.65,
+          "p99_ms": 59.433,
+          "p99.9_ms": 86.611,
+          "p100_ms": 142.51
+        },
+        "service": {
+          "n": 30000,
+          "p50_ms": 106.649,
+          "p95_ms": 220.163,
+          "p99_ms": 243.042,
+          "p99.9_ms": 269.505,
+          "p100_ms": 308.775
+        },
+        "arrival": {
+          "n": 30000,
+          "p50_ms": 1527.972,
+          "p95_ms": 2961.106,
+          "p99_ms": 3088.58,
+          "p99.9_ms": 3126.214,
+          "p100_ms": 3149.902
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 30000,
+          "p50_ms": 1527.972,
+          "p95_ms": 2961.106,
+          "p99_ms": 3088.58,
+          "p99.9_ms": 3126.214,
+          "p100_ms": 3149.902
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 1126,
+      "progress": [
+        {
+          "at": "2026-12-20T19:52:52.024099+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 3302,
+        "Lock:transactionid": 11373,
+        "Lock:tuple": 14891,
+        "LWLock:LockManager": 4277,
+        "IO:DataFileExtend": 6,
+        "IO:WalSync": 354,
+        "LWLock:BufferContent": 49,
+        "Timeout:SpinDelay": 3,
+        "Client:ClientRead": 55,
+        "IO:WalWrite": 7,
+        "IO:WalInitSync": 2
+      },
+      "lock_age": {
+        "n": 22632,
+        "p50_ms": 0.687,
+        "p95_ms": 1.262,
+        "p99_ms": 1.68,
+        "p99.9_ms": 6.802,
+        "p100_ms": 39.201
+      },
+      "commit_probe": {
+        "n": 126,
+        "p50_ms": 0.588,
+        "p95_ms": 0.96,
+        "p99_ms": 2.302,
+        "p99.9_ms": 5.123,
+        "p100_ms": 5.123
+      },
+      "statements": [
+        {
+          "calls": 30000,
+          "mean_ms": 13.0692,
+          "total_ms": 392074.92,
+          "shared_blks_hit": 19221503,
+          "shared_blks_read": 5,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 90000,
+          "mean_ms": 3.901,
+          "total_ms": 351094.44,
+          "shared_blks_hit": 2131637,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.5487,
+          "total_ms": 16461.6,
+          "shared_blks_hit": 820566,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 5324,
+          "mean_ms": 0.6489,
+          "total_ms": 3454.55,
+          "shared_blks_hit": 14351104,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 90000,
+          "mean_ms": 0.025,
+          "total_ms": 2247.47,
+          "shared_blks_hit": 956606,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0598,
+          "total_ms": 1794.98,
+          "shared_blks_hit": 60992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0542,
+          "total_ms": 1627.29,
+          "shared_blks_hit": 434286,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0227,
+          "total_ms": 680.32,
+          "shared_blks_hit": 252499,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0081,
+          "total_ms": 242.84,
+          "shared_blks_hit": 68227,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0067,
+          "total_ms": 200.26,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 30000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 30000,
+      "mismatches": 0,
+      "counter_lock_statements": 90000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 3000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 30000
+      },
+      "elapsed_s": 10.001476041,
+      "clock_drift_ms": 0.455959,
+      "wall_start_utc": "2026-12-20T19:53:06.794699+00:00",
+      "wall_end_utc": "2026-12-20T19:53:16.896631+00:00",
+      "within_window": 29996,
+      "throughput": 2999.557253051265,
+      "client_cores": 0.5629423074073632,
+      "db_cores": 4.412909536459489,
+      "database": {
+        "wal_sync": 25185,
+        "wal_sync_time": 4941.380999999998,
+        "wal_bytes": 116109567,
+        "deadlocks": 0,
+        "cpu_us": 44135609,
+        "counter_updates": 31229,
+        "counter_hot_updates": 31155,
+        "lease_updates": 61171
+      },
+      "latency": {
+        "schedule": {
+          "n": 30000,
+          "p50_ms": 0.075,
+          "p95_ms": 0.158,
+          "p99_ms": 0.329,
+          "p99.9_ms": 8.02,
+          "p100_ms": 16.912
+        },
+        "pool": {
+          "n": 30000,
+          "p50_ms": 0.005,
+          "p95_ms": 2.629,
+          "p99_ms": 40.382,
+          "p99.9_ms": 57.129,
+          "p100_ms": 61.632
+        },
+        "transaction": {
+          "n": 30000,
+          "p50_ms": 2.165,
+          "p95_ms": 8.093,
+          "p99_ms": 16.088,
+          "p99.9_ms": 39.822,
+          "p100_ms": 125.025
+        },
+        "service": {
+          "n": 30000,
+          "p50_ms": 2.189,
+          "p95_ms": 13.589,
+          "p99_ms": 49.892,
+          "p99.9_ms": 71.186,
+          "p100_ms": 125.058
+        },
+        "arrival": {
+          "n": 30000,
+          "p50_ms": 2.306,
+          "p95_ms": 14.089,
+          "p99_ms": 50.083,
+          "p99.9_ms": 71.313,
+          "p100_ms": 125.199
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 30000,
+          "p50_ms": 2.306,
+          "p95_ms": 14.089,
+          "p99_ms": 50.083,
+          "p99.9_ms": 71.313,
+          "p100_ms": 125.199
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 877,
+      "progress": [
+        {
+          "at": "2026-12-20T19:53:06.803471+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 3778,
+        "Lock:transactionid": 1029,
+        "Lock:tuple": 407,
+        "LWLock:WALWrite": 508,
+        "LWLock:BufferContent": 24,
+        "IO:WalWrite": 16,
+        "LWLock:LockManager": 34,
+        "IO:WalSync": 418,
+        "LWLock:WALInsert": 6,
+        "IO:DataFileExtend": 2,
+        "Client:ClientRead": 58,
+        "IO:WalInitWrite": 2,
+        "IO:WalInitSync": 3
+      },
+      "lock_age": {
+        "n": 1307,
+        "p50_ms": 1.285,
+        "p95_ms": 5.932,
+        "p99_ms": 13.943,
+        "p99.9_ms": 27.578,
+        "p100_ms": 28.378
+      },
+      "commit_probe": {
+        "n": 97,
+        "p50_ms": 0.732,
+        "p95_ms": 2.857,
+        "p99_ms": 22.83,
+        "p99.9_ms": 22.83,
+        "p100_ms": 22.83
+      },
+      "statements": [
+        {
+          "calls": 30000,
+          "mean_ms": 1.9508,
+          "total_ms": 58524.55,
+          "shared_blks_hit": 18365018,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.2436,
+          "total_ms": 14616.42,
+          "shared_blks_hit": 465026,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 59979,
+          "mean_ms": 0.0848,
+          "total_ms": 5085.01,
+          "shared_blks_hit": 1697699,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.1691,
+          "total_ms": 5071.93,
+          "shared_blks_hit": 318122,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 5324,
+          "mean_ms": 0.6317,
+          "total_ms": 3363.34,
+          "shared_blks_hit": 13968697,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0841,
+          "total_ms": 2524.18,
+          "shared_blks_hit": 60994,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 31250,
+          "mean_ms": 0.0657,
+          "total_ms": 2054.3,
+          "shared_blks_hit": 128301,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.065,
+          "total_ms": 1948.57,
+          "shared_blks_hit": 433098,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0425,
+          "total_ms": 1275.4,
+          "shared_blks_hit": 360372,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 30021,
+          "mean_ms": 0.0254,
+          "total_ms": 763.24,
+          "shared_blks_hit": 207409,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 30000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 30000,
+      "mismatches": 0,
+      "counter_lock_statements": 31250,
+      "lease_lock_statements": 60000,
+      "escrow": {
+        "leases": 16,
+        "refills": 1192,
+        "lease_admissions": 59979,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 32,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000677208,
+      "clock_drift_ms": 0.617792,
+      "wall_start_utc": "2026-12-20T19:53:18.887998+00:00",
+      "wall_end_utc": "2026-12-20T19:53:28.989293+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8645675715923,
+      "client_cores": 0.4080758647759766,
+      "db_cores": 1.5954777529701865,
+      "database": {
+        "wal_sync": 19784,
+        "wal_sync_time": 1823.6460000000006,
+        "wal_bytes": 59947909,
+        "deadlocks": 0,
+        "cpu_us": 15955858,
+        "counter_updates": 60000,
+        "counter_hot_updates": 59986,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.09,
+          "p95_ms": 0.182,
+          "p99_ms": 0.284,
+          "p99.9_ms": 3.827,
+          "p100_ms": 10.006
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.004,
+          "p95_ms": 0.012,
+          "p99_ms": 0.016,
+          "p99.9_ms": 27.78,
+          "p100_ms": 31.748
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.047,
+          "p95_ms": 1.572,
+          "p99_ms": 6.854,
+          "p99.9_ms": 42.424,
+          "p100_ms": 65.939
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.071,
+          "p95_ms": 1.599,
+          "p99_ms": 9.736,
+          "p99.9_ms": 44.39,
+          "p100_ms": 65.963
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.213,
+          "p95_ms": 1.755,
+          "p99_ms": 11.149,
+          "p99.9_ms": 44.527,
+          "p100_ms": 66.047
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.213,
+          "p95_ms": 1.755,
+          "p99_ms": 11.149,
+          "p99.9_ms": 44.527,
+          "p100_ms": 66.047
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 939,
+      "progress": [
+        {
+          "at": "2026-12-20T19:53:18.896529+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1336,
+        "Lock:extend": 13,
+        "LWLock:WALWrite": 77,
+        "IO:WalSync": 190,
+        "Lock:transactionid": 4,
+        "LWLock:BufferContent": 1,
+        "LWLock:WALInsert": 5,
+        "Client:ClientRead": 43,
+        "IO:DataFileExtend": 2,
+        "IO:WalWrite": 5,
+        "IO:WalInitWrite": 1,
+        "IO:WalInitSync": 2
+      },
+      "lock_age": {
+        "n": 4,
+        "p50_ms": 1.751,
+        "p95_ms": 2.421,
+        "p99_ms": 2.421,
+        "p99.9_ms": 2.421,
+        "p100_ms": 2.421
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.36,
+        "p95_ms": 0.771,
+        "p99_ms": 7.383,
+        "p99.9_ms": 7.383,
+        "p100_ms": 7.383
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 0.7208,
+          "total_ms": 14415.24,
+          "shared_blks_hit": 3504159,
+          "shared_blks_read": 5,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0732,
+          "total_ms": 1463.34,
+          "shared_blks_hit": 272240,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0656,
+          "total_ms": 1312.73,
+          "shared_blks_hit": 41084,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.0175,
+          "total_ms": 1052.25,
+          "shared_blks_hit": 428171,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0419,
+          "total_ms": 838.98,
+          "shared_blks_hit": 285179,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 11318,
+          "mean_ms": 0.0392,
+          "total_ms": 443.59,
+          "shared_blks_hit": 1871952,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0188,
+          "total_ms": 375.89,
+          "shared_blks_hit": 166103,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.005,
+          "total_ms": 301.74,
+          "shared_blks_hit": 248967,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0079,
+          "total_ms": 157.57,
+          "shared_blks_hit": 40417,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0061,
+          "total_ms": 122.29,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 60000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 32,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000755041,
+      "clock_drift_ms": 0.289959,
+      "wall_start_utc": "2026-12-20T19:53:30.523903+00:00",
+      "wall_end_utc": "2026-12-20T19:53:40.624948+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8490032008774,
+      "client_cores": 0.3508250112732663,
+      "db_cores": 1.9631393749283215,
+      "database": {
+        "wal_sync": 19748,
+        "wal_sync_time": 1984.458999999999,
+        "wal_bytes": 77696452,
+        "deadlocks": 0,
+        "cpu_us": 19632876,
+        "counter_updates": 20878,
+        "counter_hot_updates": 20834,
+        "lease_updates": 40750
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.076,
+          "p95_ms": 0.128,
+          "p99_ms": 0.176,
+          "p99.9_ms": 2.612,
+          "p100_ms": 5.755
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.004,
+          "p95_ms": 0.01,
+          "p99_ms": 0.042,
+          "p99.9_ms": 27.757,
+          "p100_ms": 34.203
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.216,
+          "p95_ms": 1.996,
+          "p99_ms": 9.097,
+          "p99.9_ms": 38.973,
+          "p100_ms": 65.492
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.235,
+          "p95_ms": 2.016,
+          "p99_ms": 15.252,
+          "p99.9_ms": 45.143,
+          "p100_ms": 65.527
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.348,
+          "p95_ms": 2.157,
+          "p99_ms": 15.424,
+          "p99.9_ms": 45.317,
+          "p100_ms": 65.701
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.348,
+          "p95_ms": 2.157,
+          "p99_ms": 15.424,
+          "p99.9_ms": 45.317,
+          "p100_ms": 65.701
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 936,
+      "progress": [
+        {
+          "at": "2026-12-20T19:53:30.532054+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 64,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1796,
+        "LWLock:WALWrite": 91,
+        "LWLock:BufferContent": 16,
+        "Lock:transactionid": 4,
+        "LWLock:LockManager": 4,
+        "IO:WalSync": 141,
+        "IO:WalWrite": 4,
+        "Client:ClientRead": 41,
+        "IO:WalInitSync": 3,
+        "IO:WalInitWrite": 1,
+        "IO:DataFileExtend": 1,
+        "LWLock:WALInsert": 1
+      },
+      "lock_age": {
+        "n": 4,
+        "p50_ms": 5.384,
+        "p95_ms": 15.674,
+        "p99_ms": 15.674,
+        "p99.9_ms": 15.674,
+        "p100_ms": 15.674
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.38,
+        "p95_ms": 1.156,
+        "p99_ms": 7.893,
+        "p99.9_ms": 7.893,
+        "p100_ms": 7.893
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 0.9382,
+          "total_ms": 18763.14,
+          "shared_blks_hit": 4614603,
+          "shared_blks_read": 12,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0622,
+          "total_ms": 2486.8,
+          "shared_blks_hit": 842755,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0615,
+          "total_ms": 1230.1,
+          "shared_blks_hit": 278743,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0598,
+          "total_ms": 1196.93,
+          "shared_blks_hit": 90228,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0458,
+          "total_ms": 915.68,
+          "shared_blks_hit": 287518,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0313,
+          "total_ms": 625.65,
+          "shared_blks_hit": 240688,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 11318,
+          "mean_ms": 0.0414,
+          "total_ms": 468.75,
+          "shared_blks_hit": 1870099,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0218,
+          "total_ms": 435.9,
+          "shared_blks_hit": 179963,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0211,
+          "total_ms": 422.58,
+          "shared_blks_hit": 166324,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0071,
+          "total_ms": 282.79,
+          "shared_blks_hit": 168075,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20878,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 128,
+        "refills": 750,
+        "lease_admissions": 40000,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 1,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 15.190238167,
+      "clock_drift_ms": 0.177833,
+      "wall_start_utc": "2026-12-20T19:53:42.117123+00:00",
+      "wall_end_utc": "2026-12-20T19:53:57.407539+00:00",
+      "within_window": 13236,
+      "throughput": 1316.6350507557515,
+      "client_cores": 0.2900679338637522,
+      "db_cores": 2.214503658874725,
+      "database": {
+        "wal_sync": 20181,
+        "wal_sync_time": 1862.3179999999993,
+        "wal_bytes": 78577245,
+        "deadlocks": 0,
+        "cpu_us": 33638838,
+        "counter_updates": 20800,
+        "counter_hot_updates": 20777,
+        "lease_updates": 40798
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 2290.975,
+          "p95_ms": 4640.361,
+          "p99_ms": 4846.026,
+          "p99.9_ms": 4936.651,
+          "p100_ms": 4950.052
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 166.783,
+          "p95_ms": 187.151,
+          "p99_ms": 241.729,
+          "p99.9_ms": 255.349,
+          "p100_ms": 256.512
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 17.104,
+          "p95_ms": 69.732,
+          "p99_ms": 107.398,
+          "p99.9_ms": 168.157,
+          "p100_ms": 236.697
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 185.853,
+          "p95_ms": 250.349,
+          "p99_ms": 290.223,
+          "p99.9_ms": 346.23,
+          "p100_ms": 404.009
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 2483.484,
+          "p95_ms": 4837.243,
+          "p99_ms": 5121.756,
+          "p99.9_ms": 5191.812,
+          "p100_ms": 5232.669
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 2483.484,
+          "p95_ms": 4837.243,
+          "p99_ms": 5121.756,
+          "p99.9_ms": 5191.812,
+          "p100_ms": 5232.669
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 1319,
+      "progress": [
+        {
+          "at": "2026-12-20T19:53:42.124855+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        },
+        {
+          "at": "2026-12-20T19:53:57.129329+00:00",
+          "analyzed": "2026-12-20T19:53:43.758278+00:00",
+          "live": 4441,
+          "idx_entries": 568032,
+          "idx_scans": 138449,
+          "queries": {
+            "SELECT * FROM ug_admit($1": [
+              19715,
+              462740.54,
+              43255514
+            ]
+          }
+        }
+      ],
+      "active_backend_samples": {
+        "running": 2255,
+        "Lock:transactionid": 12843,
+        "Lock:tuple": 24887,
+        "LWLock:LockManager": 976,
+        "Client:ClientRead": 57,
+        "IO:WalSync": 222,
+        "IO:DataFileExtend": 3,
+        "IO:WalWrite": 16,
+        "LWLock:BufferContent": 23,
+        "LWLock:WALInsert": 1,
+        "Timeout:SpinDelay": 7,
+        "IO:WalInitWrite": 1
+      },
+      "lock_age": {
+        "n": 35657,
+        "p50_ms": 0.844,
+        "p95_ms": 1.417,
+        "p99_ms": 1.985,
+        "p99.9_ms": 17.552,
+        "p100_ms": 42.347
+      },
+      "commit_probe": {
+        "n": 148,
+        "p50_ms": 0.467,
+        "p95_ms": 0.911,
+        "p99_ms": 1.76,
+        "p99.9_ms": 14.96,
+        "p100_ms": 14.96
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 23.6143,
+          "total_ms": 472285.68,
+          "shared_blks_hit": 43996582,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 11.2413,
+          "total_ms": 449653.27,
+          "shared_blks_hit": 1798369,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.1567,
+          "total_ms": 6267.19,
+          "shared_blks_hit": 39454670,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.11,
+          "total_ms": 2200.85,
+          "shared_blks_hit": 214613,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0577,
+          "total_ms": 1153.52,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0515,
+          "total_ms": 1030.81,
+          "shared_blks_hit": 287501,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.033,
+          "total_ms": 660.63,
+          "shared_blks_hit": 240652,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0201,
+          "total_ms": 402.49,
+          "shared_blks_hit": 141987,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0177,
+          "total_ms": 354.06,
+          "shared_blks_hit": 161974,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0123,
+          "total_ms": 246.1,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($38, k.n, $39, k.s, $40, k.w)\n                         || CASE WHEN k.l IS"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20800,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 2,
+        "refills": 798,
+        "lease_admissions": 40000,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.001141167,
+      "clock_drift_ms": 0.043833,
+      "wall_start_utc": "2026-12-20T19:53:59.372098+00:00",
+      "wall_end_utc": "2026-12-20T19:54:09.473283+00:00",
+      "within_window": 19998,
+      "throughput": 1999.7717926422706,
+      "client_cores": 0.3268825972367159,
+      "db_cores": 1.960608561820933,
+      "database": {
+        "wal_sync": 19936,
+        "wal_sync_time": 1968.712999999996,
+        "wal_bytes": 72985277,
+        "deadlocks": 0,
+        "cpu_us": 19608323,
+        "counter_updates": 20819,
+        "counter_hot_updates": 20798,
+        "lease_updates": 40773
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.085,
+          "p95_ms": 0.132,
+          "p99_ms": 0.17,
+          "p99.9_ms": 0.334,
+          "p100_ms": 2.132
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.01,
+          "p99_ms": 12.326,
+          "p99.9_ms": 44.328,
+          "p100_ms": 55.618
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.183,
+          "p95_ms": 2.51,
+          "p99_ms": 8.158,
+          "p99.9_ms": 57.182,
+          "p100_ms": 120.323
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.201,
+          "p95_ms": 2.559,
+          "p99_ms": 27.389,
+          "p99.9_ms": 68.663,
+          "p100_ms": 120.357
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.319,
+          "p95_ms": 2.711,
+          "p99_ms": 27.592,
+          "p99.9_ms": 69.105,
+          "p100_ms": 120.531
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.319,
+          "p95_ms": 2.711,
+          "p99_ms": 27.592,
+          "p99.9_ms": 69.105,
+          "p100_ms": 120.531
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 936,
+      "progress": [
+        {
+          "at": "2026-12-20T19:53:59.38135+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1773,
+        "Lock:transactionid": 156,
+        "Lock:tuple": 151,
+        "IO:WalSync": 178,
+        "LWLock:BufferContent": 3,
+        "LWLock:LockManager": 1,
+        "LWLock:WALWrite": 33,
+        "Client:ClientRead": 30,
+        "IO:WalWrite": 6,
+        "IO:WalInitSync": 3,
+        "IO:DataFileExtend": 1,
+        "IO:WalInitWrite": 1
+      },
+      "lock_age": {
+        "n": 289,
+        "p50_ms": 1.623,
+        "p95_ms": 15.187,
+        "p99_ms": 37.171,
+        "p99.9_ms": 47.249,
+        "p100_ms": 47.249
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.391,
+        "p95_ms": 1.431,
+        "p99_ms": 12.105,
+        "p99.9_ms": 12.105,
+        "p100_ms": 12.105
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.0912,
+          "total_ms": 21824.37,
+          "shared_blks_hit": 3537916,
+          "shared_blks_read": 13,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0616,
+          "total_ms": 2464.52,
+          "shared_blks_hit": 149705,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 39981,
+          "mean_ms": 0.0577,
+          "total_ms": 2308.9,
+          "shared_blks_hit": 763719,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0953,
+          "total_ms": 1906.7,
+          "shared_blks_hit": 213560,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0607,
+          "total_ms": 1214.64,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20838,
+          "mean_ms": 0.0504,
+          "total_ms": 1051.0,
+          "shared_blks_hit": 84317,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0462,
+          "total_ms": 923.7,
+          "shared_blks_hit": 286267,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0308,
+          "total_ms": 616.03,
+          "shared_blks_hit": 240285,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0194,
+          "total_ms": 388.93,
+          "shared_blks_hit": 162081,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 20019,
+          "mean_ms": 0.0193,
+          "total_ms": 387.18,
+          "shared_blks_hit": 141848,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20838,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 8,
+        "refills": 792,
+        "lease_admissions": 39981,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 4,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000777042,
+      "clock_drift_ms": 0.017958,
+      "wall_start_utc": "2026-12-20T19:54:11.377914+00:00",
+      "wall_end_utc": "2026-12-20T19:54:21.478709+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8446036749472,
+      "client_cores": 0.32396552651793437,
+      "db_cores": 2.111957692017108,
+      "database": {
+        "wal_sync": 19596,
+        "wal_sync_time": 2067.928,
+        "wal_bytes": 73063795,
+        "deadlocks": 0,
+        "cpu_us": 21121218,
+        "counter_updates": 20831,
+        "counter_hot_updates": 20811,
+        "lease_updates": 40769
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.084,
+          "p95_ms": 0.138,
+          "p99_ms": 0.212,
+          "p99.9_ms": 4.174,
+          "p100_ms": 11.499
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.01,
+          "p99_ms": 18.161,
+          "p99.9_ms": 51.521,
+          "p100_ms": 56.792
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.232,
+          "p95_ms": 2.656,
+          "p99_ms": 9.819,
+          "p99.9_ms": 63.948,
+          "p100_ms": 112.566
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.249,
+          "p95_ms": 2.722,
+          "p99_ms": 31.961,
+          "p99.9_ms": 74.318,
+          "p100_ms": 112.601
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.371,
+          "p95_ms": 2.865,
+          "p99_ms": 32.122,
+          "p99.9_ms": 74.571,
+          "p100_ms": 112.778
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.371,
+          "p95_ms": 2.865,
+          "p99_ms": 32.122,
+          "p99.9_ms": 74.571,
+          "p100_ms": 112.778
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 932,
+      "progress": [
+        {
+          "at": "2026-12-20T19:54:11.387535+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1920,
+        "Lock:transactionid": 204,
+        "LWLock:BufferMapping": 1,
+        "Lock:tuple": 94,
+        "IO:WalSync": 196,
+        "LWLock:LockManager": 6,
+        "LWLock:BufferContent": 9,
+        "LWLock:WALWrite": 99,
+        "IO:WalWrite": 11,
+        "IO:DataFileExtend": 3,
+        "Client:ClientRead": 35,
+        "IO:WalInitWrite": 2,
+        "IO:WalInitSync": 1
+      },
+      "lock_age": {
+        "n": 287,
+        "p50_ms": 3.062,
+        "p95_ms": 31.872,
+        "p99_ms": 53.513,
+        "p99.9_ms": 65.442,
+        "p100_ms": 65.442
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.387,
+        "p95_ms": 1.242,
+        "p99_ms": 5.009,
+        "p99.9_ms": 5.009,
+        "p100_ms": 5.009
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1702,
+          "total_ms": 23404.94,
+          "shared_blks_hit": 12042439,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1347,
+          "total_ms": 2694.21,
+          "shared_blks_hit": 213607,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 39985,
+          "mean_ms": 0.0596,
+          "total_ms": 2384.39,
+          "shared_blks_hit": 732194,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20846,
+          "mean_ms": 0.0862,
+          "total_ms": 1797.48,
+          "shared_blks_hit": 84699,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.3848,
+          "total_ms": 1662.26,
+          "shared_blks_hit": 9387414,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0299,
+          "total_ms": 1197.36,
+          "shared_blks_hit": 423461,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0589,
+          "total_ms": 1177.17,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.048,
+          "total_ms": 960.39,
+          "shared_blks_hit": 284920,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0322,
+          "total_ms": 644.6,
+          "shared_blks_hit": 240285,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20015,
+          "mean_ms": 0.0203,
+          "total_ms": 405.32,
+          "shared_blks_hit": 141757,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20846,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 32,
+        "refills": 784,
+        "lease_admissions": 39985,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 8,
+        "slots": 4,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000807833,
+      "clock_drift_ms": 0.007167,
+      "wall_start_utc": "2026-12-20T19:54:23.015854+00:00",
+      "wall_end_utc": "2026-12-20T19:54:33.116669+00:00",
+      "within_window": 19998,
+      "throughput": 1999.838446450829,
+      "client_cores": 0.3377935119253881,
+      "db_cores": 2.0681128310207377,
+      "database": {
+        "wal_sync": 19629,
+        "wal_sync_time": 2669.1200000000026,
+        "wal_bytes": 75680588,
+        "deadlocks": 0,
+        "cpu_us": 20682799,
+        "counter_updates": 20852,
+        "counter_hot_updates": 20832,
+        "lease_updates": 40752
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.078,
+          "p95_ms": 0.136,
+          "p99_ms": 0.223,
+          "p99.9_ms": 0.779,
+          "p100_ms": 1.741
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.01,
+          "p99_ms": 55.775,
+          "p99.9_ms": 103.321,
+          "p100_ms": 125.918
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.249,
+          "p95_ms": 2.684,
+          "p99_ms": 9.52,
+          "p99.9_ms": 79.067,
+          "p100_ms": 168.724
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.268,
+          "p95_ms": 2.755,
+          "p99_ms": 71.442,
+          "p99.9_ms": 127.37,
+          "p100_ms": 168.757
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.384,
+          "p95_ms": 2.91,
+          "p99_ms": 71.585,
+          "p99.9_ms": 127.517,
+          "p100_ms": 168.924
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.384,
+          "p95_ms": 2.91,
+          "p99_ms": 71.585,
+          "p99.9_ms": 127.517,
+          "p100_ms": 168.924
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 933,
+      "progress": [
+        {
+          "at": "2026-12-20T19:54:23.028241+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1833,
+        "Lock:transactionid": 134,
+        "IO:WalSync": 249,
+        "Lock:tuple": 142,
+        "LWLock:LockManager": 7,
+        "LWLock:BufferContent": 28,
+        "LWLock:WALWrite": 65,
+        "LWLock:WALInsert": 2,
+        "Client:ClientRead": 35,
+        "IO:WalWrite": 7
+      },
+      "lock_age": {
+        "n": 255,
+        "p50_ms": 2.545,
+        "p95_ms": 27.871,
+        "p99_ms": 63.962,
+        "p99.9_ms": 87.346,
+        "p100_ms": 87.346
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.401,
+        "p95_ms": 1.275,
+        "p99_ms": 6.835,
+        "p99.9_ms": 6.835,
+        "p100_ms": 6.835
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1273,
+          "total_ms": 22545.56,
+          "shared_blks_hit": 2829094,
+          "shared_blks_read": 11,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 20870,
+          "mean_ms": 0.1309,
+          "total_ms": 2732.75,
+          "shared_blks_hit": 85176,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 39982,
+          "mean_ms": 0.0647,
+          "total_ms": 2585.01,
+          "shared_blks_hit": 687077,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1224,
+          "total_ms": 2447.04,
+          "shared_blks_hit": 214293,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0589,
+          "total_ms": 1178.39,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0471,
+          "total_ms": 942.5,
+          "shared_blks_hit": 285540,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0324,
+          "total_ms": 648.11,
+          "shared_blks_hit": 240263,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0141,
+          "total_ms": 564.14,
+          "shared_blks_hit": 189873,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 20018,
+          "mean_ms": 0.0205,
+          "total_ms": 411.28,
+          "shared_blks_hit": 141802,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0198,
+          "total_ms": 396.04,
+          "shared_blks_hit": 162006,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20870,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 64,
+        "refills": 770,
+        "lease_admissions": 39982,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 1,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000643292,
+      "clock_drift_ms": 0.001708,
+      "wall_start_utc": "2026-12-20T19:54:35.083863+00:00",
+      "wall_end_utc": "2026-12-20T19:54:45.184508+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8713498759596,
+      "client_cores": 0.3912112336943055,
+      "db_cores": 1.4982460190321925,
+      "database": {
+        "wal_sync": 20116,
+        "wal_sync_time": 2024.247000000003,
+        "wal_bytes": 53475710,
+        "deadlocks": 0,
+        "cpu_us": 14983424,
+        "counter_updates": 60000,
+        "counter_hot_updates": 59872,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.068,
+          "p95_ms": 0.172,
+          "p99_ms": 0.256,
+          "p99.9_ms": 9.139,
+          "p100_ms": 15.119
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.018,
+          "p99_ms": 55.844,
+          "p99.9_ms": 60.869,
+          "p100_ms": 61.497
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 0.947,
+          "p95_ms": 5.614,
+          "p99_ms": 24.204,
+          "p99.9_ms": 66.625,
+          "p100_ms": 120.314
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 0.972,
+          "p95_ms": 12.855,
+          "p99_ms": 68.5,
+          "p99.9_ms": 101.285,
+          "p100_ms": 125.92
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.096,
+          "p95_ms": 13.945,
+          "p99_ms": 68.616,
+          "p99.9_ms": 101.432,
+          "p100_ms": 126.072
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.096,
+          "p95_ms": 13.945,
+          "p99_ms": 68.616,
+          "p99.9_ms": 101.432,
+          "p100_ms": 126.072
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 938,
+      "progress": [
+        {
+          "at": "2026-12-20T19:54:35.095286+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1225,
+        "IPC:BufferIo": 1,
+        "Lock:tuple": 697,
+        "Lock:transactionid": 536,
+        "LWLock:LockManager": 103,
+        "IO:WalSync": 201,
+        "Client:ClientRead": 42,
+        "IO:WalWrite": 7,
+        "LWLock:BufferContent": 1,
+        "IO:DataFileExtend": 1
+      },
+      "lock_age": {
+        "n": 1042,
+        "p50_ms": 0.677,
+        "p95_ms": 1.569,
+        "p99_ms": 3.67,
+        "p99.9_ms": 10.24,
+        "p100_ms": 21.72
+      },
+      "commit_probe": {
+        "n": 96,
+        "p50_ms": 0.311,
+        "p95_ms": 0.844,
+        "p99_ms": 17.313,
+        "p99.9_ms": 17.313,
+        "p100_ms": 17.313
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.4573,
+          "total_ms": 29146.09,
+          "shared_blks_hit": 1992189,
+          "shared_blks_read": 6,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.2567,
+          "total_ms": 15400.34,
+          "shared_blks_hit": 313405,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1171,
+          "total_ms": 2341.7,
+          "shared_blks_hit": 234119,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0503,
+          "total_ms": 1006.53,
+          "shared_blks_hit": 40992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.0166,
+          "total_ms": 993.23,
+          "shared_blks_hit": 393389,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0408,
+          "total_ms": 816.8,
+          "shared_blks_hit": 283676,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0174,
+          "total_ms": 348.47,
+          "shared_blks_hit": 162239,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0071,
+          "total_ms": 141.8,
+          "shared_blks_hit": 39840,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.0281,
+          "total_ms": 121.54,
+          "shared_blks_hit": 398611,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0058,
+          "total_ms": 115.74,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 60000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 8,
+        "slots": 1,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000906334,
+      "clock_drift_ms": -0.001334,
+      "wall_start_utc": "2026-12-20T19:54:47.074351+00:00",
+      "wall_end_utc": "2026-12-20T19:54:57.175256+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8187496273376,
+      "client_cores": 0.3848425204139103,
+      "db_cores": 1.6142279970282543,
+      "database": {
+        "wal_sync": 20114,
+        "wal_sync_time": 1991.951000000001,
+        "wal_bytes": 44325502,
+        "deadlocks": 0,
+        "cpu_us": 16143743,
+        "counter_updates": 60000,
+        "counter_hot_updates": 59921,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.072,
+          "p95_ms": 0.166,
+          "p99_ms": 0.25,
+          "p99.9_ms": 2.187,
+          "p100_ms": 3.558
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.011,
+          "p99_ms": 34.056,
+          "p99.9_ms": 54.077,
+          "p100_ms": 65.087
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.046,
+          "p95_ms": 2.462,
+          "p99_ms": 15.514,
+          "p99.9_ms": 54.557,
+          "p100_ms": 114.285
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.068,
+          "p95_ms": 2.582,
+          "p99_ms": 48.405,
+          "p99.9_ms": 80.585,
+          "p100_ms": 140.605
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.203,
+          "p95_ms": 2.8,
+          "p99_ms": 48.675,
+          "p99.9_ms": 80.732,
+          "p100_ms": 140.783
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.203,
+          "p95_ms": 2.8,
+          "p99_ms": 48.675,
+          "p99.9_ms": 80.732,
+          "p100_ms": 140.783
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 941,
+      "progress": [
+        {
+          "at": "2026-12-20T19:54:47.083984+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1420,
+        "Lock:transactionid": 394,
+        "Lock:tuple": 365,
+        "IO:WalSync": 184,
+        "Client:ClientRead": 51,
+        "LWLock:LockManager": 53,
+        "IO:WalWrite": 5
+      },
+      "lock_age": {
+        "n": 618,
+        "p50_ms": 0.593,
+        "p95_ms": 2.093,
+        "p99_ms": 24.51,
+        "p99.9_ms": 47.617,
+        "p100_ms": 47.617
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.358,
+        "p95_ms": 0.861,
+        "p99_ms": 4.139,
+        "p99.9_ms": 4.139,
+        "p100_ms": 4.139
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1802,
+          "total_ms": 23604.82,
+          "shared_blks_hit": 10918013,
+          "shared_blks_read": 5,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.144,
+          "total_ms": 8640.44,
+          "shared_blks_hit": 283918,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1105,
+          "total_ms": 2210.97,
+          "shared_blks_hit": 227587,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.3551,
+          "total_ms": 1533.94,
+          "shared_blks_hit": 9378466,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0509,
+          "total_ms": 1018.14,
+          "shared_blks_hit": 40992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 60000,
+          "mean_ms": 0.0165,
+          "total_ms": 987.45,
+          "shared_blks_hit": 387307,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0423,
+          "total_ms": 845.69,
+          "shared_blks_hit": 283412,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0173,
+          "total_ms": 345.49,
+          "shared_blks_hit": 161562,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0072,
+          "total_ms": 143.29,
+          "shared_blks_hit": 39829,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0062,
+          "total_ms": 123.26,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($20, k.n, $21, k.s, $22, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 60000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 1,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 19991,
+        "LockNotAvailable": 9
+      },
+      "elapsed_s": 17.083208542,
+      "clock_drift_ms": -0.003542,
+      "wall_start_utc": "2026-12-20T19:54:58.657914+00:00",
+      "wall_end_utc": "2026-12-20T19:55:15.841119+00:00",
+      "within_window": 11703,
+      "throughput": 1170.213426292317,
+      "client_cores": 0.21436827812506837,
+      "db_cores": 1.902094792094355,
+      "database": {
+        "wal_sync": 20202,
+        "wal_sync_time": 2904.5740000000005,
+        "wal_bytes": 119176666,
+        "deadlocks": 0,
+        "cpu_us": 32493882,
+        "counter_updates": 59973,
+        "counter_hot_updates": 58766,
+        "lease_updates": 79918
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 3380.532,
+          "p95_ms": 6507.898,
+          "p99_ms": 6799.439,
+          "p99.9_ms": 6864.005,
+          "p100_ms": 6870.758
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 176.761,
+          "p95_ms": 465.33,
+          "p99_ms": 548.482,
+          "p99.9_ms": 593.216,
+          "p100_ms": 604.763
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 20.531,
+          "p95_ms": 66.77,
+          "p99_ms": 96.007,
+          "p99.9_ms": 130.166,
+          "p100_ms": 148.819
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 203.402,
+          "p95_ms": 491.191,
+          "p99_ms": 575.371,
+          "p99.9_ms": 622.492,
+          "p100_ms": 650.829
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 3622.223,
+          "p95_ms": 6707.242,
+          "p99_ms": 7077.831,
+          "p99.9_ms": 7128.387,
+          "p100_ms": 7140.21
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 3622.223,
+          "p95_ms": 6707.242,
+          "p99_ms": 7077.831,
+          "p99.9_ms": 7128.387,
+          "p100_ms": 7140.21
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 1498,
+      "progress": [
+        {
+          "at": "2026-12-20T19:54:58.668381+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        },
+        {
+          "at": "2026-12-20T19:55:13.670515+00:00",
+          "analyzed": null,
+          "live": 3833,
+          "idx_entries": 8051385,
+          "idx_scans": 228373,
+          "queries": {
+            "SELECT * FROM ug_admit($1": [
+              17448,
+              449166.06,
+              17393189
+            ]
+          }
+        }
+      ],
+      "active_backend_samples": {
+        "Lock:transactionid": 10977,
+        "running": 2486,
+        "Lock:tuple": 31459,
+        "IO:WalSync": 233,
+        "LWLock:LockManager": 20,
+        "Client:ClientRead": 36,
+        "IO:WalWrite": 6,
+        "LWLock:BufferContent": 3,
+        "IO:DataFileExtend": 3,
+        "Timeout:SpinDelay": 1
+      },
+      "lock_age": {
+        "n": 41853,
+        "p50_ms": 2.662,
+        "p95_ms": 30.018,
+        "p99_ms": 51.76,
+        "p99.9_ms": 77.71,
+        "p100_ms": 99.131
+      },
+      "commit_probe": {
+        "n": 167,
+        "p50_ms": 0.446,
+        "p95_ms": 0.933,
+        "p99_ms": 3.922,
+        "p99.9_ms": 6.109,
+        "p100_ms": 6.109
+      },
+      "statements": [
+        {
+          "calls": 19991,
+          "mean_ms": 25.6445,
+          "total_ms": 512659.39,
+          "shared_blks_hit": 20300693,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 39982,
+          "mean_ms": 9.4726,
+          "total_ms": 378731.7,
+          "shared_blks_hit": 1720126,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 59988,
+          "mean_ms": 1.7717,
+          "total_ms": 106279.21,
+          "shared_blks_hit": 594950,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.2346,
+          "total_ms": 4691.73,
+          "shared_blks_hit": 384871,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 39951,
+          "mean_ms": 0.0779,
+          "total_ms": 3110.44,
+          "shared_blks_hit": 5117087,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n                                SET amount_nano = amount_nano + v_need,\n                 "
+        },
+        {
+          "calls": 39967,
+          "mean_ms": 0.0555,
+          "total_ms": 2218.44,
+          "shared_blks_hit": 909704,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 4321,
+          "mean_ms": 0.4316,
+          "total_ms": 1864.78,
+          "shared_blks_hit": 9431608,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0522,
+          "total_ms": 1043.24,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0441,
+          "total_ms": 882.45,
+          "shared_blks_hit": 286299,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 39967,
+          "mean_ms": 0.0192,
+          "total_ms": 769.36,
+          "shared_blks_hit": 419726,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters\n                                SET held_nano = held_nano + v_need,\n                   "
+        }
+      ],
+      "held": 19991,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 19991,
+      "mismatches": 0,
+      "counter_lock_statements": 59988,
+      "lease_lock_statements": 39982,
+      "escrow": {
+        "leases": 16,
+        "refills": 39951,
+        "lease_admissions": 39967,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": false,
+      "clock_ok": true,
+      "valid": false
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 5,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.001230333,
+      "clock_drift_ms": -0.001333,
+      "wall_start_utc": "2026-12-20T19:55:17.426662+00:00",
+      "wall_end_utc": "2026-12-20T19:55:27.527891+00:00",
+      "within_window": 19998,
+      "throughput": 1999.7539636706615,
+      "client_cores": 0.336116046533612,
+      "db_cores": 2.0846806148645074,
+      "database": {
+        "wal_sync": 19753,
+        "wal_sync_time": 2642.5440000000017,
+        "wal_bytes": 78327707,
+        "deadlocks": 0,
+        "cpu_us": 20849371,
+        "counter_updates": 28021,
+        "counter_hot_updates": 27974,
+        "lease_updates": 47967
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.076,
+          "p95_ms": 0.143,
+          "p99_ms": 0.22,
+          "p99.9_ms": 0.721,
+          "p100_ms": 1.839
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.011,
+          "p99_ms": 45.083,
+          "p99.9_ms": 91.674,
+          "p100_ms": 98.34
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.341,
+          "p95_ms": 3.488,
+          "p99_ms": 15.59,
+          "p99.9_ms": 87.717,
+          "p100_ms": 262.002
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.361,
+          "p95_ms": 4.034,
+          "p99_ms": 61.051,
+          "p99.9_ms": 126.769,
+          "p100_ms": 314.603
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.474,
+          "p95_ms": 4.166,
+          "p99_ms": 61.276,
+          "p99.9_ms": 126.937,
+          "p100_ms": 314.745
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.474,
+          "p95_ms": 4.166,
+          "p99_ms": 61.276,
+          "p99.9_ms": 126.937,
+          "p100_ms": 314.745
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 933,
+      "progress": [
+        {
+          "at": "2026-12-20T19:55:17.436527+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1807,
+        "Lock:transactionid": 489,
+        "Lock:tuple": 410,
+        "IO:WalSync": 272,
+        "LWLock:WALWrite": 75,
+        "Client:ClientRead": 34,
+        "LWLock:BufferContent": 5,
+        "LWLock:LockManager": 7,
+        "Timeout:SpinDelay": 1,
+        "IO:DataFileExtend": 1,
+        "IO:WalWrite": 5
+      },
+      "lock_age": {
+        "n": 822,
+        "p50_ms": 1.78,
+        "p95_ms": 13.739,
+        "p99_ms": 23.437,
+        "p99.9_ms": 26.145,
+        "p100_ms": 26.145
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.398,
+        "p95_ms": 1.452,
+        "p99_ms": 10.26,
+        "p99.9_ms": 10.26,
+        "p100_ms": 10.26
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.5087,
+          "total_ms": 30174.52,
+          "shared_blks_hit": 4160847,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 28040,
+          "mean_ms": 0.223,
+          "total_ms": 6251.62,
+          "shared_blks_hit": 117627,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1888,
+          "total_ms": 3776.99,
+          "shared_blks_hit": 237396,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0688,
+          "total_ms": 2753.13,
+          "shared_blks_hit": 256015,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 39981,
+          "mean_ms": 0.0589,
+          "total_ms": 2354.59,
+          "shared_blks_hit": 928951,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0568,
+          "total_ms": 1135.44,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0455,
+          "total_ms": 910.97,
+          "shared_blks_hit": 286315,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0314,
+          "total_ms": 628.93,
+          "shared_blks_hit": 240278,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 7986,
+          "mean_ms": 0.067,
+          "total_ms": 534.87,
+          "shared_blks_hit": 203479,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n                                SET amount_nano = amount_nano + v_need,\n                 "
+        },
+        {
+          "calls": 20019,
+          "mean_ms": 0.02,
+          "total_ms": 399.4,
+          "shared_blks_hit": 142036,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 28040,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 16,
+        "refills": 7986,
+        "lease_admissions": 39981,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 500,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.000998333,
+      "clock_drift_ms": -0.002333,
+      "wall_start_utc": "2026-12-20T19:55:29.416502+00:00",
+      "wall_end_utc": "2026-12-20T19:55:39.517498+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8003533313858,
+      "client_cores": 0.3404854082180957,
+      "db_cores": 2.064194324668727,
+      "database": {
+        "wal_sync": 19738,
+        "wal_sync_time": 2607.862000000001,
+        "wal_bytes": 86328370,
+        "deadlocks": 0,
+        "cpu_us": 20644004,
+        "counter_updates": 20103,
+        "counter_hot_updates": 20085,
+        "lease_updates": 40057
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.082,
+          "p95_ms": 0.133,
+          "p99_ms": 0.186,
+          "p99.9_ms": 1.054,
+          "p100_ms": 5.815
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.01,
+          "p99_ms": 4.061,
+          "p99.9_ms": 29.27,
+          "p100_ms": 36.389
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.252,
+          "p95_ms": 2.326,
+          "p99_ms": 9.39,
+          "p99.9_ms": 48.07,
+          "p100_ms": 89.85
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.271,
+          "p95_ms": 2.352,
+          "p99_ms": 20.776,
+          "p99.9_ms": 62.085,
+          "p100_ms": 89.875
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.393,
+          "p95_ms": 2.477,
+          "p99_ms": 20.916,
+          "p99.9_ms": 62.316,
+          "p100_ms": 90.047
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.393,
+          "p95_ms": 2.477,
+          "p99_ms": 20.916,
+          "p99.9_ms": 62.316,
+          "p100_ms": 90.047
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 937,
+      "progress": [
+        {
+          "at": "2026-12-20T19:55:29.42707+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1889,
+        "Lock:transactionid": 121,
+        "Lock:tuple": 103,
+        "IO:WalSync": 220,
+        "LWLock:WALInsert": 1,
+        "LWLock:BufferContent": 1,
+        "LWLock:WALWrite": 67,
+        "Client:ClientRead": 29,
+        "IO:WalWrite": 9,
+        "IO:DataFileExtend": 3
+      },
+      "lock_age": {
+        "n": 210,
+        "p50_ms": 1.856,
+        "p95_ms": 20.106,
+        "p99_ms": 32.672,
+        "p99.9_ms": 38.895,
+        "p100_ms": 38.895
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.388,
+        "p95_ms": 0.838,
+        "p99_ms": 16.828,
+        "p99.9_ms": 16.828,
+        "p100_ms": 16.828
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1071,
+          "total_ms": 22141.5,
+          "shared_blks_hit": 11876401,
+          "shared_blks_read": 13,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 39985,
+          "mean_ms": 0.0573,
+          "total_ms": 2290.32,
+          "shared_blks_hit": 749241,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.0419,
+          "total_ms": 1677.52,
+          "shared_blks_hit": 266951,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0828,
+          "total_ms": 1655.17,
+          "shared_blks_hit": 211771,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.367,
+          "total_ms": 1585.26,
+          "shared_blks_hit": 9388057,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20118,
+          "mean_ms": 0.0762,
+          "total_ms": 1533.57,
+          "shared_blks_hit": 81358,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0674,
+          "total_ms": 1347.02,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0454,
+          "total_ms": 907.49,
+          "shared_blks_hit": 284935,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0307,
+          "total_ms": 614.29,
+          "shared_blks_hit": 240236,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20015,
+          "mean_ms": 0.0197,
+          "total_ms": 394.41,
+          "shared_blks_hit": 141749,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20118,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 16,
+        "refills": 72,
+        "lease_admissions": 39985,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 0,
+        "escrow_threshold": 0,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 1,
+        "root_limit": 10000,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 10000,
+        "denied": 10000
+      },
+      "elapsed_s": 10.000596667,
+      "clock_drift_ms": -0.001667,
+      "wall_start_utc": "2026-12-20T19:55:40.983477+00:00",
+      "wall_end_utc": "2026-12-20T19:55:51.084072+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8806737198054,
+      "client_cores": 0.3623656788357506,
+      "db_cores": 1.6007620878087354,
+      "database": {
+        "wal_sync": 20109,
+        "wal_sync_time": 2124.326000000001,
+        "wal_bytes": 42143702,
+        "deadlocks": 0,
+        "cpu_us": 16008576,
+        "counter_updates": 30000,
+        "counter_hot_updates": 29911,
+        "lease_updates": 0
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.07,
+          "p95_ms": 0.154,
+          "p99_ms": 0.201,
+          "p99.9_ms": 0.32,
+          "p100_ms": 1.675
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.011,
+          "p99_ms": 33.062,
+          "p99.9_ms": 44.035,
+          "p100_ms": 46.946
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.029,
+          "p95_ms": 3.655,
+          "p99_ms": 18.949,
+          "p99.9_ms": 55.193,
+          "p100_ms": 101.933
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.05,
+          "p95_ms": 4.759,
+          "p99_ms": 46.942,
+          "p99.9_ms": 78.304,
+          "p100_ms": 121.076
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.185,
+          "p95_ms": 4.89,
+          "p99_ms": 47.092,
+          "p99.9_ms": 78.393,
+          "p100_ms": 121.217
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.185,
+          "p95_ms": 4.89,
+          "p99_ms": 47.092,
+          "p99.9_ms": 78.393,
+          "p100_ms": 121.217
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 942,
+      "progress": [
+        {
+          "at": "2026-12-20T19:55:40.992581+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 0,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1398,
+        "Lock:extend": 2,
+        "Lock:tuple": 588,
+        "Lock:transactionid": 437,
+        "LWLock:LockManager": 96,
+        "Client:ClientRead": 60,
+        "IO:WalSync": 216,
+        "IO:DataFileExtend": 2,
+        "IO:WalWrite": 4
+      },
+      "lock_age": {
+        "n": 899,
+        "p50_ms": 0.754,
+        "p95_ms": 9.123,
+        "p99_ms": 23.585,
+        "p99.9_ms": 59.131,
+        "p100_ms": 59.131
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.347,
+        "p95_ms": 0.887,
+        "p99_ms": 1.909,
+        "p99.9_ms": 1.909,
+        "p100_ms": 1.909
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.3359,
+          "total_ms": 26718.28,
+          "shared_blks_hit": 10890858,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.3018,
+          "total_ms": 12073.43,
+          "shared_blks_hit": 208882,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0999,
+          "total_ms": 1997.44,
+          "shared_blks_hit": 231636,
+          "shared_blks_read": 1,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.3595,
+          "total_ms": 1553.05,
+          "shared_blks_hit": 9430361,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0527,
+          "total_ms": 1054.72,
+          "shared_blks_hit": 40992,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0427,
+          "total_ms": 853.02,
+          "shared_blks_hit": 285089,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 30000,
+          "mean_ms": 0.0172,
+          "total_ms": 515.39,
+          "shared_blks_hit": 206172,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0364,
+          "total_ms": 363.96,
+          "shared_blks_hit": 151844,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET state = $41, hold_nano = $42, deadline = $43,\n                                denied_n"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0178,
+          "total_ms": 178.12,
+          "shared_blks_hit": 81106,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0176,
+          "total_ms": 176.35,
+          "shared_blks_hit": 80813,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        }
+      ],
+      "held": 10000,
+      "denied": 10000,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 40000,
+      "lease_lock_statements": 0,
+      "escrow": {
+        "leases": 0,
+        "refills": 0,
+        "lease_admissions": 0,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 500,
+        "escrow_idle": 600,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": 10000,
+        "reclaim_every_ms": 0,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 10000,
+        "denied": 10000
+      },
+      "elapsed_s": 10.000976333,
+      "clock_drift_ms": -0.002333,
+      "wall_start_utc": "2026-12-20T19:55:52.572459+00:00",
+      "wall_end_utc": "2026-12-20T19:56:02.673433+00:00",
+      "within_window": 19998,
+      "throughput": 1999.8047524626613,
+      "client_cores": 0.35648169551567715,
+      "db_cores": 1.9067310395563954,
+      "database": {
+        "wal_sync": 19911,
+        "wal_sync_time": 2429.4360000000015,
+        "wal_bytes": 61185916,
+        "deadlocks": 0,
+        "cpu_us": 19069172,
+        "counter_updates": 11164,
+        "counter_hot_updates": 11132,
+        "lease_updates": 19623
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.08,
+          "p95_ms": 0.152,
+          "p99_ms": 0.215,
+          "p99.9_ms": 1.376,
+          "p100_ms": 2.94
+        },
+        "pool": {
+          "n": 20000,
+          "p50_ms": 0.003,
+          "p95_ms": 0.01,
+          "p99_ms": 0.543,
+          "p99.9_ms": 49.322,
+          "p100_ms": 61.762
+        },
+        "transaction": {
+          "n": 20000,
+          "p50_ms": 1.212,
+          "p95_ms": 2.599,
+          "p99_ms": 8.152,
+          "p99.9_ms": 46.92,
+          "p100_ms": 110.665
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.231,
+          "p95_ms": 2.629,
+          "p99_ms": 19.233,
+          "p99.9_ms": 68.726,
+          "p100_ms": 110.7
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.361,
+          "p95_ms": 2.774,
+          "p99_ms": 19.52,
+          "p99.9_ms": 68.873,
+          "p100_ms": 110.863
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.361,
+          "p95_ms": 2.774,
+          "p99_ms": 19.52,
+          "p99.9_ms": 68.873,
+          "p100_ms": 110.863
+        }
+      ],
+      "reclaim_runs": {},
+      "samples": 940,
+      "progress": [
+        {
+          "at": "2026-12-20T19:55:52.580753+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "Lock:transactionid": 167,
+        "running": 1668,
+        "LWLock:LockManager": 28,
+        "Lock:tuple": 226,
+        "IO:WalSync": 230,
+        "LWLock:WALWrite": 26,
+        "LWLock:BufferContent": 4,
+        "Client:ClientRead": 51,
+        "IO:WalWrite": 7,
+        "IO:DataFileExtend": 1
+      },
+      "lock_age": {
+        "n": 368,
+        "p50_ms": 1.496,
+        "p95_ms": 13.496,
+        "p99_ms": 23.224,
+        "p99.9_ms": 43.638,
+        "p100_ms": 43.638
+      },
+      "commit_probe": {
+        "n": 95,
+        "p50_ms": 0.371,
+        "p95_ms": 1.753,
+        "p99_ms": 16.524,
+        "p99.9_ms": 16.524,
+        "p100_ms": 16.524
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1008,
+          "total_ms": 22016.35,
+          "shared_blks_hit": 11589262,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 31168,
+          "mean_ms": 0.1251,
+          "total_ms": 3899.49,
+          "shared_blks_hit": 127772,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n            WHERE bc.org_id = p_org AND bc.node_id = v_nodes[i] AN"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0829,
+          "total_ms": 1658.09,
+          "shared_blks_hit": 214010,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.3679,
+          "total_ms": 1589.33,
+          "shared_blks_hit": 9382252,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.06,
+          "total_ms": 1200.99,
+          "shared_blks_hit": 40994,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 19238,
+          "mean_ms": 0.0588,
+          "total_ms": 1131.92,
+          "shared_blks_hit": 369925,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0459,
+          "total_ms": 917.24,
+          "shared_blks_hit": 285774,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 19251,
+          "mean_ms": 0.0289,
+          "total_ms": 556.46,
+          "shared_blks_hit": 129959,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0361,
+          "total_ms": 360.6,
+          "shared_blks_hit": 151021,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET state = $41, hold_nano = $42, deadline = $43,\n                                denied_n"
+        },
+        {
+          "calls": 10000,
+          "mean_ms": 0.0312,
+          "total_ms": 312.27,
+          "shared_blks_hit": 120243,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        }
+      ],
+      "held": 10000,
+      "denied": 10000,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 31168,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 16,
+        "refills": 377,
+        "lease_admissions": 19238,
+        "reclaimed": 0,
+        "near_limit_returns": 8,
+        "exact_counters": 1,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    },
+    {
+      "case": {
+        "rate": 2000,
+        "seconds": 10,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32,
+        "control": "direct",
+        "escrow_grant": 50,
+        "escrow_threshold": 0,
+        "escrow_idle": 1,
+        "workers": 4,
+        "slots": 2,
+        "root_limit": null,
+        "reclaim_every_ms": 250,
+        "capacity_factor": 2
+      },
+      "outcomes": {
+        "admitted": 20000
+      },
+      "elapsed_s": 10.195694916,
+      "clock_drift_ms": -0.001916,
+      "wall_start_utc": "2026-12-20T19:56:04.144469+00:00",
+      "wall_end_utc": "2026-12-20T19:56:14.440162+00:00",
+      "within_window": 19997,
+      "throughput": 1961.612245636558,
+      "client_cores": 0.31703331912447347,
+      "db_cores": 2.0648223758601136,
+      "database": {
+        "wal_sync": 19740,
+        "wal_sync_time": 2701.293000000005,
+        "wal_bytes": 83515941,
+        "deadlocks": 0,
+        "cpu_us": 21052299,
+        "counter_updates": 20831,
+        "counter_hot_updates": 20812,
+        "lease_updates": 40769
+      },
+      "latency": {
+        "schedule": {
+          "n": 20000,
+          "p50_ms": 0.081,
+          "p95_ms": 0.136,
+          "p99_ms": 0.179,
+          "p99.9_ms": 2.611,
+          "p100_ms": 8.474
+        },
+        "pool": {
+          "n": 20041,
+          "p50_ms": 0.003,
+          "p95_ms": 0.01,
+          "p99_ms": 16.195,
+          "p99.9_ms": 47.199,
+          "p100_ms": 52.564
+        },
+        "transaction": {
+          "n": 20041,
+          "p50_ms": 1.288,
+          "p95_ms": 2.478,
+          "p99_ms": 6.081,
+          "p99.9_ms": 59.093,
+          "p100_ms": 154.037
+        },
+        "service": {
+          "n": 20000,
+          "p50_ms": 1.308,
+          "p95_ms": 2.514,
+          "p99_ms": 27.913,
+          "p99.9_ms": 77.489,
+          "p100_ms": 154.053
+        },
+        "arrival": {
+          "n": 20000,
+          "p50_ms": 1.424,
+          "p95_ms": 2.649,
+          "p99_ms": 28.042,
+          "p99.9_ms": 77.556,
+          "p100_ms": 154.208
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 20000,
+          "p50_ms": 1.424,
+          "p95_ms": 2.649,
+          "p99_ms": 28.042,
+          "p99.9_ms": 77.556,
+          "p100_ms": 154.208
+        }
+      ],
+      "reclaim_runs": {
+        "closed": 0,
+        "runs": 41
+      },
+      "samples": 950,
+      "progress": [
+        {
+          "at": "2026-12-20T19:56:04.155559+00:00",
+          "analyzed": null,
+          "live": 0,
+          "idx_entries": 0,
+          "idx_scans": 2,
+          "queries": null
+        }
+      ],
+      "active_backend_samples": {
+        "running": 1834,
+        "IO:WalSync": 258,
+        "Lock:tuple": 94,
+        "Lock:transactionid": 135,
+        "LWLock:WALWrite": 59,
+        "LWLock:LockManager": 11,
+        "Client:ClientRead": 37,
+        "IO:WalWrite": 7,
+        "LWLock:BufferContent": 1
+      },
+      "lock_age": {
+        "n": 195,
+        "p50_ms": 3.081,
+        "p95_ms": 22.378,
+        "p99_ms": 50.329,
+        "p99.9_ms": 52.286,
+        "p100_ms": 52.286
+      },
+      "commit_probe": {
+        "n": 97,
+        "p50_ms": 0.453,
+        "p95_ms": 1.682,
+        "p99_ms": 8.053,
+        "p99.9_ms": 8.053,
+        "p100_ms": 8.053
+      },
+      "statements": [
+        {
+          "calls": 20000,
+          "mean_ms": 1.1049,
+          "total_ms": 22098.62,
+          "shared_blks_hit": 11873803,
+          "shared_blks_read": 10,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)"
+        },
+        {
+          "calls": 39977,
+          "mean_ms": 0.0586,
+          "total_ms": 2341.58,
+          "shared_blks_hit": 751872,
+          "shared_blks_read": 0,
+          "sql": "UPDATE escrow_leases\n            SET free_nano = free_nano - p_bound, reserved_nano = reserved_nano + p_bound,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.1022,
+          "total_ms": 2044.06,
+          "shared_blks_hit": 214193,
+          "shared_blks_read": 0,
+          "sql": "WITH created AS (\n        INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start,\n  "
+        },
+        {
+          "calls": 20854,
+          "mean_ms": 0.0792,
+          "total_ms": 1652.08,
+          "shared_blks_hit": 84390,
+          "shared_blks_read": 0,
+          "sql": "SELECT *            FROM budget_counters bc\n                    WHERE bc.org_id = p_org AND bc.node_id = v_nod"
+        },
+        {
+          "calls": 4320,
+          "mean_ms": 0.367,
+          "total_ms": 1585.32,
+          "shared_blks_hit": 9356076,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters bc\n                SET limit_nano = v_node.limit_nano, config_version = v_node.version,"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0592,
+          "total_ms": 1183.35,
+          "shared_blks_hit": 40993,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0457,
+          "total_ms": 913.03,
+          "shared_blks_hit": 284963,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 40000,
+          "mean_ms": 0.02,
+          "total_ms": 798.93,
+          "shared_blks_hit": 264365,
+          "shared_blks_read": 0,
+          "sql": "SELECT *           FROM escrow_leases el\n                WHERE el.org_id = p_org AND el.node_id = v_nodes[i]\n "
+        },
+        {
+          "calls": 20000,
+          "mean_ms": 0.0309,
+          "total_ms": 617.35,
+          "shared_blks_hit": 240282,
+          "shared_blks_read": 0,
+          "sql": "UPDATE reservations SET chain = v_chain\n        WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 20023,
+          "mean_ms": 0.0195,
+          "total_ms": 389.58,
+          "shared_blks_hit": 141838,
+          "shared_blks_read": 0,
+          "sql": "UPDATE budget_counters SET held_nano = held_nano + p_bound\n            WHERE org_id = p_org AND node_id = v_no"
+        }
+      ],
+      "held": 20000,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 20000,
+      "mismatches": 0,
+      "counter_lock_statements": 20854,
+      "lease_lock_statements": 40000,
+      "escrow": {
+        "leases": 16,
+        "refills": 792,
+        "lease_admissions": 39977,
+        "reclaimed": 0,
+        "near_limit_returns": 0,
+        "exact_counters": 0,
+        "stranded_denials": 0,
+        "audit_mismatches": 0
+      },
+      "financial_match": true,
+      "clock_ok": true,
+      "valid": true
+    }
+  ],
+  "postgres_version": 170012
+}

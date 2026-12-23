@@ -1,0 +1,60 @@
+---
+import Jog from './Jog.astro';
+import Lines from './Lines.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+import { number } from '../scripts/numbers';
+const { t, tag, pack } = speak(Astro.url);
+const n = (value: number): string => number(value, tag);
+const [none, exact] = [0, 6150].map((nano) => `$${number(nano / 1e9, tag, 9)}`);
+const entries = [
+  { step: 0, when: t('ledger.when1'), why: t('ledger.why1'), debit: ['provisional_charge', n(70250)], credit: ['uncertain_clearing', n(70250)] },
+  { step: 1, when: t('ledger.when2'), why: t('ledger.why2'), debit: ['uncertain_clearing', n(70250)], credit: ['provisional_charge', n(70250)] },
+  { step: 1, when: '', why: t('ledger.why3'), debit: ['budget_spend', n(6150)], credit: ['provider_payable', n(6150)] },
+];
+---
+<section class="sec ledger" id="ledger" style="--x:50%" data-ledger data-step="1" data-none={none} data-exact={exact} data-t={pack('ledger.late', 'ledger.rewind')}>
+  <div class="pale"></div>
+  <Jog from="86%" to="50%" />
+  <h2 class="ledger-title"><Lines key_="ledger.title" widths={['w2', 'w2']} /></h2>
+  <div class="ledger-head">
+    <p>{t('ledger.intro')}</p>
+  </div>
+  <div class="book" role="table" aria-label={t('ledger.table')}>
+    <div class="book-row book-top" role="row"><span role="columnheader">{t('ledger.debit')}</span><span role="columnheader">{t('ledger.credit')}</span></div>
+    {entries.map((e, i) => (
+      <div class="book-entry" data-entry={e.step}>
+        {e.when && <p class="book-when">{e.when}</p>}
+        <div class="book-row" role="row">
+          <span role="cell"><b>{e.debit[1]}</b><code>{e.debit[0]}</code></span>
+          <span role="cell"><b>{e.credit[1]}</b><code>{e.credit[0]}</code></span>
+        </div>
+        <p class="book-why">{t('ledger.entry', { n: i + 1, why: e.why })}</p>
+      </div>
+    ))}
+  </div>
+  <div class="ledger-foot">
+    <p class="ledger-sum" aria-live="polite"><span>{t('ledger.sum')}</span> <b data-confirmed>{exact}</b></p>
+    <div>
+      <button type="button" class="btn" data-late>{t('ledger.late')}</button>
+      <p class="fine">{t('ledger.fine')} <a href={doc('docs/FINANCIAL_INVARIANTS.md')}>{t('ledger.all')}</a></p>
+    </div>
+  </div>
+  <div class="latch"></div>
+</section>
+
+<script>
+  import { strings } from '../scripts/strings';
+
+  const root = document.querySelector<HTMLElement>('[data-ledger]')!;
+  const t = strings(root);
+  const button = root.querySelector<HTMLButtonElement>('[data-late]')!;
+  // The markup carries the finished history, so it reads correctly without this script.
+  function show(late: boolean): void {
+    root.dataset.step = late ? '1' : '0';
+    root.querySelector('[data-confirmed]')!.textContent = (late ? root.dataset.exact : root.dataset.none)!;
+    button.textContent = t[late ? 'ledger.rewind' : 'ledger.late']!;
+  }
+  show(false);
+  button.addEventListener('click', () => show(root.dataset.step === '0'));
+</script>

@@ -1,0 +1,118 @@
+{
+  "attempt_finished": {
+    "attempt_no": 1,
+    "event_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+    "http_status": 200,
+    "instance_id": "conformance-instance",
+    "intent_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c",
+    "kind": "attempt_finished",
+    "local_seq": 7,
+    "occurred_at": "2026-06-01T12:00:00+00:00",
+    "outcome": "exact",
+    "provider_request_id": "req_123",
+    "reservation_id": "0190a1b2-c3d4-7e5f-9a9b-0c1d2e3f4a5b",
+    "sequence": 2,
+    "usage": {
+      "api": "chat.completions",
+      "attributes": {
+        "service_tier": "default"
+      },
+      "confirmed": {
+        "input.text": 10,
+        "output.text": 20
+      },
+      "estimated": {},
+      "lower_bounds": {},
+      "model": "gpt-4o-mini",
+      "model_requested": "gpt-4o-mini",
+      "occurred_at": "2026-06-01T12:00:00+00:00",
+      "provider": "openai",
+      "requested": {
+        "service_tier": "auto"
+      },
+      "source": "response",
+      "status": "complete",
+      "unknown": []
+    },
+    "v": 1
+  },
+  "attempt_reported": {
+    "expected_canonical_json": "{\"attempt_no\":1,\"event_id\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"http_status\":200,\"instance_id\":\"conformance-instance\",\"intent_id\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c\",\"kind\":\"attempt_finished\",\"local_seq\":7,\"occurred_at\":\"2026-06-01T12:00:00+00:00\",\"outcome\":\"reported\",\"provider_request_id\":\"req_123\",\"report\":{\"api\":\"chat.completions\",\"batch\":false,\"ignored\":[],\"items\":{},\"model\":\"gpt-4o-mini\",\"model_requested\":\"gpt-4o-mini\",\"occurred_at\":\"2026-06-01T12:00:00+00:00\",\"protocol\":\"openai\",\"provider\":\"openai\",\"requested\":{\"service_tier\":\"auto\"},\"sdk\":\"conformance 1\",\"service_tier\":\"default\",\"status\":null,\"stream\":null,\"unreadable\":0,\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"audio_tokens\":4,\"reasoning_tokens\":10},\"prompt_tokens\":100,\"prompt_tokens_details\":{\"audio_tokens\":3,\"cache_write_tokens\":5,\"cached_tokens\":20,\"image_tokens\":2}},\"v\":1},\"reservation_id\":\"0190a1b2-c3d4-7e5f-9a9b-0c1d2e3f4a5b\",\"sequence\":2,\"v\":2}",
+    "expected_payload_hash": "852bbe9b5f527438044cf09f9554cdfafd5bc1154e688671e1602a78ab64a47f",
+    "fact": {
+      "attempt_no": 1,
+      "event_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+      "http_status": 200,
+      "instance_id": "conformance-instance",
+      "intent_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c",
+      "kind": "attempt_finished",
+      "local_seq": 7,
+      "occurred_at": "2026-06-01T12:00:00+00:00",
+      "outcome": "reported",
+      "provider_request_id": "req_123",
+      "report": {
+        "api": "chat.completions",
+        "batch": false,
+        "ignored": [],
+        "items": {},
+        "model": "gpt-4o-mini",
+        "model_requested": "gpt-4o-mini",
+        "occurred_at": "2026-06-01T12:00:00+00:00",
+        "protocol": "openai",
+        "provider": "openai",
+        "requested": {
+          "service_tier": "auto"
+        },
+        "sdk": "conformance 1",
+        "service_tier": "default",
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "completion_tokens": 40,
+          "completion_tokens_details": {
+            "audio_tokens": 4,
+            "reasoning_tokens": 10
+          },
+          "prompt_tokens": 100,
+          "prompt_tokens_details": {
+            "audio_tokens": 3,
+            "cache_write_tokens": 5,
+            "cached_tokens": 20,
+            "image_tokens": 2
+          }
+        },
+        "v": 1
+      },
+      "reservation_id": "0190a1b2-c3d4-7e5f-9a9b-0c1d2e3f4a5b",
+      "sequence": 2,
+      "v": 2
+    }
+  },
+  "duplicate_delivery": {
+    "event_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b",
+    "note": "The server applies facts as a set keyed by (org_id, event_id); a duplicate payload must not change the ledger.",
+    "second_delivery_payload_hash": "57305b3ffe123d6a6193fc557657573c782d9c47c2abe8472e9eb1b4087f2b00"
+  },
+  "expected_canonical_json": "{\"attempt_no\":1,\"event_id\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b\",\"http_status\":200,\"instance_id\":\"conformance-instance\",\"intent_id\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c\",\"kind\":\"attempt_finished\",\"local_seq\":7,\"occurred_at\":\"2026-06-01T12:00:00+00:00\",\"outcome\":\"exact\",\"provider_request_id\":\"req_123\",\"reservation_id\":\"0190a1b2-c3d4-7e5f-9a9b-0c1d2e3f4a5b\",\"sequence\":2,\"usage\":{\"api\":\"chat.completions\",\"attributes\":{\"service_tier\":\"default\"},\"confirmed\":{\"input.text\":10,\"output.text\":20},\"estimated\":{},\"lower_bounds\":{},\"model\":\"gpt-4o-mini\",\"model_requested\":\"gpt-4o-mini\",\"occurred_at\":\"2026-06-01T12:00:00+00:00\",\"provider\":\"openai\",\"requested\":{\"service_tier\":\"auto\"},\"source\":\"response\",\"status\":\"complete\",\"unknown\":[]},\"v\":1}",
+  "expected_payload_hash": "57305b3ffe123d6a6193fc557657573c782d9c47c2abe8472e9eb1b4087f2b00",
+  "format": "usagegate.conformance.facts/1",
+  "reservation_settled": {
+    "expected_canonical_json": "{\"attempts\":1,\"event_id\":\"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d\",\"instance_id\":\"conformance-instance\",\"kind\":\"reservation_settled\",\"local_seq\":8,\"occurred_at\":\"2026-06-01T12:00:00+00:00\",\"reservation_id\":\"0190a1b2-c3d4-7e5f-9a9b-0c1d2e3f4a5b\",\"sequence\":3,\"tags\":{\"team\":\"search\"},\"v\":1}",
+    "expected_payload_hash": "eceba37e811fd7322f1dc156a487740b18b3c038aaf143bc21762defa5d708c9",
+    "fact": {
+      "attempts": 1,
+      "event_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d",
+      "instance_id": "conformance-instance",
+      "kind": "reservation_settled",
+      "local_seq": 8,
+      "occurred_at": "2026-06-01T12:00:00+00:00",
+      "reservation_id": "0190a1b2-c3d4-7e5f-9a9b-0c1d2e3f4a5b",
+      "sequence": 3,
+      "tags": {
+        "team": "search"
+      },
+      "v": 1
+    }
+  }
+}

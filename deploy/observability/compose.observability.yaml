@@ -1,0 +1,66 @@
+# Optional Prometheus and Grafana for a local UsageGate stack. Both bind to 127.0.0.1.
+#
+# It runs as its own Compose project and joins the network of the running stack, so it never
+# changes the stack itself. Set USAGEGATE_METRICS=true in the stack's .env and restart it, then:
+#
+#   USAGEGATE_NETWORK=usagegate_default GRAFANA_ADMIN_PASSWORD=... \
+#     docker compose -p usagegate-obs -f deploy/observability/compose.observability.yaml up -d
+#
+# USAGEGATE_NETWORK is "<stack project name>_default". There is no default Grafana password.
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    user: "65534:65534"
+    cpuset: ${USAGEGATE_CPUSET:-}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/usagegate.rules.yml:/etc/prometheus/usagegate.rules.yml:ro
+      - prometheus-data:/prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    user: "472:472"
+    cpuset: ${USAGEGATE_CPUSET:-}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/usagegate-overview.json:/var/lib/grafana/dashboards/usagegate-overview.json:ro
+      - grafana-data:/var/lib/grafana
+      - type: tmpfs
+        target: /tmp
+    depends_on: [prometheus]
+
+networks:
+  default:
+    name: ${USAGEGATE_NETWORK:?set USAGEGATE_NETWORK to the stack network, for example usagegate_default}
+    external: true
+
+volumes:
+  prometheus-data:
+  grafana-data:

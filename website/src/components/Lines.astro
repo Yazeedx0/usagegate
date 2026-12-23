@@ -1,0 +1,12 @@
+---
+import { speak } from '../i18n';
+import type { Key } from '../i18n';
+
+/** A headline whose lines queue up narrower and narrower, like everything else that meets the latch. */
+interface Props { key_: Key; widths: string[] }
+const { key_, widths } = Astro.props;
+const { lines, tag } = speak(Astro.url);
+const parts = lines(key_);
+const gap = /^(zh|ja)/.test(tag) ? '' : ' ';
+---
+{parts.map((part, i) => <Fragment><span class={widths[widths.length - parts.length + i] ?? widths[0]}>{part}</span>{i < parts.length - 1 ? gap : ''}</Fragment>)}

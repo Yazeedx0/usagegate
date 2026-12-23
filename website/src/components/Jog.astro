@@ -1,0 +1,6 @@
+---
+// The latch is one continuous line down the page. A jog carries it sideways between sections.
+interface Props { from: string; to: string }
+const { from, to } = Astro.props;
+---
+<div class="jog" aria-hidden="true" style={`--from:${from};--to:${to}`}></div>

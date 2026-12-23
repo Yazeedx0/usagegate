@@ -1,0 +1,94 @@
+{
+  "benchmark": "M3 direct admission baseline (escrow off)",
+  "environment": {
+    "note": "local single-node PostgreSQL; no synchronous standby; not the B1 reference environment",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "postgres": "17.12",
+    "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "query_plans": {
+    "counter_lock": [
+      "LockRows  (cost=0.15..8.18 rows=1 width=158)",
+      "  ->  Index Scan using budget_counters_pkey on budget_counters  (cost=0.15..8.17 rows=1 width=158)",
+      "        Index Cond: ((org_id = '357f81a8-813f-44d7-b1a9-147c563b67e5'::uuid) AND (node_id = 'ae2f5c2a-bf05-4ec4-8d6b-ec73d8d926a9'::uuid) AND (scope_key = ''::text) AND (window_id = 'lifetime'::text))"
+    ],
+    "due_holds": [
+      "Limit  (cost=8.31..8.38 rows=2 width=30)",
+      "  ->  LockRows  (cost=8.31..8.38 rows=2 width=30)",
+      "        ->  Incremental Sort  (cost=8.31..8.36 rows=2 width=30)",
+      "              Sort Key: deadline, reservation_id",
+      "              Presorted Key: deadline",
+      "              ->  Index Scan using reservations_due on reservations  (cost=0.28..8.30 rows=1 width=30)",
+      "                    Index Cond: ((org_id = '357f81a8-813f-44d7-b1a9-147c563b67e5'::uuid) AND (deadline <= now()))",
+      "                    Filter: (state = 'HELD'::text)"
+    ],
+    "reservation_replay": [
+      "Index Scan using reservations_pkey on reservations  (cost=0.28..8.30 rows=1 width=424)",
+      "  Index Cond: ((org_id = '357f81a8-813f-44d7-b1a9-147c563b67e5'::uuid) AND (reservation_id = '8e4c50f7-ca46-49cd-9bed-3f41c1b06565'::uuid))"
+    ]
+  },
+  "results": {
+    "admitted": 10,
+    "completed": 1000,
+    "contention_retries": {},
+    "database_round_trips": 1000,
+    "deadlocks": 0,
+    "denied": 990,
+    "elapsed_ns": 460897625,
+    "errors": {},
+    "expected_admissions": 10,
+    "latency": {
+      "max_ns": 440692292,
+      "mean_ns": 268339194,
+      "p50_ns": 278743500,
+      "p95_ns": 427669417,
+      "p99_ns": 438498209
+    },
+    "lock_wait_sampler": {
+      "definition": "pg_locks tuple and transactionid wait ages at sample time. Long waits may appear repeatedly and short waits may be missed.",
+      "samples": 162,
+      "samples_with_lock_wait": 161,
+      "sleep_between_queries_ms": 1,
+      "wait_age": {
+        "max_ns": 15835000,
+        "mean_ns": 5821337,
+        "p50_ns": 5614000,
+        "p95_ns": 11647000,
+        "p99_ns": 13902000
+      }
+    },
+    "persisted_denied": 990,
+    "persisted_held_nano": 10000000000,
+    "persisted_held_reservations": 10,
+    "pool_request_errors": 0,
+    "pool_wait": {
+      "max_ns": 433265417,
+      "mean_ns": 256900477,
+      "p50_ns": 268262459,
+      "p95_ns": 417847541,
+      "p99_ns": 430326125
+    },
+    "queries_per_completed_admission": 1.0,
+    "query_count": 1000,
+    "serialization_failures": 0,
+    "throughput_per_s": 2169.679221063463,
+    "transaction_including_commit": {
+      "max_ns": 41444042,
+      "mean_ns": 11421246,
+      "p50_ns": 12195500,
+      "p95_ns": 16962459,
+      "p99_ns": 23490333
+    }
+  },
+  "started_at": "2026-12-20T17:28:58.179339+00:00",
+  "workload": {
+    "bound_nano": 1000000000,
+    "chain": "one lifetime root",
+    "concurrency": 32,
+    "customers": "10,000 ranks, Zipf exponent 1, seed 42",
+    "distinct_customers": 533,
+    "provider_calls": 0,
+    "requests": 1000,
+    "settlements": 0
+  }
+}

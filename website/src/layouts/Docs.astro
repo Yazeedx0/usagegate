@@ -1,0 +1,183 @@
+---
+import '../styles/global.css';
+import '../styles/docs.css';
+import Mark from '../components/Mark.astro';
+import { NAV } from '../docs/nav';
+import { REPO } from '../config';
+
+export interface Heading { depth: number; slug: string; text: string }
+interface Props { title: string; description: string; headings?: Heading[] }
+const { title, description, headings = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/docs';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const toc = headings.filter((h) => h.depth === 2);
+const here = NAV.findIndex((n) => n.href === path);
+const prev = here > 0 ? NAV[here - 1] : undefined;
+const next = here >= 0 ? NAV[here + 1] : undefined;
+const langs = [['python', 'Python'], ['typescript', 'TypeScript'], ['go', 'Go']] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · UsageGate docs</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#cddbc8" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="UsageGate" />
+    <meta property="og:title" content={`${title} · UsageGate docs`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Sets the language before first paint, so the code never flashes the wrong one. -->
+    <script is:inline>
+      try { var l = localStorage.getItem('ug-docs-lang'); if (l === 'python' || l === 'typescript' || l === 'go') document.documentElement.dataset.lang = l; } catch (e) {}
+    </script>
+  </head>
+  <body class="docs">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="dtop">
+      <a class="brand" href="/" aria-label="UsageGate home"><Mark /><span>usagegate</span></a>
+      <a class="dtop-docs" href="/docs">Docs</a>
+      <form class="dsearch" role="search" data-search action="/docs" onsubmit="return false">
+        <label class="sr" for="dsearch-q">Search the documentation</label>
+        <input id="dsearch-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-controls="dsearch-results" aria-expanded="false" role="combobox" aria-autocomplete="list" />
+        <kbd aria-hidden="true">/</kbd>
+        <ul id="dsearch-results" role="listbox" aria-label="Search results" hidden></ul>
+        <p class="sr" role="status" aria-live="polite" data-search-status></p>
+      </form>
+      <fieldset class="dlang" data-lang-switch>
+        <legend class="sr">Code language</legend>
+        {langs.map(([value, label]) => <label><input type="radio" name="doc-lang" value={value} /><span>{label}</span></label>)}
+      </fieldset>
+      <a class="dtop-gh" href={REPO}>GitHub</a>
+    </header>
+    <div class="dshell">
+      <nav class="dnav" aria-label="Documentation">
+        <ul>
+          {NAV.map((n) => <li><a href={n.href} aria-current={n.href === path ? 'page' : undefined}>{n.title}</a></li>)}
+        </ul>
+        <p class="fine">Cannot find it? <a href="/evidence">Every published number</a> lives on the evidence page.</p>
+      </nav>
+      <main id="main" class="dmain" tabindex="-1">
+        <slot />
+        <nav class="dpager" aria-label="Previous and next page">
+          {prev ? <a rel="prev" href={prev.href}><span>Previous</span>{prev.title}</a> : <span />}
+          {next ? <a rel="next" href={next.href}><span>Next</span>{next.title}</a> : <span />}
+        </nav>
+      </main>
+      {toc.length > 0 ? (
+        <aside class="dtoc" aria-label="On this page">
+          <p>On this page</p>
+          <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </aside>
+      ) : <span />}
+    </div>
+  </body>
+</html>
+<script>
+  // Language switch: one choice for the whole site, kept in this browser only.
+  const root = document.documentElement;
+  const radios = document.querySelectorAll<HTMLInputElement>('[data-lang-switch] input');
+  const apply = (value: string): void => {
+    root.dataset.lang = value;
+    radios.forEach((r) => { r.checked = r.value === value; });
+  };
+  apply(root.dataset.lang ?? 'python');
+  radios.forEach((r) => r.addEventListener('change', () => {
+    apply(r.value);
+    try { localStorage.setItem('ug-docs-lang', r.value); } catch { /* private mode: the choice just lasts for this page */ }
+  }));
+</script>
+<script>
+  // A table that scrolls sideways must be reachable with the keyboard.
+  const regions = document.querySelectorAll<HTMLElement>('.dmain table, .dmain .tablewrap'); // Astro already makes code blocks focusable
+  const reach = (): void => regions.forEach((el) => {
+    if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+    else el.removeAttribute('tabindex');
+  });
+  reach();
+  void document.fonts.ready.then(reach);
+  addEventListener('resize', reach);
+  // Hidden language groups have no size until they are chosen.
+  new MutationObserver(reach).observe(document.documentElement, { attributeFilter: ['data-lang'] });
+</script>
+<script>
+  import { rank, type Entry } from '../scripts/search';
+
+  const form = document.querySelector<HTMLFormElement>('[data-search]')!;
+  const input = form.querySelector<HTMLInputElement>('input')!;
+  const list = form.querySelector<HTMLUListElement>('ul')!;
+  const status = form.querySelector<HTMLElement>('[data-search-status]')!;
+  let entries: Entry[] | null = null;
+  let loading: Promise<void> | null = null;
+  let active = -1;
+
+  const load = (): Promise<void> => (loading ??= fetch('/docs/search.json').then((r) => r.json()).then((json: Entry[]) => { entries = json; }));
+
+  function show(): void {
+    const query = input.value.trim();
+    list.replaceChildren();
+    active = -1;
+    if (!query || !entries) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); status.textContent = ''; return; }
+    const hits = rank(entries, query, 8);
+    for (const [i, hit] of hits.entries()) {
+      const li = document.createElement('li');
+      li.id = `dsearch-${i}`;
+      li.setAttribute('role', 'option');
+      const a = document.createElement('a');
+      a.href = hit.url;
+      const title = document.createElement('b');
+      title.textContent = hit.title;
+      const where = document.createElement('span');
+      where.textContent = hit.page;
+      a.append(title, where);
+      li.append(a);
+      list.append(li);
+    }
+    if (hits.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'none';
+      li.textContent = `Nothing found for "${query}".`;
+      list.append(li);
+    }
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    status.textContent = hits.length === 0 ? 'No results' : `${hits.length} results. Use the arrow keys to choose.`;
+  }
+
+  function move(step: number): void {
+    const items = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+    if (items.length === 0) return;
+    active = (active + step + items.length) % items.length;
+    items.forEach((el, i) => { el.setAttribute('aria-selected', String(i === active)); el.classList.toggle('on', i === active); });
+    input.setAttribute('aria-activedescendant', items[active]!.id);
+    items[active]!.scrollIntoView({ block: 'nearest' });
+  }
+
+  input.addEventListener('focus', () => { void load().then(show); });
+  input.addEventListener('input', () => { void load().then(show); });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') { event.preventDefault(); move(1); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); move(-1); }
+    else if (event.key === 'Enter') {
+      const target = list.querySelector<HTMLAnchorElement>(active >= 0 ? `#dsearch-${active} a` : '[role="option"] a');
+      if (target) { event.preventDefault(); location.href = target.href; }
+    } else if (event.key === 'Escape') { input.value = ''; show(); input.blur(); }
+  });
+  document.addEventListener('click', (event) => { if (!form.contains(event.target as Node)) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement;
+    if (event.key === '/' && !event.metaKey && !event.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) && !target.isContentEditable) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+</script>

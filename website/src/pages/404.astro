@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Press from '../components/Press.astro';
+---
+<Page title="Refused before dispatch · UsageGate" noindex>
+  <section class="sec lost" style="--x:22%">
+    <div class="hot"></div>
+    <h1 aria-label="Past the limit" data-lost>
+      <span aria-hidden="true"><Press text="PAST" em={4} phone={3.2} ramp={60} /><Press text="THE" em={4} phone={3.2} ramp={40} /><Press text="LIMIT" em={4} phone={3.2} ramp={40} /></span>
+    </h1>
+    <p class="lead">There’s no page at this address. Nothing was sent and nothing was charged.</p>
+    <p><a class="btn" href="/">Back inside</a></p>
+    <div class="latch"></div>
+  </section>
+</Page>
+<script>
+  import { pressLine } from '../scripts/press';
+  const title = document.querySelector<HTMLElement>('[data-lost]')!;
+  const fit = (): void => {
+    const size = parseFloat(getComputedStyle(title).fontSize);
+    const room = title.clientWidth - size * 0.02;
+    title.querySelectorAll<HTMLElement>('.press').forEach((line) => pressLine(line, room, size));
+  };
+  void document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+</script>

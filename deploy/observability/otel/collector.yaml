@@ -1,0 +1,75 @@
+# OpenTelemetry Collector configuration for a UsageGate installation (collector-contrib 0.131).
+#
+# UsageGate itself has no OpenTelemetry SDK yet. This collector reads what exists today:
+#   - /metrics of the API (needs USAGEGATE_METRICS=true), and
+#   - the JSON log files that Docker writes for the UsageGate containers.
+# Nothing leaves the host unless you set OTLP_ENDPOINT: it has no default on purpose.
+receivers:
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: usagegate
+          scrape_interval: 15s
+          static_configs:
+            - targets: ["${env:USAGEGATE_API_TARGET}"]
+
+  filelog:
+    include: ["/var/lib/docker/containers/*/*-json.log"]
+    start_at: end
+    include_file_path: true
+    operators:
+      - type: json_parser
+        id: docker
+        timestamp:
+          parse_from: attributes.time
+          layout: "%Y-%m-%dT%H:%M:%S.%LZ"
+      - type: move
+        from: attributes.log
+        to: body
+      - type: move
+        from: attributes.stream
+        to: attributes["log.iostream"]
+      - type: regex_parser
+        id: container-id
+        parse_from: attributes["log.file.path"]
+        regex: '^/var/lib/docker/containers/(?P<container_id>[a-f0-9]{64})/'
+      # The server logs plain text today: "LEVEL logger message". Keep the level searchable.
+      - type: regex_parser
+        id: level
+        parse_from: body
+        regex: '^(?P<severity_text>DEBUG|INFO|WARNING|ERROR|CRITICAL)\b'
+        on_error: send
+        severity:
+          parse_from: attributes.severity_text
+
+processors:
+  batch: {}
+  memory_limiter:
+    check_interval: 5s
+    limit_mib: 256
+  # Log lines can carry customer-chosen names. Remove the raw file path; keep the container id.
+  attributes/drop-paths:
+    actions:
+      - key: log.file.path
+        action: delete
+
+exporters:
+  otlp:
+    endpoint: ${env:OTLP_ENDPOINT}
+  # Local inspection: `docker logs` of the collector shows what it reads.
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    metrics:
+      receivers: [prometheus]
+      processors: [memory_limiter, batch]
+      exporters: [otlp]
+    logs:
+      receivers: [filelog]
+      processors: [memory_limiter, attributes/drop-paths, batch]
+      exporters: [otlp]
+  telemetry:
+    metrics:
+      level: none

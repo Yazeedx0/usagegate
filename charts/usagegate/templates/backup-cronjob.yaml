@@ -1,0 +1,70 @@
+{{- if .Values.backup.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "usagegate.fullname" . }}-backups
+  labels: {{- include "usagegate.labels" . | nindent 4 }}
+spec:
+  {{- with .Values.backup.persistence.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: {{ .Values.backup.persistence.size }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "usagegate.fullname" . }}-backup
+  labels: {{- include "usagegate.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            {{- include "usagegate.labels" . | nindent 12 }}
+            app.kubernetes.io/component: backup
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {{- include "usagegate.podSecurityContext" . | nindent 12 }}
+          {{- include "usagegate.pullSecrets" . | nindent 10 }}
+          containers:
+            - name: backup
+              image: {{ .Values.backup.image }}
+              securityContext: {{- include "usagegate.containerSecurityContext" . | nindent 16 }}
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+                  out="/backups/usagegate-${stamp}.dump"
+                  pg_dump -Fc -d "$BACKUP_DSN" -f "${out}.partial"
+                  mv "${out}.partial" "$out"
+                  (cd /backups && sha256sum "$(basename "$out")" > "$(basename "$out").sha256")
+                  find /backups -name 'usagegate-*.dump*' -mtime +{{ int .Values.backup.retentionDays }} -delete
+              env:
+                - name: BACKUP_DSN
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ required "backup.backupDsnSecretName is required when backup.enabled" .Values.backup.backupDsnSecretName }}
+                      key: {{ .Values.backup.backupDsnKey }}
+              resources: {{- toYaml .Values.backup.resources | nindent 16 }}
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: {{ include "usagegate.fullname" . }}-backups
+            - name: tmp
+              emptyDir: {sizeLimit: 64Mi}
+{{- end }}

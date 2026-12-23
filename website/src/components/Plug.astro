@@ -1,0 +1,108 @@
+---
+import Lines from './Lines.astro';
+import Press from './Press.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+import { number } from '../scripts/numbers';
+
+const { t, tag } = speak(Astro.url);
+const nano = (n: number): string => `$${number(n / 1e9, tag, 9)}`;
+const steps = [t('plug.step1'), t('plug.step2'), t('plug.step3'), t('plug.step4'), t('plug.step5'), t('plug.step6')];
+const cuts = [
+  { word: t('plug.released'), state: 'free', held: nano(0), spent: nano(0), text: t('plug.cut1') },
+  { word: t('plug.held'), state: 'held', held: nano(70250), spent: nano(0), text: t('plug.cut2') },
+  { word: t('plug.held'), state: 'held', held: nano(70250), spent: nano(0), text: t('plug.cut3') },
+  { word: t('plug.held'), state: 'held', held: nano(70250), spent: nano(0), text: t('plug.cut4') },
+  { word: t('plug.settled'), state: 'spent', held: nano(0), spent: nano(6150), text: t('plug.cut5') },
+];
+---
+<section class="sec plug" id="crash" style="--x:86%" data-plug data-cuts={JSON.stringify(cuts)}>
+  <div class="hot"></div>
+  <div class="plug-head">
+    <h2><Lines key_="plug.title" widths={['w1', 'w3']} /></h2>
+    <p>{t('plug.intro')}</p>
+  </div>
+
+  <div class="wire" role="radiogroup" aria-label={t('plug.where')} data-at="2">
+    {steps.map((step, i) => (
+      <>
+        <span class="step" data-step={i}>{step}</span>
+        {i < cuts.length && (
+          <button type="button" class="cut" role="radio" aria-checked={i === 2 ? 'true' : 'false'} tabindex={i === 2 ? 0 : -1} data-cut={i}>
+            <span class="sr">{t('plug.after', { step })}</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="4" /></svg>
+          </button>
+        )}
+      </>
+    ))}
+  </div>
+
+  <div class="fate" aria-live="polite">
+    <p class="fate-word"><span class="sr" data-fate-name>{t('plug.held').toLocaleLowerCase(tag)}</span><span aria-hidden="true" data-fate-word><Press text={t('plug.held')} em={7} phone={3.5} ramp={70} /></span></p>
+    <div class="fate-row">
+      <p data-fate-text>{cuts[2]!.text}</p>
+      <dl>
+        <div><dt>{t('plug.heldLabel')}</dt><dd data-fate-held>{cuts[2]!.held}</dd></div>
+        <div><dt>{t('plug.chargedLabel')}</dt><dd data-fate-spent>{cuts[2]!.spent}</dd></div>
+        <div><dt>{t('plug.runs')}</dt><dd>{t('of', { a: number(1000, tag), b: number(1000, tag) })}</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="fine">{t('plug.fine')} <a href={doc('docs/benchmarks/B5_CRASHES.md')}>{t('plug.method')}</a></p>
+  <div class="latch"></div>
+</section>
+
+<script>
+  import { makeLine, pressLine, spring } from '../scripts/press';
+
+  interface Cut { word: string; state: string; held: string; spent: string; text: string }
+  const root = document.querySelector<HTMLElement>('[data-plug]')!;
+  const cuts = JSON.parse(root.dataset.cuts!) as Cut[];
+  const wire = root.querySelector<HTMLElement>('.wire')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-cut]')];
+  const word = root.querySelector<HTMLElement>('[data-fate-word]')!;
+  const set = (name: string, value: string): void => { root.querySelector(`[data-fate-${name}]`)!.textContent = value; };
+  let stop = (): void => undefined;
+
+  function room(): number {
+    const latch = root.querySelector('.latch')!.getBoundingClientRect();
+    return latch.left - word.getBoundingClientRect().left;
+  }
+  function press(from?: number): void {
+    const line = word.querySelector<HTMLElement>('.press')!;
+    const size = parseFloat(getComputedStyle(word).fontSize);
+    const to = room() - size * 0.05;
+    stop();
+    if (from === undefined) pressLine(line, to, size);
+    else stop = spring(to * from, to, (x) => pressLine(line, x, size), 260, 16);
+  }
+  function choose(index: number, focus = false): void {
+    const cut = cuts[index]!;
+    wire.dataset.at = String(index);
+    root.dataset.state = cut.state;
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-checked', String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach((step, i) => step.classList.toggle('gone', i > index));
+    buttons.forEach((button, i) => button.classList.toggle('gone', i > index));
+    if (focus) buttons[index]!.focus();
+    word.replaceChildren(makeLine(cut.word, 70));
+    press(0.72);
+    set('name', cut.word.toLocaleLowerCase(document.documentElement.lang));
+    set('text', cut.text);
+    set('held', cut.held);
+    set('spent', cut.spent);
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => choose(i));
+    button.addEventListener('keydown', (event) => {
+      const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!by) return;
+      event.preventDefault();
+      choose((i + by + buttons.length) % buttons.length, true);
+    });
+  });
+  void document.fonts.ready.then(() => choose(2));
+  addEventListener('resize', () => press());
+</script>

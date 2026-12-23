@@ -1,0 +1,68 @@
+---
+import Lines from './Lines.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+const { t, tag, pack } = speak(Astro.url);
+const comma = { ar: '، ', 'zh-CN': '，', ja: '、' }[tag] ?? ', ';
+const rows = [
+  { id: 'org', name: 'Acme', role: t('tight.org'), left: 9 },
+  { id: 'project', name: 'AI Tutor', role: t('tight.project'), left: 1 },
+  { id: 'customer', name: 'user-42', role: t('tight.customer'), left: 8 },
+];
+---
+<section class="sec tight" id="hierarchy" data-tight data-t={pack('tight.left', 'tight.yes', 'tight.no')}>
+  <div class="tight-head">
+    <h2><Lines key_="tight.title" widths={['w1', 'w3']} /></h2>
+    <p>{t('tight.intro')}</p>
+  </div>
+  <div class="tracks">
+    {rows.map((row) => (
+      <div class="track" data-track={row.name}>
+        <label for={`t-${row.id}`}><bdi>{row.name}</bdi>{comma}{row.role}</label>
+        <div class="track-run">
+          <div class="track-ask"></div>
+          <input id={`t-${row.id}`} class="slide wall" type="range" min="0" max="10" step="0.5" value={row.left} aria-label={t('tight.slider', { name: `${row.name}${comma}${row.role}` })} />
+        </div>
+        <output data-left>{t('tight.left', { money: `$${row.left}` })}</output>
+      </div>
+    ))}
+  </div>
+  <div class="tight-foot">
+    <label class="ask-size"><span>{t('tight.cost')} <output data-cost>$2</output></span><input class="slide" type="range" min="0.5" max="10" step="0.5" value="2" data-cost-in /></label>
+    <p class="verdict" aria-live="polite" data-verdict>{t('tight.no', { names: 'AI Tutor' })}</p>
+  </div>
+  <p class="fine">{t('tight.fine')} <a href={doc('docs/MANAGEMENT_API.md')}>{t('tight.api')}</a></p>
+</section>
+
+<script>
+  import { dollars as money } from '../scripts/race';
+  import { language, say, strings } from '../scripts/strings';
+
+  const root = document.querySelector<HTMLElement>('[data-tight]')!;
+  const t = strings(root);
+  const dollars = (cents: number): string => money(cents, language());
+  const list = new Intl.ListFormat(language(), { type: 'conjunction' });
+  const cost = root.querySelector<HTMLInputElement>('[data-cost-in]')!;
+  const tracks = [...root.querySelectorAll<HTMLElement>('[data-track]')].map((el) => ({
+    el, input: el.querySelector('input')!, left: el.querySelector('[data-left]')!, name: el.dataset.track!,
+  }));
+  function update(): void {
+    const ask = Math.round(Number(cost.value) * 100);
+    const short = tracks.filter((track) => Math.round(Number(track.input.value) * 100) < ask);
+    for (const track of tracks) {
+      const left = Math.round(Number(track.input.value) * 100);
+      track.el.style.setProperty('--left', String(left / 1000));
+      track.el.style.setProperty('--ask', String(ask / 1000));
+      track.el.classList.toggle('short', left < ask);
+      track.left.textContent = say(t['tight.left'], { money: dollars(left) });
+    }
+    cost.style.setProperty('--v', String((ask / 100 - 0.5) / 9.5));
+    root.classList.toggle('refused', short.length > 0);
+    root.querySelector('[data-cost]')!.textContent = dollars(ask);
+    root.querySelector('[data-verdict]')!.textContent = short.length === 0
+      ? say(t['tight.yes'], { money: dollars(ask) })
+      : say(t['tight.no'], { names: list.format(short.map((track) => track.name)) });
+  }
+  root.addEventListener('input', update);
+  update();
+</script>

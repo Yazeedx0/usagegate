@@ -1,0 +1,3015 @@
+{
+  "at": "2026-12-20T12:00:00+00:00",
+  "primary": "builtin",
+  "references": {
+    "litellm": {
+      "by_probable_cause": {
+        "model_wide_ratio": 1,
+        "primary_inherited_price": 13,
+        "reference_lacks_tier": 134,
+        "unexplained": 4
+      },
+      "details": [
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 10 agrees; tiers [(100000, Fraction(50, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "10",
+          "primary_tiers": [
+            [
+              100000,
+              "50"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "10",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 125 agrees; tiers [(100000, Fraction(625, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "125",
+          "primary_tiers": [
+            [
+              100000,
+              "625"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_1h.text",
+          "evidence": "base 200 agrees; tiers [(100000, Fraction(1000, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "200",
+          "primary_tiers": [
+            [
+              100000,
+              "1000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_5m.text",
+          "evidence": "base 125 agrees; tiers [(100000, Fraction(625, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "125",
+          "primary_tiers": [
+            [
+              100000,
+              "625"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 100 agrees; tiers [(100000, Fraction(500, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "100",
+          "primary_tiers": [
+            [
+              100000,
+              "500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "100",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 500 agrees; tiers [(100000, Fraction(2500, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "500",
+          "primary_tiers": [
+            [
+              100000,
+              "2500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 500 agrees; tiers [(100000, Fraction(2500, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "500",
+          "primary_tiers": [
+            [
+              100000,
+              "2500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 300 agrees; tiers [(200000, Fraction(600, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "300",
+          "primary_tiers": [
+            [
+              200000,
+              "600"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "300",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 3750 agrees; tiers [(200000, Fraction(7500, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [
+            [
+              200000,
+              "7500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "3750",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_1h.text",
+          "evidence": "base 6000 agrees; tiers [(200000, Fraction(12000, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "6000",
+          "primary_tiers": [
+            [
+              200000,
+              "12000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "6000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_5m.text",
+          "evidence": "base 3750 agrees; tiers [(200000, Fraction(7500, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [
+            [
+              200000,
+              "7500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "3750",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 3000 agrees; tiers [(200000, Fraction(6000, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "3000",
+          "primary_tiers": [
+            [
+              200000,
+              "6000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "3000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 15000 agrees; tiers [(200000, Fraction(22500, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "15000",
+          "primary_tiers": [
+            [
+              200000,
+              "22500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "15000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 15000 agrees; tiers [(200000, Fraction(22500, 1))] vs []",
+          "model": "claude-sonnet-4-5",
+          "primary_nano_per_unit": "15000",
+          "primary_tiers": [
+            [
+              200000,
+              "22500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "15000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "no supporting evidence found",
+          "model": "gemini-2.5-flash",
+          "primary_nano_per_unit": "300",
+          "primary_tiers": [],
+          "probable_cause": "unexplained",
+          "provider": "google",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary from input_mtok (inherited; model lists no input_audio_mtok)",
+          "model": "gemini-2.5-flash-image",
+          "primary_nano_per_unit": "300",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "google",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary from input_mtok (inherited; model lists no cache_read_mtok)",
+          "model": "gemini-2.5-flash-image",
+          "primary_nano_per_unit": "300",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "google",
+          "reference_nano_per_unit": "30",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "no supporting evidence found",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "75",
+          "primary_tiers": [],
+          "probable_cause": "unexplained",
+          "provider": "google",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [
+            [
+              200000,
+              "250"
+            ]
+          ],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "no supporting evidence found",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "unexplained",
+          "provider": "google",
+          "reference_nano_per_unit": "1250",
+          "reference_tiers": [
+            [
+              200000,
+              "2500"
+            ]
+          ],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "primary from output_mtok (inherited; model lists no output_reasoning_mtok)",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "google",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [
+            [
+              200000,
+              "15000"
+            ]
+          ],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "no supporting evidence found",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "unexplained",
+          "provider": "google",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [
+            [
+              200000,
+              "15000"
+            ]
+          ],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary from input_mtok (inherited; model lists no input_audio_mtok)",
+          "model": "gemini-2.5-pro-tts",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "google",
+          "reference_nano_per_unit": "700",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary from input_mtok (inherited; model lists no cache_read_mtok)",
+          "model": "gemini-2.5-pro-tts",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "google",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary from input_mtok (inherited; model lists no cache_read_mtok)",
+          "model": "ft:gpt-4o",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "1875",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary from input_mtok (inherited; model lists no cache_read_mtok)",
+          "model": "ft:gpt-4o-mini",
+          "primary_nano_per_unit": "300",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "150",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary from input_mtok (inherited; model lists no input_audio_mtok)",
+          "model": "gpt-4o-audio-preview",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.audio",
+          "evidence": "primary from output_mtok (inherited; model lists no output_audio_mtok)",
+          "model": "gpt-4o-audio-preview",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "80000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary from input_mtok (inherited; model lists no input_audio_mtok)",
+          "model": "gpt-4o-mini-audio-preview",
+          "primary_nano_per_unit": "150",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.audio",
+          "evidence": "primary from output_mtok (inherited; model lists no output_audio_mtok)",
+          "model": "gpt-4o-mini-audio-preview",
+          "primary_nano_per_unit": "600",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "20000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "primary from output_mtok (inherited; model lists no output_reasoning_mtok)",
+          "model": "gpt-4o-mini-tts",
+          "primary_nano_per_unit": "12000",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "all 2 disagreeing prices of gpt-4o-mini-tts differ by 5/6",
+          "model": "gpt-4o-mini-tts",
+          "primary_nano_per_unit": "12000",
+          "primary_tiers": [],
+          "probable_cause": "model_wide_ratio",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary from input_mtok (inherited; model lists no cache_read_mtok)",
+          "model": "gpt-4o-search-preview",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [],
+          "probable_cause": "primary_inherited_price",
+          "provider": "openai",
+          "reference_nano_per_unit": "1250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 250 agrees; tiers [(272000, Fraction(500, 1))] vs []",
+          "model": "gpt-5.4",
+          "primary_nano_per_unit": "250",
+          "primary_tiers": [
+            [
+              272000,
+              "500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-5.4",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 15000 agrees; tiers [(272000, Fraction(22500, 1))] vs []",
+          "model": "gpt-5.4",
+          "primary_nano_per_unit": "15000",
+          "primary_tiers": [
+            [
+              272000,
+              "22500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "15000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 15000 agrees; tiers [(272000, Fraction(22500, 1))] vs []",
+          "model": "gpt-5.4",
+          "primary_nano_per_unit": "15000",
+          "primary_tiers": [
+            [
+              272000,
+              "22500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "15000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 30000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-5.4-pro",
+          "primary_nano_per_unit": "30000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "30000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 180000 agrees; tiers [(272000, Fraction(270000, 1))] vs []",
+          "model": "gpt-5.4-pro",
+          "primary_nano_per_unit": "180000",
+          "primary_tiers": [
+            [
+              272000,
+              "270000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "180000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 180000 agrees; tiers [(272000, Fraction(270000, 1))] vs []",
+          "model": "gpt-5.4-pro",
+          "primary_nano_per_unit": "180000",
+          "primary_tiers": [
+            [
+              272000,
+              "270000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "180000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 500 agrees; tiers [(272000, Fraction(1000, 1))] vs []",
+          "model": "gpt-5.5",
+          "primary_nano_per_unit": "500",
+          "primary_tiers": [
+            [
+              272000,
+              "1000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 5000 agrees; tiers [(272000, Fraction(10000, 1))] vs []",
+          "model": "gpt-5.5",
+          "primary_nano_per_unit": "5000",
+          "primary_tiers": [
+            [
+              272000,
+              "10000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "5000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 30000 agrees; tiers [(272000, Fraction(45000, 1))] vs []",
+          "model": "gpt-5.5",
+          "primary_nano_per_unit": "30000",
+          "primary_tiers": [
+            [
+              272000,
+              "45000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "30000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 30000 agrees; tiers [(272000, Fraction(45000, 1))] vs []",
+          "model": "gpt-5.5",
+          "primary_nano_per_unit": "30000",
+          "primary_tiers": [
+            [
+              272000,
+              "45000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "30000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 30000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-5.5-pro",
+          "primary_nano_per_unit": "30000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "30000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 180000 agrees; tiers [(272000, Fraction(270000, 1))] vs []",
+          "model": "gpt-5.5-pro",
+          "primary_nano_per_unit": "180000",
+          "primary_tiers": [
+            [
+              272000,
+              "270000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "180000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 180000 agrees; tiers [(272000, Fraction(270000, 1))] vs []",
+          "model": "gpt-5.5-pro",
+          "primary_nano_per_unit": "180000",
+          "primary_tiers": [
+            [
+              272000,
+              "270000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "180000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 20 agrees; tiers [(272000, Fraction(40, 1))] vs []",
+          "model": "gpt-5.6-luna",
+          "primary_nano_per_unit": "20",
+          "primary_tiers": [
+            [
+              272000,
+              "40"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "20",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 250 agrees; tiers [(272000, Fraction(500, 1))] vs []",
+          "model": "gpt-5.6-luna",
+          "primary_nano_per_unit": "250",
+          "primary_tiers": [
+            [
+              272000,
+              "500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 250 agrees; tiers [(272000, Fraction(500, 1))] vs []",
+          "model": "gpt-5.6-luna",
+          "primary_nano_per_unit": "250",
+          "primary_tiers": [
+            [
+              272000,
+              "500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 200 agrees; tiers [(272000, Fraction(400, 1))] vs []",
+          "model": "gpt-5.6-luna",
+          "primary_nano_per_unit": "200",
+          "primary_tiers": [
+            [
+              272000,
+              "400"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 1200 agrees; tiers [(272000, Fraction(1800, 1))] vs []",
+          "model": "gpt-5.6-luna",
+          "primary_nano_per_unit": "1200",
+          "primary_tiers": [
+            [
+              272000,
+              "1800"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 1200 agrees; tiers [(272000, Fraction(1800, 1))] vs []",
+          "model": "gpt-5.6-luna",
+          "primary_nano_per_unit": "1200",
+          "primary_tiers": [
+            [
+              272000,
+              "1800"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 500 agrees; tiers [(272000, Fraction(1000, 1))] vs []",
+          "model": "gpt-5.6-sol",
+          "primary_nano_per_unit": "500",
+          "primary_tiers": [
+            [
+              272000,
+              "1000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 6250 agrees; tiers [(272000, Fraction(12500, 1))] vs []",
+          "model": "gpt-5.6-sol",
+          "primary_nano_per_unit": "6250",
+          "primary_tiers": [
+            [
+              272000,
+              "12500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "6250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 6250 agrees; tiers [(272000, Fraction(12500, 1))] vs []",
+          "model": "gpt-5.6-sol",
+          "primary_nano_per_unit": "6250",
+          "primary_tiers": [
+            [
+              272000,
+              "12500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "6250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 5000 agrees; tiers [(272000, Fraction(10000, 1))] vs []",
+          "model": "gpt-5.6-sol",
+          "primary_nano_per_unit": "5000",
+          "primary_tiers": [
+            [
+              272000,
+              "10000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "5000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 30000 agrees; tiers [(272000, Fraction(45000, 1))] vs []",
+          "model": "gpt-5.6-sol",
+          "primary_nano_per_unit": "30000",
+          "primary_tiers": [
+            [
+              272000,
+              "45000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "30000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 30000 agrees; tiers [(272000, Fraction(45000, 1))] vs []",
+          "model": "gpt-5.6-sol",
+          "primary_nano_per_unit": "30000",
+          "primary_tiers": [
+            [
+              272000,
+              "45000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "30000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 200 agrees; tiers [(272000, Fraction(400, 1))] vs []",
+          "model": "gpt-5.6-terra",
+          "primary_nano_per_unit": "200",
+          "primary_tiers": [
+            [
+              272000,
+              "400"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-5.6-terra",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-5.6-terra",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-5.6-terra",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 12000 agrees; tiers [(272000, Fraction(18000, 1))] vs []",
+          "model": "gpt-5.6-terra",
+          "primary_nano_per_unit": "12000",
+          "primary_tiers": [
+            [
+              272000,
+              "18000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "12000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 12000 agrees; tiers [(272000, Fraction(18000, 1))] vs []",
+          "model": "gpt-5.6-terra",
+          "primary_nano_per_unit": "12000",
+          "primary_tiers": [
+            [
+              272000,
+              "18000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "12000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 1000 agrees; tiers [(272000, Fraction(2000, 1))] vs []",
+          "model": "gpt-6-astra",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [
+            [
+              272000,
+              "2000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 12500 agrees; tiers [(272000, Fraction(25000, 1))] vs []",
+          "model": "gpt-6-astra",
+          "primary_nano_per_unit": "12500",
+          "primary_tiers": [
+            [
+              272000,
+              "25000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "12500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 12500 agrees; tiers [(272000, Fraction(25000, 1))] vs []",
+          "model": "gpt-6-astra",
+          "primary_nano_per_unit": "12500",
+          "primary_tiers": [
+            [
+              272000,
+              "25000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "12500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6-astra",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-astra",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-astra",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 1000 agrees; tiers [(272000, Fraction(2000, 1))] vs []",
+          "model": "gpt-6-astra-healthcare",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [
+            [
+              272000,
+              "2000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6-astra-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-astra-healthcare",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-astra-healthcare",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 1000 agrees; tiers [(272000, Fraction(2000, 1))] vs []",
+          "model": "gpt-6-astra-law",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [
+            [
+              272000,
+              "2000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6-astra-law",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-astra-law",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-astra-law",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-6-cyber",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 20000 agrees; tiers [(272000, Fraction(40000, 1))] vs []",
+          "model": "gpt-6-cyber",
+          "primary_nano_per_unit": "20000",
+          "primary_tiers": [
+            [
+              272000,
+              "40000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "20000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 100000 agrees; tiers [(272000, Fraction(150000, 1))] vs []",
+          "model": "gpt-6-cyber",
+          "primary_nano_per_unit": "100000",
+          "primary_tiers": [
+            [
+              272000,
+              "150000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 100000 agrees; tiers [(272000, Fraction(150000, 1))] vs []",
+          "model": "gpt-6-cyber",
+          "primary_nano_per_unit": "100000",
+          "primary_tiers": [
+            [
+              272000,
+              "150000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 10 agrees; tiers [(272000, Fraction(20, 1))] vs []",
+          "model": "gpt-6-luna",
+          "primary_nano_per_unit": "10",
+          "primary_tiers": [
+            [
+              272000,
+              "20"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 125 agrees; tiers [(272000, Fraction(250, 1))] vs []",
+          "model": "gpt-6-luna",
+          "primary_nano_per_unit": "125",
+          "primary_tiers": [
+            [
+              272000,
+              "250"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 125 agrees; tiers [(272000, Fraction(250, 1))] vs []",
+          "model": "gpt-6-luna",
+          "primary_nano_per_unit": "125",
+          "primary_tiers": [
+            [
+              272000,
+              "250"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 100 agrees; tiers [(272000, Fraction(200, 1))] vs []",
+          "model": "gpt-6-luna",
+          "primary_nano_per_unit": "100",
+          "primary_tiers": [
+            [
+              272000,
+              "200"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 500 agrees; tiers [(272000, Fraction(750, 1))] vs []",
+          "model": "gpt-6-luna",
+          "primary_nano_per_unit": "500",
+          "primary_tiers": [
+            [
+              272000,
+              "750"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 500 agrees; tiers [(272000, Fraction(750, 1))] vs []",
+          "model": "gpt-6-luna",
+          "primary_nano_per_unit": "500",
+          "primary_tiers": [
+            [
+              272000,
+              "750"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 1000 agrees; tiers [(272000, Fraction(2000, 1))] vs []",
+          "model": "gpt-6-rosalind",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [
+            [
+              272000,
+              "2000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 12500 agrees; tiers [(272000, Fraction(25000, 1))] vs []",
+          "model": "gpt-6-rosalind",
+          "primary_nano_per_unit": "12500",
+          "primary_tiers": [
+            [
+              272000,
+              "25000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "12500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 12500 agrees; tiers [(272000, Fraction(25000, 1))] vs []",
+          "model": "gpt-6-rosalind",
+          "primary_nano_per_unit": "12500",
+          "primary_tiers": [
+            [
+              272000,
+              "25000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "12500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6-rosalind",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-rosalind",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 50000 agrees; tiers [(272000, Fraction(75000, 1))] vs []",
+          "model": "gpt-6-rosalind",
+          "primary_nano_per_unit": "50000",
+          "primary_tiers": [
+            [
+              272000,
+              "75000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 200 agrees; tiers [(272000, Fraction(400, 1))] vs []",
+          "model": "gpt-6-sol",
+          "primary_nano_per_unit": "200",
+          "primary_tiers": [
+            [
+              272000,
+              "400"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6-sol",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6-sol",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-6-sol",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6-sol",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6-sol",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 100 agrees; tiers [(272000, Fraction(200, 1))] vs []",
+          "model": "gpt-6.1-sol",
+          "primary_nano_per_unit": "100",
+          "primary_tiers": [
+            [
+              272000,
+              "200"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6.1-sol",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6.1-sol",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-6.1-sol",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.1-sol",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.1-sol",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 100 agrees; tiers [(272000, Fraction(200, 1))] vs []",
+          "model": "gpt-6.1-sol-healthcare",
+          "primary_nano_per_unit": "100",
+          "primary_tiers": [
+            [
+              272000,
+              "200"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-6.1-sol-healthcare",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.1-sol-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.1-sol-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 50 agrees; tiers [(272000, Fraction(100, 1))] vs []",
+          "model": "gpt-6.1-terra",
+          "primary_nano_per_unit": "50",
+          "primary_tiers": [
+            [
+              272000,
+              "100"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "50",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 1250 agrees; tiers [(272000, Fraction(2500, 1))] vs []",
+          "model": "gpt-6.1-terra",
+          "primary_nano_per_unit": "1250",
+          "primary_tiers": [
+            [
+              272000,
+              "2500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 1250 agrees; tiers [(272000, Fraction(2500, 1))] vs []",
+          "model": "gpt-6.1-terra",
+          "primary_nano_per_unit": "1250",
+          "primary_tiers": [
+            [
+              272000,
+              "2500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1250",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 1000 agrees; tiers [(272000, Fraction(2000, 1))] vs []",
+          "model": "gpt-6.1-terra",
+          "primary_nano_per_unit": "1000",
+          "primary_tiers": [
+            [
+              272000,
+              "2000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "1000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 5000 agrees; tiers [(272000, Fraction(7500, 1))] vs []",
+          "model": "gpt-6.1-terra",
+          "primary_nano_per_unit": "5000",
+          "primary_tiers": [
+            [
+              272000,
+              "7500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "5000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 5000 agrees; tiers [(272000, Fraction(7500, 1))] vs []",
+          "model": "gpt-6.1-terra",
+          "primary_nano_per_unit": "5000",
+          "primary_tiers": [
+            [
+              272000,
+              "7500"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "5000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 400 agrees; tiers [(272000, Fraction(800, 1))] vs []",
+          "model": "gpt-6.2-astra",
+          "primary_nano_per_unit": "400",
+          "primary_tiers": [
+            [
+              272000,
+              "800"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "400",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.2-astra",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.2-astra",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 8000 agrees; tiers [(272000, Fraction(16000, 1))] vs []",
+          "model": "gpt-6.2-astra",
+          "primary_nano_per_unit": "8000",
+          "primary_tiers": [
+            [
+              272000,
+              "16000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "8000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.2-astra",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.2-astra",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 400 agrees; tiers [(272000, Fraction(800, 1))] vs []",
+          "model": "gpt-6.2-astra-healthcare",
+          "primary_nano_per_unit": "400",
+          "primary_tiers": [
+            [
+              272000,
+              "800"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "400",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.2-astra-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.2-astra-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 8000 agrees; tiers [(272000, Fraction(16000, 1))] vs []",
+          "model": "gpt-6.2-astra-healthcare",
+          "primary_nano_per_unit": "8000",
+          "primary_tiers": [
+            [
+              272000,
+              "16000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "8000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.2-astra-healthcare",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.2-astra-healthcare",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 400 agrees; tiers [(272000, Fraction(800, 1))] vs []",
+          "model": "gpt-6.2-astra-law",
+          "primary_nano_per_unit": "400",
+          "primary_tiers": [
+            [
+              272000,
+              "800"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "400",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.2-astra-law",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.2-astra-law",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 8000 agrees; tiers [(272000, Fraction(16000, 1))] vs []",
+          "model": "gpt-6.2-astra-law",
+          "primary_nano_per_unit": "8000",
+          "primary_tiers": [
+            [
+              272000,
+              "16000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "8000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.2-astra-law",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.2-astra-law",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 100 agrees; tiers [(272000, Fraction(200, 1))] vs []",
+          "model": "gpt-6.2-sol",
+          "primary_nano_per_unit": "100",
+          "primary_tiers": [
+            [
+              272000,
+              "200"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6.2-sol",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6.2-sol",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-6.2-sol",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.2-sol",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.2-sol",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 100 agrees; tiers [(272000, Fraction(200, 1))] vs []",
+          "model": "gpt-6.2-sol-healthcare",
+          "primary_nano_per_unit": "100",
+          "primary_tiers": [
+            [
+              272000,
+              "200"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "100",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6.2-sol-healthcare",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 2500 agrees; tiers [(272000, Fraction(5000, 1))] vs []",
+          "model": "gpt-6.2-sol-healthcare",
+          "primary_nano_per_unit": "2500",
+          "primary_tiers": [
+            [
+              272000,
+              "5000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 2000 agrees; tiers [(272000, Fraction(4000, 1))] vs []",
+          "model": "gpt-6.2-sol-healthcare",
+          "primary_nano_per_unit": "2000",
+          "primary_tiers": [
+            [
+              272000,
+              "4000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "2000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.2-sol-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(15000, 1))] vs []",
+          "model": "gpt-6.2-sol-healthcare",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "15000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "base 400 agrees; tiers [(272000, Fraction(800, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "400",
+          "primary_tiers": [
+            [
+              272000,
+              "800"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "400",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_30m.text",
+          "evidence": "base 10000 agrees; tiers [(272000, Fraction(20000, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "10000",
+          "primary_tiers": [
+            [
+              272000,
+              "20000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "10000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "base 8000 agrees; tiers [(272000, Fraction(16000, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "8000",
+          "primary_tiers": [
+            [
+              272000,
+              "16000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "8000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "base 40000 agrees; tiers [(272000, Fraction(60000, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "40000",
+          "primary_tiers": [
+            [
+              272000,
+              "60000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "40000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        }
+      ],
+      "mismatches": 152,
+      "missing_in_reference": 4074,
+      "unresolved": 152
+    },
+    "models-dev": {
+      "by_probable_cause": {
+        "reference_lacks_tier": 4,
+        "reference_matches_scheduled_primary": 19
+      },
+      "details": [
+        {
+          "dimension": "input.cache_write.text",
+          "evidence": "base 125 agrees; tiers [(100000, Fraction(625, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "125",
+          "primary_tiers": [
+            [
+              100000,
+              "625"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_1h.text",
+          "evidence": "base 200 agrees; tiers [(100000, Fraction(1000, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "200",
+          "primary_tiers": [
+            [
+              100000,
+              "1000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "200",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_write_5m.text",
+          "evidence": "base 125 agrees; tiers [(100000, Fraction(625, 1))] vs []",
+          "model": "claude-haiku-5-5",
+          "primary_nano_per_unit": "125",
+          "primary_tiers": [
+            [
+              100000,
+              "625"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "anthropic",
+          "reference_nano_per_unit": "125",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary rule gp:google:gemini-2.5-pro:input.cache_read.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "75",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "150",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "primary rule gp:google:gemini-2.5-pro:input.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "primary rule gp:google:gemini-2.5-pro:output.reasoning:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "primary rule gp:google:gemini-2.5-pro:output.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-2.5-pro",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary rule gp:google:gemini-3.6-flash:input.audio:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.6-flash",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary rule gp:google:gemini-3.6-flash:input.cache_read.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.6-flash",
+          "primary_nano_per_unit": "75",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "150",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "primary rule gp:google:gemini-3.6-flash:input.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.6-flash",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "primary rule gp:google:gemini-3.6-flash:output.reasoning:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.6-flash",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "primary rule gp:google:gemini-3.6-flash:output.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.6-flash",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary rule gp:google:gemini-3.7-flash:input.audio:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.7-flash",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary rule gp:google:gemini-3.7-flash:input.cache_read.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.7-flash",
+          "primary_nano_per_unit": "75",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "150",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "primary rule gp:google:gemini-3.7-flash:input.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.7-flash",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "primary rule gp:google:gemini-3.7-flash:output.reasoning:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.7-flash",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "primary rule gp:google:gemini-3.7-flash:output.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.7-flash",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "primary rule gp:google:gemini-3.8-flash:input.audio:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.8-flash",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.cache_read.text",
+          "evidence": "primary rule gp:google:gemini-3.8-flash:input.cache_read.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.8-flash",
+          "primary_nano_per_unit": "75",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "150",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "evidence": "primary rule gp:google:gemini-3.8-flash:input.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.8-flash",
+          "primary_nano_per_unit": "750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "1500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.reasoning",
+          "evidence": "primary rule gp:google:gemini-3.8-flash:output.reasoning:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.8-flash",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "output.text",
+          "evidence": "primary rule gp:google:gemini-3.8-flash:output.text:std:20270101 applies this price from 2027-01-01T00:00:00+00:00",
+          "model": "gemini-3.8-flash",
+          "primary_nano_per_unit": "3750",
+          "primary_tiers": [],
+          "probable_cause": "reference_matches_scheduled_primary",
+          "provider": "google",
+          "reference_nano_per_unit": "7500",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        },
+        {
+          "dimension": "input.audio",
+          "evidence": "base 8000 agrees; tiers [(272000, Fraction(16000, 1))] vs []",
+          "model": "gpt-6.3-astra",
+          "primary_nano_per_unit": "8000",
+          "primary_tiers": [
+            [
+              272000,
+              "16000"
+            ]
+          ],
+          "probable_cause": "reference_lacks_tier",
+          "provider": "openai",
+          "reference_nano_per_unit": "8000",
+          "reference_tiers": [],
+          "status": "unresolved",
+          "when": {}
+        }
+      ],
+      "mismatches": 23,
+      "missing_in_reference": 2620,
+      "unresolved": 23
+    }
+  }
+}

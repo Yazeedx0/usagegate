@@ -1,0 +1,1457 @@
+{
+  "cases": [
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {
+          "service_tier": "flex"
+        },
+        "confirmed": {
+          "input.audio": 6,
+          "input.cache_read.text": 4,
+          "input.cache_write.text": 0,
+          "input.image": 0,
+          "input.text": 10,
+          "output.audio": 0,
+          "output.reasoning": 2,
+          "output.text": 3
+        },
+        "lower_bounds": {},
+        "model": "gpt-4o-mini-2024-07-18",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "chat_provider_object_wins",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "gpt-4o-mini-2024-07-18",
+        "protocol": "ai-sdk",
+        "service_tier": "flex",
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 4,
+              "noCache": 16,
+              "total": 20
+            },
+            "outputTokens": {
+              "reasoning": 2,
+              "text": 3,
+              "total": 5
+            }
+          },
+          "completion_tokens": 5,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2
+          },
+          "prompt_tokens": 20,
+          "prompt_tokens_details": {
+            "audio_tokens": 6,
+            "cached_tokens": 4
+          },
+          "total_tokens": 25
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "text": "PRIVATE",
+            "type": "text"
+          }
+        ],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "providerMetadata": {
+          "openai": {
+            "logprobs": [
+              "PRIVATE"
+            ],
+            "serviceTier": "flex"
+          }
+        },
+        "response": {
+          "id": "c1",
+          "modelId": "gpt-4o-mini-2024-07-18"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 4,
+            "noCache": 16,
+            "total": 20
+          },
+          "outputTokens": {
+            "reasoning": 2,
+            "text": 3,
+            "total": 5
+          },
+          "raw": {
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "reasoning_tokens": 2
+            },
+            "prompt_tokens": 20,
+            "prompt_tokens_details": {
+              "audio_tokens": 6,
+              "cached_tokens": 4
+            },
+            "total_tokens": 25
+          }
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.cache_read.text": 5,
+          "input.cache_write.text": 0,
+          "input.text": 15,
+          "output.reasoning": 1,
+          "output.text": 4
+        },
+        "lower_bounds": {},
+        "model": null,
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "chat_counters_of_the_ai_sdk_only",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 5,
+              "cacheWrite": 0,
+              "noCache": 15,
+              "total": 20
+            },
+            "outputTokens": {
+              "reasoning": 1,
+              "total": 5
+            }
+          }
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 5,
+            "cacheWrite": 0,
+            "noCache": 15,
+            "total": 20
+          },
+          "outputTokens": {
+            "reasoning": 1,
+            "total": 5
+          }
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.cache_read.text": 5,
+          "input.cache_write.text": 0,
+          "input.text": 15,
+          "output.reasoning": 1,
+          "output.text": 4
+        },
+        "lower_bounds": {},
+        "model": null,
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "chat_flat_counters",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokenDetails": {
+              "cacheReadTokens": 5
+            },
+            "inputTokens": 20,
+            "outputTokenDetails": {
+              "reasoningTokens": 1
+            },
+            "outputTokens": 5,
+            "totalTokens": 25
+          }
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": "stop",
+        "usage": {
+          "inputTokenDetails": {
+            "cacheReadTokens": 5
+          },
+          "inputTokens": 20,
+          "outputTokenDetails": {
+            "reasoningTokens": 1
+          },
+          "outputTokens": 5,
+          "totalTokens": 25
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 3,
+          "input.cache_write.text": 0,
+          "input.text": 7,
+          "output.reasoning": 0
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "chat_output_not_counted",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 3,
+              "noCache": 7
+            },
+            "outputTokens": {}
+          }
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 3,
+            "noCache": 7
+          },
+          "outputTokens": {}
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {},
+        "model": null,
+        "status": "missing",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "chat_nothing_counted",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {},
+            "outputTokens": {}
+          }
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {},
+          "outputTokens": {}
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {},
+        "model": null,
+        "status": "missing",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "chat_no_usage",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": null
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {},
+        "model": null,
+        "status": "missing",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "chat_contradiction",
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 8,
+              "noCache": 4,
+              "total": 10
+            },
+            "outputTokens": {
+              "text": 5,
+              "total": 5
+            }
+          }
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 8,
+            "noCache": 4,
+            "total": 10
+          },
+          "outputTokens": {
+            "text": 5,
+            "total": 5
+          }
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "attributes": {
+          "service_tier": "standard"
+        },
+        "confirmed": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.cache_write_1h.text": 100,
+          "input.cache_write_5m.text": 0,
+          "input.text": 203000,
+          "output.reasoning": 0,
+          "output.text": 4500,
+          "tool.web_fetch.calls": 0,
+          "tool.web_search.calls": 0
+        },
+        "lower_bounds": {},
+        "model": "c",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "messages_compaction_and_cache_retention",
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": "c",
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 100,
+              "noCache": 203000,
+              "total": 203100
+            },
+            "outputTokens": {
+              "total": 4500
+            }
+          },
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 100,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 100,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 23000,
+          "iterations": [
+            {
+              "input_tokens": 180000,
+              "output_tokens": 3500,
+              "type": "compaction"
+            },
+            {
+              "input_tokens": 23000,
+              "output_tokens": 1000,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 1000,
+          "service_tier": "standard"
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "end_turn",
+          "unified": "stop"
+        },
+        "response": {
+          "id": "m1",
+          "modelId": "c"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 0,
+            "cacheWrite": 100,
+            "noCache": 203000,
+            "total": 203100
+          },
+          "outputTokens": {
+            "total": 4500
+          },
+          "raw": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 100,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 100,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 23000,
+            "iterations": [
+              {
+                "input_tokens": 180000,
+                "output_tokens": 3500,
+                "type": "compaction"
+              },
+              {
+                "input_tokens": 23000,
+                "output_tokens": 1000,
+                "type": "message"
+              }
+            ],
+            "output_tokens": 1000,
+            "service_tier": "standard"
+          }
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 20,
+          "output.reasoning": 0,
+          "output.text": 5,
+          "tool.web_fetch.calls": 0,
+          "tool.web_search.calls": 0
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "messages_total_is_larger",
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "noCache": 30,
+              "total": 30
+            },
+            "outputTokens": {
+              "text": 5,
+              "total": 5
+            }
+          },
+          "input_tokens": 20,
+          "output_tokens": 5
+        }
+      },
+      "result": {
+        "content": [],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 0,
+            "noCache": 30,
+            "total": 30
+          },
+          "outputTokens": {
+            "text": 5,
+            "total": 5
+          },
+          "raw": {
+            "input_tokens": 20,
+            "output_tokens": 5
+          }
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "attributes": {},
+        "confirmed": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 10,
+          "output.reasoning": 0,
+          "output.text": 5,
+          "tool.web_search.calls": 2
+        },
+        "lower_bounds": {},
+        "model": null,
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "responses_provider_tools",
+      "provider": "openai",
+      "report": {
+        "items": {
+          "web_search_call": 2
+        },
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "noCache": 10,
+              "total": 10
+            },
+            "outputTokens": {
+              "reasoning": 0,
+              "text": 5,
+              "total": 5
+            }
+          },
+          "input_tokens": 10,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 5,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "input": "PRIVATE",
+            "providerExecuted": true,
+            "toolCallId": "t",
+            "toolName": "search",
+            "type": "tool-call"
+          },
+          {
+            "input": "PRIVATE",
+            "providerExecuted": true,
+            "toolCallId": "t",
+            "toolName": "search",
+            "type": "tool-call"
+          },
+          {
+            "input": "{}",
+            "toolCallId": "t",
+            "toolName": "mine",
+            "type": "tool-call"
+          }
+        ],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 0,
+            "noCache": 10,
+            "total": 10
+          },
+          "outputTokens": {
+            "reasoning": 0,
+            "text": 5,
+            "total": 5
+          },
+          "raw": {
+            "input_tokens": 10,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 5,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "tools": [
+        {
+          "args": {},
+          "id": "openai.web_search",
+          "name": "search",
+          "type": "provider"
+        },
+        {
+          "inputSchema": {},
+          "name": "mine",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "api": "responses",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 10,
+          "output.reasoning": 0,
+          "output.text": 5
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_30m.text",
+          "input.cache_write_12h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.file_search.calls",
+          "tool.code_interpreter.sessions",
+          "tool.image_generation.calls"
+        ]
+      },
+      "id": "responses_tool_without_definition",
+      "provider": "openai",
+      "report": {
+        "items": {
+          "unrecognized_call": 1
+        },
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": null,
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "noCache": 10,
+              "total": 10
+            },
+            "outputTokens": {
+              "reasoning": 0,
+              "text": 5,
+              "total": 5
+            }
+          },
+          "input_tokens": 10,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 5,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      "result": {
+        "content": [
+          {
+            "input": "PRIVATE",
+            "providerExecuted": true,
+            "toolCallId": "t",
+            "toolName": "PRIVATE name",
+            "type": "tool-call"
+          }
+        ],
+        "finishReason": {
+          "raw": "stop",
+          "unified": "stop"
+        },
+        "usage": {
+          "inputTokens": {
+            "cacheRead": 0,
+            "noCache": 10,
+            "total": 10
+          },
+          "outputTokens": {
+            "reasoning": 0,
+            "text": 5,
+            "total": 5
+          },
+          "raw": {
+            "input_tokens": 10,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 5,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "attributes": {
+          "service_tier": "flex"
+        },
+        "confirmed": {
+          "input.cache_read.text": 10,
+          "input.text": 40,
+          "input.tool.text": 3,
+          "output.reasoning": 5,
+          "output.text": 20
+        },
+        "lower_bounds": {},
+        "model": "gemini-2.5-flash",
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "generate_content_stream",
+      "interrupted": false,
+      "parts": [
+        {
+          "type": "stream-start",
+          "warnings": []
+        },
+        {
+          "id": "g1",
+          "modelId": "gemini-2.5-flash",
+          "type": "response-metadata"
+        },
+        {
+          "delta": "PRIVATE",
+          "id": "0",
+          "type": "text-delta"
+        },
+        {
+          "finishReason": {
+            "raw": "STOP",
+            "unified": "stop"
+          },
+          "type": "finish",
+          "usage": {
+            "inputTokens": {
+              "cacheRead": 10,
+              "noCache": 43,
+              "total": 53
+            },
+            "outputTokens": {
+              "reasoning": 5,
+              "text": 20,
+              "total": 25
+            },
+            "raw": {
+              "cachedContentTokenCount": 10,
+              "candidatesTokenCount": 20,
+              "promptTokenCount": 50,
+              "promptTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 50
+                }
+              ],
+              "thoughtsTokenCount": 5,
+              "toolUsePromptTokenCount": 3,
+              "totalTokenCount": 78,
+              "trafficType": "ON_DEMAND_FLEX"
+            }
+          }
+        }
+      ],
+      "provider": "google",
+      "report": {
+        "items": {},
+        "model": "gemini-2.5-flash",
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 10,
+              "noCache": 43,
+              "total": 53
+            },
+            "outputTokens": {
+              "reasoning": 5,
+              "text": 20,
+              "total": 25
+            }
+          },
+          "cachedContentTokenCount": 10,
+          "candidatesTokenCount": 20,
+          "promptTokenCount": 50,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 50
+            }
+          ],
+          "thoughtsTokenCount": 5,
+          "toolUsePromptTokenCount": 3,
+          "totalTokenCount": 78,
+          "trafficType": "ON_DEMAND_FLEX"
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "generate_content",
+      "expected": {
+        "attributes": {
+          "service_tier": "standard"
+        },
+        "confirmed": {
+          "input.cache_read.text": 0,
+          "input.cache_write.text": 0,
+          "input.text": 20,
+          "output.reasoning": 0,
+          "output.text": 5
+        },
+        "lower_bounds": {},
+        "model": null,
+        "status": "complete",
+        "unknown": []
+      },
+      "id": "generate_content_foreign_object",
+      "interrupted": false,
+      "parts": [
+        {
+          "finishReason": {
+            "raw": "stop",
+            "unified": "stop"
+          },
+          "type": "finish",
+          "usage": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 20,
+              "total": 20
+            },
+            "outputTokens": {
+              "reasoning": 0,
+              "text": 5,
+              "total": 5
+            },
+            "raw": {
+              "service_tier": "standard"
+            }
+          }
+        }
+      ],
+      "provider": "google",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 20,
+              "total": 20
+            },
+            "outputTokens": {
+              "reasoning": 0,
+              "text": 5,
+              "total": 5
+            }
+          },
+          "service_tier": "standard"
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 50,
+          "output.text": 1
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "messages_stream_ended_without_reason",
+      "interrupted": false,
+      "parts": [
+        {
+          "finishReason": {
+            "unified": "other"
+          },
+          "type": "finish",
+          "usage": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 50,
+              "total": 50
+            },
+            "outputTokens": {
+              "total": 1
+            },
+            "raw": {
+              "input_tokens": 50,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 50,
+              "total": 50
+            },
+            "outputTokens": {
+              "total": 1
+            }
+          },
+          "input_tokens": 50,
+          "output_tokens": 1
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 50,
+          "output.text": 1
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "messages_stream_interrupted_reason",
+      "interrupted": false,
+      "parts": [
+        {
+          "finishReason": {
+            "raw": "x",
+            "unified": "interrupted"
+          },
+          "type": "finish",
+          "usage": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 50,
+              "total": 50
+            },
+            "outputTokens": {
+              "total": 1
+            },
+            "raw": {
+              "input_tokens": 50,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 50,
+              "total": 50
+            },
+            "outputTokens": {
+              "total": 1
+            }
+          },
+          "input_tokens": 50,
+          "output_tokens": 1
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "messages",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.text": 50,
+          "output.text": 1
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "input.cache_write_5m.text",
+          "input.cache_write_1h.text",
+          "output.text",
+          "output.reasoning",
+          "tool.web_search.calls",
+          "tool.web_fetch.calls"
+        ]
+      },
+      "id": "messages_stream_error_after_output",
+      "interrupted": false,
+      "parts": [
+        {
+          "delta": "PRIVATE",
+          "id": "0",
+          "type": "text-delta"
+        },
+        {
+          "error": "PRIVATE",
+          "type": "error"
+        },
+        {
+          "finishReason": {
+            "unified": "error"
+          },
+          "type": "finish",
+          "usage": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 50,
+              "total": 50
+            },
+            "outputTokens": {
+              "total": 1
+            },
+            "raw": {
+              "input_tokens": 50,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      "provider": "anthropic",
+      "report": {
+        "items": {},
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": true,
+          "interrupted": false,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "noCache": 50,
+              "total": 50
+            },
+            "outputTokens": {
+              "total": 1
+            }
+          },
+          "input_tokens": 50,
+          "output_tokens": 1
+        }
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {},
+        "model": "m",
+        "status": "missing",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "chat_stream_cancelled",
+      "interrupted": true,
+      "parts": [
+        {
+          "modelId": "m",
+          "type": "response-metadata"
+        },
+        {
+          "delta": "PRIVATE",
+          "id": "0",
+          "type": "text-delta"
+        }
+      ],
+      "provider": "openai",
+      "report": {
+        "items": {},
+        "model": "m",
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": false,
+          "errored": false,
+          "interrupted": true,
+          "totals": false
+        },
+        "unreadable": 0,
+        "usage": null
+      },
+      "tools": []
+    },
+    {
+      "api": "chat.completions",
+      "expected": {
+        "attributes": {},
+        "confirmed": {},
+        "lower_bounds": {
+          "input.audio": 6,
+          "input.cache_read.text": 4,
+          "input.cache_write.text": 0,
+          "input.image": 0,
+          "input.text": 10,
+          "output.audio": 0,
+          "output.reasoning": 2,
+          "output.text": 3
+        },
+        "model": null,
+        "status": "partial",
+        "unknown": [
+          "input.text",
+          "input.audio",
+          "input.image",
+          "input.cache_read.text",
+          "input.cache_write.text",
+          "output.text",
+          "output.reasoning",
+          "output.audio"
+        ]
+      },
+      "id": "chat_stream_tool_of_the_provider",
+      "interrupted": false,
+      "parts": [
+        {
+          "input": "PRIVATE",
+          "providerExecuted": true,
+          "toolCallId": "t",
+          "toolName": "x",
+          "type": "tool-call"
+        },
+        {
+          "finishReason": {
+            "raw": "stop",
+            "unified": "stop"
+          },
+          "type": "finish",
+          "usage": {
+            "inputTokens": {
+              "cacheRead": 4,
+              "noCache": 16,
+              "total": 20
+            },
+            "outputTokens": {
+              "reasoning": 2,
+              "text": 3,
+              "total": 5
+            },
+            "raw": {
+              "completion_tokens": 5,
+              "completion_tokens_details": {
+                "reasoning_tokens": 2
+              },
+              "prompt_tokens": 20,
+              "prompt_tokens_details": {
+                "audio_tokens": 6,
+                "cached_tokens": 4
+              },
+              "total_tokens": 25
+            }
+          }
+        }
+      ],
+      "provider": "openai",
+      "report": {
+        "items": {
+          "unrecognized_call": 1
+        },
+        "model": null,
+        "protocol": "ai-sdk",
+        "service_tier": null,
+        "status": null,
+        "stream": {
+          "ended": true,
+          "errored": false,
+          "interrupted": false,
+          "totals": true
+        },
+        "unreadable": 0,
+        "usage": {
+          "aiSdk": {
+            "inputTokens": {
+              "cacheRead": 4,
+              "noCache": 16,
+              "total": 20
+            },
+            "outputTokens": {
+              "reasoning": 2,
+              "text": 3,
+              "total": 5
+            }
+          },
+          "completion_tokens": 5,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2
+          },
+          "prompt_tokens": 20,
+          "prompt_tokens_details": {
+            "audio_tokens": 6,
+            "cached_tokens": 4
+          },
+          "total_tokens": 25
+        }
+      },
+      "tools": []
+    }
+  ],
+  "format": "usagegate.conformance.ai-sdk/1"
+}

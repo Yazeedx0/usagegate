@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run every quality gate exactly as CI does. Usage: scripts/check [python-version]
+#   scripts/check          # default interpreter selected by uv
+#   scripts/check 3.11     # a specific interpreter (installed on demand by uv)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+python_args=()
+if [[ $# -gt 0 ]]; then
+  python_args=(--python "$1")
+fi
+
+run() {
+  echo "==> $*"
+  uv run "${python_args[@]+"${python_args[@]}"}" --locked "$@"
+}
+
+run ruff check .
+run ruff format --check .
+run mypy
+run usagegate-devtools source
+run usagegate-devtools invariants
+run usagegate-devtools catalog check
+run usagegate-devtools evidence
+run pytest

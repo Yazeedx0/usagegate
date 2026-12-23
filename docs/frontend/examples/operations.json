@@ -1,0 +1,1422 @@
+{
+  "activate_v1_manage_catalog__digest__approve_post": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/catalog/sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/approve"
+  },
+  "admit_v1_admissions_post": {
+    "body": {
+      "api": "chat.completions",
+      "lease_seconds": 60,
+      "logical_call_id": "01954b00-0000-7777-8888-010203040506",
+      "measurements": [
+        {
+          "cache_writes": [],
+          "choices": 1,
+          "messages": 1,
+          "output_cap": 64,
+          "protocol": "openai",
+          "reasoning_disabled": false,
+          "requested": {},
+          "text_bytes": 9,
+          "token_ids": 0,
+          "tools": 0,
+          "unsupported": [],
+          "v": 1
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "provider": "openai",
+      "reservation_id": "01954b00-0000-7777-8888-010203040506"
+    },
+    "method": "POST",
+    "response": {
+      "bound_nano": 70250,
+      "bound_quality": "partial",
+      "deadline": "2026-12-01T00:01:00Z",
+      "decision": "admitted",
+      "denied_node": null,
+      "denied_reason": null,
+      "hold_nano": 70250,
+      "rates": null,
+      "reasons": [
+        "profile openai.chat.completions.text_input is provisional",
+        "profile openai.chat.completions.output_cap is provisional",
+        "profile openai.chat.completions.cache_pricing is provisional",
+        "no price for input.cache_read.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.cache_read.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for input.cache_write.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.cache_write.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for input.cache_write_30m.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.cache_write_30m.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for input.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for output.reasoning under {service_tier=flex} (unpriced_attribute)",
+        "no price for output.reasoning under {service_tier=scale} (unsupported_attribute)",
+        "no price for output.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for output.text under {service_tier=scale} (unsupported_attribute)",
+        "prices are not provider-verified"
+      ],
+      "replay": false,
+      "reservation_id": "01954b00-0000-7777-8888-010203040506",
+      "state": "HELD"
+    },
+    "status": 200,
+    "url": "/v1/admissions"
+  },
+  "archive_v1_manage_budgets__node__archive_post": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "version": 1
+    },
+    "method": "POST",
+    "response": 2,
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506/archive"
+  },
+  "ask_v1_agent_conversations__conversation__post": {
+    "body": {
+      "period": {
+        "end": "2026-12-02T00:00:00Z",
+        "start": "2026-12-01T00:00:00Z"
+      },
+      "question": "Which model cost most?"
+    },
+    "method": "POST",
+    "response": "event: started\ndata: {\"turn\": \"01954b00-0000-7777-8888-010203040506\"}\n\n",
+    "status": 200,
+    "url": "/v1/agent/conversations/01954b00-0000-7777-8888-010203040506"
+  },
+  "billing_v1_billing_imports_post": {
+    "body": {
+      "account": "e5222096-7f92-4785-90ce-4765cc1db6bf",
+      "complete": true,
+      "day": "2026-12-01",
+      "exclusive": true,
+      "reason": "Reviewed complete daily export",
+      "revision": "invoice-1",
+      "source": "csv",
+      "version": 0
+    },
+    "method": "POST",
+    "response": "01954b00-0000-7777-8888-010203040506",
+    "status": 202,
+    "url": "/v1/billing/imports"
+  },
+  "budget_history_v1_manage_budgets__node__history_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "configuration_history": [],
+      "versions": [
+        {
+          "node_id": "01954b00-0000-7777-8888-010203040506",
+          "version": 1,
+          "window_kind": "month"
+        }
+      ]
+    },
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506/history"
+  },
+  "bulk_customers_v1_manage_customers_bulk_post": {
+    "body": {
+      "external_ids": [
+        "customer-a",
+        "customer-b"
+      ],
+      "plan": "01954b00-0000-7777-8888-010203040506",
+      "reason": "Bulk customer import",
+      "suspended": false,
+      "timezone": "UTC",
+      "version": 0
+    },
+    "method": "POST",
+    "response": {
+      "created": 2,
+      "total": 2,
+      "updated": 0
+    },
+    "status": 200,
+    "url": "/v1/manage/customers/bulk"
+  },
+  "bulk_v1_budgets_bulk_put": {
+    "body": {
+      "01954b00-0000-7777-8888-010203040506": {
+        "limit_nano": 1000000000,
+        "reason": "Reviewed project plan",
+        "version": 1
+      }
+    },
+    "method": "PUT",
+    "response": {
+      "01954b00-0000-7777-8888-010203040506": 2
+    },
+    "status": 200,
+    "url": "/v1/budgets/bulk"
+  },
+  "cancel_v1_agent_turns__turn__delete": {
+    "body": null,
+    "method": "DELETE",
+    "response": null,
+    "status": 204,
+    "url": "/v1/agent/turns/01954b00-0000-7777-8888-010203040506"
+  },
+  "capabilities_v1_capabilities_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "billing": [
+        "csv"
+      ],
+      "client_lease": true,
+      "failure_policies": [
+        "fail_closed",
+        "client_lease",
+        "fail_open"
+      ],
+      "metered_model": false,
+      "providers": [],
+      "role": "admin",
+      "unavailable": [
+        "spool_depth"
+      ]
+    },
+    "status": 200,
+    "url": "/v1/capabilities"
+  },
+  "challenge_v1_auth_challenge_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "csrf": "sample"
+    },
+    "status": 200,
+    "url": "/v1/auth/challenge"
+  },
+  "configure_channel_v1_notifications_channels_put": {
+    "body": {
+      "enabled": true,
+      "reason": "Reviewed project plan",
+      "target": "ops",
+      "version": 0
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/notifications/channels"
+  },
+  "confirm_v1_agent_proposals__identifier__approve_post": {
+    "body": null,
+    "method": "POST",
+    "response": {
+      "proposal": {
+        "actor": "user:alex",
+        "after": {
+          "limit_nano": "800000000"
+        },
+        "before": {
+          "limit_nano": "1000000000"
+        },
+        "expires": "2026-12-02T00:00:00Z",
+        "id": "01954b00-0000-7777-8888-010203040506",
+        "name": "Tutor",
+        "node": "01954b00-0000-7777-8888-010203040506",
+        "version": 1
+      },
+      "state": "approved"
+    },
+    "status": 200,
+    "url": "/v1/agent/proposals/01954b00-0000-7777-8888-010203040506/approve"
+  },
+  "create_v1_manage_budgets__node__post": {
+    "body": {
+      "limit_nano": 1000000000,
+      "name": "Tutor",
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506"
+  },
+  "customer_detail_v1_manage_customers__customer__get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "customer": {
+        "external_id": "customer-123",
+        "status": "active",
+        "version": 1
+      },
+      "history": [],
+      "nodes": [],
+      "plan": {
+        "plan_id": "01954b00-0000-7777-8888-010203040506",
+        "version": 1
+      }
+    },
+    "status": 200,
+    "url": "/v1/manage/customers/customer-123"
+  },
+  "customer_usage_v1_manage_customers__customer__usage_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "customer": "customer-123",
+      "points": []
+    },
+    "status": 200,
+    "url": "/v1/manage/customers/customer-123/usage"
+  },
+  "details_v1_requests__rid__get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "attempts": [],
+      "journal": [],
+      "postings": [],
+      "request": {
+        "bound_nano": "1000000",
+        "charged_nano": "0",
+        "created_at": "2026-12-01T00:00:00Z",
+        "model_requested": "gemini-2.5-flash",
+        "provider": "google",
+        "reservation_id": "01954b00-0000-7777-8888-010203040506",
+        "state": "HELD",
+        "tags": {}
+      },
+      "reservation_transitions": []
+    },
+    "status": 200,
+    "url": "/v1/requests/01954b00-0000-7777-8888-010203040506"
+  },
+  "dimensions_v1_analytics_dimensions_post": {
+    "body": {
+      "end": "2026-12-02T00:00:00Z",
+      "start": "2026-12-01T00:00:00Z"
+    },
+    "method": "POST",
+    "response": [],
+    "status": 200,
+    "url": "/v1/analytics/dimensions"
+  },
+  "disable_v1_manage_credentials__key__revoke_post": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": null,
+    "status": 200,
+    "url": "/v1/manage/credentials/sample/revoke"
+  },
+  "durability_v1_durability_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "assumptions": {},
+      "mode": "local",
+      "strict_allowed": false
+    },
+    "status": 200,
+    "url": "/v1/durability"
+  },
+  "events_v1_events_get": {
+    "body": null,
+    "method": "GET",
+    "response": ": heartbeat\n\n",
+    "status": 200,
+    "url": "/v1/events"
+  },
+  "export_requests_v1_requests_export_get": {
+    "body": null,
+    "method": "GET",
+    "response": "reservation_id,state,provider\n01954b00-0000-7777-8888-010203040506,SETTLED_EXACT,openai\n",
+    "status": 200,
+    "url": "/v1/requests/export?provider=openai&state=SETTLED_EXACT"
+  },
+  "export_v1_analytics_export_post": {
+    "body": {
+      "end": "2026-12-02T00:00:00Z",
+      "start": "2026-12-01T00:00:00Z"
+    },
+    "method": "POST",
+    "response": "group,confirmed_nano,provisional_nano,units\r\n",
+    "status": 200,
+    "url": "/v1/analytics/export"
+  },
+  "extend_v1_admissions__reservation_id__extend_post": {
+    "body": {
+      "seconds": 30
+    },
+    "method": "POST",
+    "response": {
+      "deadline": "2026-12-01T00:01:00Z",
+      "decision": "admitted",
+      "denied_node": null,
+      "denied_reason": null,
+      "hold_nano": 1000000,
+      "replay": false,
+      "reservation_id": "01954b00-0000-7777-8888-010203040506",
+      "state": "HELD"
+    },
+    "status": 200,
+    "url": "/v1/admissions/01954b00-0000-7777-8888-010203040506/extend"
+  },
+  "failure_policy_v1_failure_policy_post": {
+    "body": {
+      "tags": {
+        "project": "assistant"
+      }
+    },
+    "method": "POST",
+    "response": {
+      "lease_amount_nano": 5000000000,
+      "lease_ttl_seconds": 600,
+      "policy": "client_lease",
+      "prices": "0.0-0.1.0",
+      "selector_keys": [
+        "project"
+      ],
+      "strict": false,
+      "suspended": false
+    },
+    "status": 200,
+    "url": "/v1/failure-policy"
+  },
+  "failure_policy_v1_manage_budgets__node__failure_policy_put": {
+    "body": {
+      "lease": {
+        "amount_nano": 5000000000,
+        "max_percent": 50,
+        "ttl_seconds": 600
+      },
+      "policy": "client_lease",
+      "reason": "Keep serving through short outages",
+      "version": 3
+    },
+    "method": "PUT",
+    "response": 4,
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506/failure-policy"
+  },
+  "get_v1_admissions__reservation_id__get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "bound_nano": 1000000,
+      "bound_quality": "provisional",
+      "chain": [],
+      "deadline": "2026-12-01T00:01:00Z",
+      "decision": "admitted",
+      "denied_node": null,
+      "denied_reason": null,
+      "hold_nano": 1000000,
+      "replay": false,
+      "reservation_id": "01954b00-0000-7777-8888-010203040506",
+      "state": "HELD"
+    },
+    "status": 200,
+    "url": "/v1/admissions/01954b00-0000-7777-8888-010203040506"
+  },
+  "grant_client_lease_v1_client_leases_post": {
+    "body": {
+      "holder_instance_id": "3f2b6c0e9d5a4e1c8b7a6f5e4d3c2b1a",
+      "lease_id": "01954b00-0000-7777-8888-010203040506",
+      "tags": {
+        "project": "assistant"
+      },
+      "verifier": "abababababababababababababababababababababababababababababababab"
+    },
+    "method": "POST",
+    "response": {
+      "amount_nano": 5000000000,
+      "expires_at": "2026-12-01T00:10:00Z",
+      "lease_id": "01954b00-0000-7777-8888-010203040506",
+      "lifetime_ms": 600000,
+      "replay": false,
+      "selector_keys": [
+        "project"
+      ],
+      "state": "HELD",
+      "strict": false
+    },
+    "status": 200,
+    "url": "/v1/client-leases"
+  },
+  "health_healthz_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "status": "live"
+    },
+    "status": 200,
+    "url": "/healthz"
+  },
+  "history_v1_agent_conversations__conversation__get": {
+    "body": null,
+    "method": "GET",
+    "response": [],
+    "status": 200,
+    "url": "/v1/agent/conversations/01954b00-0000-7777-8888-010203040506"
+  },
+  "issue_v1_manage_credentials_post": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "scopes": [
+        "read"
+      ],
+      "version": 0
+    },
+    "method": "POST",
+    "response": {
+      "key_id": "sample",
+      "token": "<one-time token>"
+    },
+    "status": 200,
+    "url": "/v1/manage/credentials"
+  },
+  "list_channels_v1_notifications_channels_get": {
+    "body": null,
+    "method": "GET",
+    "response": [],
+    "status": 200,
+    "url": "/v1/notifications/channels"
+  },
+  "list_views_v1_views_get": {
+    "body": null,
+    "method": "GET",
+    "response": [
+      {
+        "created_at": "2026-12-01T00:00:00Z",
+        "name": "Settled OpenAI",
+        "page": "requests",
+        "query": {
+          "provider": "openai",
+          "state": "SETTLED_EXACT"
+        },
+        "updated_at": "2026-12-01T00:00:00Z",
+        "version": 1,
+        "view_id": "01954b00-0000-4777-8888-010203040506"
+      }
+    ],
+    "status": 200,
+    "url": "/v1/views?page=requests"
+  },
+  "listing_v1_manage__resource__get": {
+    "body": null,
+    "method": "GET",
+    "response": [],
+    "status": 200,
+    "url": "/v1/manage/budgets"
+  },
+  "login_v1_auth_login_post": {
+    "body": {
+      "login": "alex",
+      "organization": "01954b00-0000-7777-8888-010203040506",
+      "password": "sample-only-replace"
+    },
+    "method": "POST",
+    "response": {
+      "csrf": "sample",
+      "login": "alex",
+      "organization": "01954b00-0000-7777-8888-010203040506",
+      "role": "admin",
+      "session": "01954b00-0000-7777-8888-010203040506",
+      "subtree": null
+    },
+    "status": 200,
+    "url": "/v1/auth/login"
+  },
+  "logout_v1_auth_logout_post": {
+    "body": null,
+    "method": "POST",
+    "response": null,
+    "status": 204,
+    "url": "/v1/auth/logout"
+  },
+  "me_v1_auth_me_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "csrf": "sample",
+      "login": "alex",
+      "organization": "01954b00-0000-7777-8888-010203040506",
+      "role": "admin",
+      "session": "01954b00-0000-7777-8888-010203040506",
+      "subtree": null
+    },
+    "status": 200,
+    "url": "/v1/auth/me"
+  },
+  "notification_deliveries_v1_notifications_deliveries_get": {
+    "body": null,
+    "method": "GET",
+    "response": [],
+    "status": 200,
+    "url": "/v1/notifications/deliveries"
+  },
+  "notification_diagnostics_v1_notifications_diagnostics_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "channels": [],
+      "deliveries": [],
+      "totals": {
+        "alerts": 0,
+        "failed_attempts": 0
+      }
+    },
+    "status": 200,
+    "url": "/v1/notifications/diagnostics"
+  },
+  "overview_v1_analytics_overview_post": {
+    "body": {
+      "end": "2026-12-02T00:00:00Z",
+      "start": "2026-12-01T00:00:00Z"
+    },
+    "method": "POST",
+    "response": {
+      "as_of": "2026-12-02T00:00:00Z",
+      "capacity": null,
+      "current": {
+        "accepted": 1,
+        "confirmed_nano": "300000",
+        "cost_per_accepted_nano": "300000",
+        "denied": 0,
+        "holds": 0,
+        "latest_request": "2026-12-01T00:00:00Z",
+        "provisional_nano": "0",
+        "requests": 1,
+        "uncertain_nano": "0",
+        "unpriced": 0
+      },
+      "previous": {
+        "accepted": 1,
+        "confirmed_nano": "300000",
+        "cost_per_accepted_nano": "300000",
+        "denied": 0,
+        "holds": 0,
+        "latest_request": "2026-12-01T00:00:00Z",
+        "provisional_nano": "0",
+        "requests": 1,
+        "uncertain_nano": "0",
+        "unpriced": 0
+      }
+    },
+    "status": 200,
+    "url": "/v1/analytics/overview"
+  },
+  "password_v1_auth_password_put": {
+    "body": {
+      "current": "sample-only-replace",
+      "replacement": "different-example-only"
+    },
+    "method": "PUT",
+    "response": null,
+    "status": 204,
+    "url": "/v1/auth/password"
+  },
+  "pricing_v1_pricing_sync_post": {
+    "body": null,
+    "method": "POST",
+    "response": "01954b00-0000-7777-8888-010203040506",
+    "status": 202,
+    "url": "/v1/pricing/sync"
+  },
+  "project_v1_manage_projects__identifier__post": {
+    "body": {
+      "limit_nano": 1000000000,
+      "name": "Tutor",
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/projects/01954b00-0000-7777-8888-010203040506"
+  },
+  "proposal_v1_agent_proposals__identifier__get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "proposal": {
+        "actor": "user:alex",
+        "after": {
+          "limit_nano": "800000000"
+        },
+        "before": {
+          "limit_nano": "1000000000"
+        },
+        "expires": "2026-12-02T00:00:00Z",
+        "id": "01954b00-0000-7777-8888-010203040506",
+        "name": "Tutor",
+        "node": "01954b00-0000-7777-8888-010203040506",
+        "version": 1
+      },
+      "state": "pending"
+    },
+    "status": 200,
+    "url": "/v1/agent/proposals/01954b00-0000-7777-8888-010203040506"
+  },
+  "propose_v1_agent_proposals_post": {
+    "body": {
+      "node": "01954b00-0000-7777-8888-010203040506",
+      "operation": "reduce",
+      "percent": 20,
+      "reason": "Reduce project ceiling"
+    },
+    "method": "POST",
+    "response": {
+      "actor": "user:alex",
+      "after": {
+        "limit_nano": "800000000"
+      },
+      "before": {
+        "limit_nano": "1000000000"
+      },
+      "expires": "2026-12-02T00:00:00Z",
+      "id": "01954b00-0000-7777-8888-010203040506",
+      "name": "Tutor",
+      "node": "01954b00-0000-7777-8888-010203040506",
+      "version": 1
+    },
+    "status": 200,
+    "url": "/v1/agent/proposals"
+  },
+  "put_view_v1_views__identifier__put": {
+    "body": {
+      "name": "Settled OpenAI",
+      "page": "requests",
+      "query": {
+        "provider": "openai",
+        "state": "SETTLED_EXACT"
+      },
+      "version": 0
+    },
+    "method": "PUT",
+    "response": {
+      "created_at": "2026-12-01T00:00:00Z",
+      "name": "Settled OpenAI",
+      "page": "requests",
+      "query": {
+        "provider": "openai",
+        "state": "SETTLED_EXACT"
+      },
+      "updated_at": "2026-12-01T00:00:00Z",
+      "version": 1,
+      "view_id": "01954b00-0000-4777-8888-010203040506"
+    },
+    "status": 200,
+    "url": "/v1/views/01954b00-0000-4777-8888-010203040506"
+  },
+  "quote_v1_quotes_post": {
+    "body": {
+      "api": "chat.completions",
+      "measurement": {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 64,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      },
+      "model": "gpt-4o-mini",
+      "provider": "openai"
+    },
+    "method": "POST",
+    "response": {
+      "bound_nano": 70250,
+      "bound_quality": "partial",
+      "input_tokens": 25,
+      "model": "gpt-4o-mini",
+      "output_tokens": 64,
+      "rates": {
+        "envelope": {
+          "api": "chat.completions",
+          "bills_output": true,
+          "cache_writes": [],
+          "canonical_model": "gpt-4o-mini",
+          "catalogs": [
+            {
+              "catalog_id": "builtin",
+              "fingerprint": "sha256:d8b35a964f20541edac994ef06e5d9994186e493bdac84babc531f97f70b06ac",
+              "version": "genai-prices-1472aa494954"
+            }
+          ],
+          "default_output_cap": 128000,
+          "envelope_id": "sha256:7777dbcb8818fa8a1d37955e4835c7c0d849411e62c7a7d1ada619314460ce7c",
+          "message_tokens": 8,
+          "model": "gpt-4o-mini",
+          "profiles": [
+            "openai.chat.completions.text_input",
+            "openai.chat.completions.output_cap",
+            "openai.chat.completions.cache_pricing"
+          ],
+          "protocol": "openai",
+          "provider": "openai",
+          "quality": "partial",
+          "reasoning_disabled": false,
+          "reasons": [
+            "profile openai.chat.completions.text_input is provisional",
+            "profile openai.chat.completions.output_cap is provisional",
+            "profile openai.chat.completions.cache_pricing is provisional",
+            "no price for input.cache_read.text under {service_tier=flex} (unpriced_attribute)",
+            "no price for input.cache_read.text under {service_tier=scale} (unsupported_attribute)",
+            "no price for input.cache_write.text under {service_tier=flex} (unpriced_attribute)",
+            "no price for input.cache_write.text under {service_tier=scale} (unsupported_attribute)",
+            "no price for input.cache_write_30m.text under {service_tier=flex} (unpriced_attribute)",
+            "no price for input.cache_write_30m.text under {service_tier=scale} (unsupported_attribute)",
+            "no price for input.text under {service_tier=flex} (unpriced_attribute)",
+            "no price for input.text under {service_tier=scale} (unsupported_attribute)",
+            "no price for output.reasoning under {service_tier=flex} (unpriced_attribute)",
+            "no price for output.reasoning under {service_tier=scale} (unsupported_attribute)",
+            "no price for output.text under {service_tier=flex} (unpriced_attribute)",
+            "no price for output.text under {service_tier=scale} (unsupported_attribute)",
+            "prices are not provider-verified"
+          ],
+          "request_tokens": 8,
+          "requested": {},
+          "scale": 1,
+          "segments": [
+            {
+              "above": 0,
+              "rates": [
+                {
+                  "input": 250,
+                  "label": "{service_tier=priority} input.cache_write.text output.reasoning",
+                  "output": 1000
+                }
+              ]
+            }
+          ],
+          "tool_tokens": 32,
+          "v": 1,
+          "valid_from": "2026-12-18T00:10:11+00:00",
+          "valid_until": null
+        },
+        "envelope_lifetime_ms": 86400000,
+        "prices": "0.0-0.1.0"
+      },
+      "reasons": [
+        "profile openai.chat.completions.text_input is provisional",
+        "profile openai.chat.completions.output_cap is provisional",
+        "profile openai.chat.completions.cache_pricing is provisional",
+        "no price for input.cache_read.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.cache_read.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for input.cache_write.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.cache_write.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for input.cache_write_30m.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.cache_write_30m.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for input.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for input.text under {service_tier=scale} (unsupported_attribute)",
+        "no price for output.reasoning under {service_tier=flex} (unpriced_attribute)",
+        "no price for output.reasoning under {service_tier=scale} (unsupported_attribute)",
+        "no price for output.text under {service_tier=flex} (unpriced_attribute)",
+        "no price for output.text under {service_tier=scale} (unsupported_attribute)",
+        "prices are not provider-verified"
+      ]
+    },
+    "status": 200,
+    "url": "/v1/quotes"
+  },
+  "ready_readyz_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "status": "ready"
+    },
+    "status": 200,
+    "url": "/readyz"
+  },
+  "receive_v1_ingest_post": {
+    "body": [
+      {
+        "attempt_no": 1,
+        "event_id": "01a2996c-6fc1-7b61-b166-a247b67929d2",
+        "instance_id": "test",
+        "intent_id": "01a2996c-6fc1-7424-bab5-28942b5105a4",
+        "kind": "attempt_intent",
+        "local_seq": 1,
+        "occurred_at": "2026-12-20T00:00:00+00:00",
+        "reservation_id": "01954b00-0000-7777-8888-010203040506",
+        "sequence": 1,
+        "v": 1
+      },
+      {
+        "attempt_no": 1,
+        "event_id": "01a2996c-6fc1-7cc1-96df-2561ce22f8e6",
+        "instance_id": "test",
+        "intent_id": "01a2996c-6fc1-7424-bab5-28942b5105a4",
+        "kind": "attempt_finished",
+        "local_seq": 2,
+        "occurred_at": "2026-12-20T00:00:00+00:00",
+        "outcome": "exact",
+        "reservation_id": "01954b00-0000-7777-8888-010203040506",
+        "sequence": 2,
+        "usage": {
+          "api": "generate_content",
+          "attributes": {},
+          "confirmed": {
+            "input.text": 1000
+          },
+          "estimated": {},
+          "lower_bounds": {},
+          "model": "gemini-2.5-flash",
+          "model_requested": "gemini-2.5-flash",
+          "occurred_at": "2026-12-20T00:00:00+00:00",
+          "provider": "google",
+          "requested": {},
+          "source": "response",
+          "status": "complete",
+          "unknown": []
+        },
+        "v": 1
+      },
+      {
+        "attempts": 1,
+        "event_id": "01a2996c-6fc1-762c-93fe-667dd38c845e",
+        "instance_id": "test",
+        "kind": "reservation_settled",
+        "local_seq": 3,
+        "occurred_at": "2026-12-20T00:00:00+00:00",
+        "reservation_id": "01954b00-0000-7777-8888-010203040506",
+        "sequence": 3,
+        "tags": {},
+        "v": 1
+      }
+    ],
+    "method": "POST",
+    "response": {
+      "instance_id": "test",
+      "local_seq": 3
+    },
+    "status": 200,
+    "url": "/v1/ingest"
+  },
+  "reconcile_accounts_v1_manage_reconciliation_combined_post": {
+    "body": {
+      "accounts": {
+        "01954b00-0000-7777-8888-010203040506": [
+          {
+            "nano": 300000,
+            "source_id": "line-1"
+          }
+        ],
+        "e5222096-7f92-4785-90ce-4765cc1db6bf": [
+          {
+            "nano": 300000,
+            "source_id": "line-1"
+          }
+        ]
+      },
+      "complete": true,
+      "coverage_attestation": "All projects on both accounts",
+      "day": "2026-12-01",
+      "exclusive": true,
+      "reason": "Reviewed project plan",
+      "revision": "day1",
+      "version": 0
+    },
+    "method": "POST",
+    "response": {
+      "adjustment": 0,
+      "certain": 600000,
+      "delta": 0,
+      "evidence": {
+        "accounts": {
+          "01954b00-0000-7777-8888-010203040506": [
+            {
+              "nano": 300000,
+              "source_id": "line-1"
+            }
+          ],
+          "e5222096-7f92-4785-90ce-4765cc1db6bf": [
+            {
+              "nano": 300000,
+              "source_id": "line-1"
+            }
+          ]
+        },
+        "complete": true,
+        "coverage_attestation": "All projects on both accounts",
+        "day": "2026-12-01",
+        "exclusive": true,
+        "reason": "Reviewed project plan",
+        "revision": "day1",
+        "version": 0
+      },
+      "journal": null,
+      "mapping": {
+        "provider": "google"
+      },
+      "outcome": "matched",
+      "provisional": 0,
+      "unresolved": 0,
+      "zero_candidate": false
+    },
+    "status": 200,
+    "url": "/v1/manage/reconciliation/combined"
+  },
+  "record_estimate_v1_manage_reservations__rid__estimates_post": {
+    "body": {
+      "amount_nano": "1234",
+      "attempt_no": 1,
+      "evidence_id": "01954b00-0000-7777-8888-010203040506",
+      "observed_at": "2026-12-01T00:00:00Z",
+      "reason": "Record client estimate evidence",
+      "source": "sdk-estimate",
+      "usage": {
+        "input.text": 1000
+      },
+      "version": 0
+    },
+    "method": "POST",
+    "response": "01954b00-0000-7777-8888-010203040506",
+    "status": 200,
+    "url": "/v1/manage/reservations/01954b00-0000-7777-8888-010203040506/estimates"
+  },
+  "records_v1_records__resource__get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "items": [],
+      "more": false,
+      "offset": 0
+    },
+    "status": 200,
+    "url": "/v1/records/budgets"
+  },
+  "recover_v1_manage_reservations__rid__recover_post": {
+    "body": {
+      "event": "01954b00-0000-7777-8888-010203040506",
+      "expected_nano": 300000,
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": "300000",
+    "status": 200,
+    "url": "/v1/manage/reservations/01954b00-0000-7777-8888-010203040506/recover"
+  },
+  "redrive_alert_v1_notifications_alerts__identifier__redrive_post": {
+    "body": {
+      "channel": "ops",
+      "reason": "Operator reviewed the failed delivery"
+    },
+    "method": "POST",
+    "response": {
+      "redrive_id": "01954b00-0000-7777-8888-010203040506"
+    },
+    "status": 200,
+    "url": "/v1/notifications/alerts/01954b00-0000-7777-8888-010203040506/redrive"
+  },
+  "reject_v1_agent_proposals__identifier__reject_post": {
+    "body": null,
+    "method": "POST",
+    "response": {
+      "proposal": {
+        "actor": "user:alex",
+        "after": {
+          "limit_nano": "800000000"
+        },
+        "before": {
+          "limit_nano": "1000000000"
+        },
+        "expires": "2026-12-02T00:00:00Z",
+        "id": "01954b00-0000-7777-8888-010203040506",
+        "name": "Tutor",
+        "node": "01954b00-0000-7777-8888-010203040506",
+        "version": 1
+      },
+      "state": "rejected"
+    },
+    "status": 200,
+    "url": "/v1/agent/proposals/01954b00-0000-7777-8888-010203040506/reject"
+  },
+  "reject_v1_manage_catalog__digest__reject_post": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/catalog/sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/reject"
+  },
+  "remove_view_v1_views__identifier__delete": {
+    "body": null,
+    "method": "DELETE",
+    "response": null,
+    "status": 204,
+    "url": "/v1/views/01954b00-0000-4777-8888-010203040506?version=1"
+  },
+  "rename_node_v1_manage_budgets__node__name_put": {
+    "body": {
+      "name": "New project",
+      "reason": "Reviewed project plan",
+      "version": 1
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506/name"
+  },
+  "rename_v1_manage_organization_put": {
+    "body": {
+      "name": "Northstar",
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/organization"
+  },
+  "renew_client_lease_v1_client_leases__lease_id__renew_post": {
+    "body": {
+      "holder_instance_id": "3f2b6c0e9d5a4e1c8b7a6f5e4d3c2b1a",
+      "secret": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    },
+    "method": "POST",
+    "response": {
+      "amount_nano": 5000000000,
+      "expires_at": "2026-12-01T00:10:00Z",
+      "lease_id": "01954b00-0000-7777-8888-010203040506",
+      "lifetime_ms": 600000,
+      "replay": false,
+      "selector_keys": [
+        "project"
+      ],
+      "state": "HELD",
+      "strict": false
+    },
+    "status": 200,
+    "url": "/v1/client-leases/01954b00-0000-7777-8888-010203040506/renew"
+  },
+  "revoke_v1_auth_sessions__identifier__delete": {
+    "body": null,
+    "method": "DELETE",
+    "response": null,
+    "status": 204,
+    "url": "/v1/auth/sessions/01954b00-0000-7777-8888-010203040506"
+  },
+  "run_v1_manage_reconciliation_post": {
+    "body": {
+      "account": "e5222096-7f92-4785-90ce-4765cc1db6bf",
+      "complete": true,
+      "day": "2026-12-01",
+      "exclusive": true,
+      "lines": [
+        {
+          "nano": 300000,
+          "source_id": "line-1"
+        }
+      ],
+      "reason": "Reviewed complete daily export",
+      "revision": "invoice-1",
+      "version": 0
+    },
+    "method": "POST",
+    "response": {
+      "adjustment": 0,
+      "certain": 300000,
+      "delta": 0,
+      "evidence": {
+        "account": "e5222096-7f92-4785-90ce-4765cc1db6bf",
+        "complete": true,
+        "day": "2026-12-01",
+        "exclusive": true,
+        "lines": [
+          {
+            "nano": 300000,
+            "source_id": "line-1"
+          }
+        ],
+        "reason": "Reviewed complete daily export",
+        "revision": "invoice-1",
+        "version": 0
+      },
+      "journal": null,
+      "mapping": {
+        "provider": "google"
+      },
+      "outcome": "matched",
+      "provisional": 0,
+      "unresolved": 0,
+      "zero_candidate": false
+    },
+    "status": 200,
+    "url": "/v1/manage/reconciliation"
+  },
+  "save_customer_v1_manage_customers__customer__put": {
+    "body": {
+      "overrides": {
+        "day": "1000000000"
+      },
+      "plan": "01954b00-0000-7777-8888-010203040506",
+      "reason": "Assign plan to customer",
+      "suspended": false,
+      "timezone": "UTC",
+      "version": 0
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/customers/customer-123"
+  },
+  "save_plan_v1_manage_plans__plan__put": {
+    "body": {
+      "day_limit_nano": "2000000000",
+      "month_limit_nano": "10000000000",
+      "name": "Pro",
+      "parent": null,
+      "reason": "Define subscription plan template",
+      "strict": false,
+      "timezone": "UTC",
+      "version": 0,
+      "week_limit_nano": "5000000000"
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/plans/01954b00-0000-7777-8888-010203040506"
+  },
+  "save_v1_auth_users_put": {
+    "body": {
+      "login": "sam",
+      "password": "sample-only-replace",
+      "reason": "Reviewed project plan",
+      "role": "viewer",
+      "version": 0
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/auth/users"
+  },
+  "search_requests_v1_requests_get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "items": [
+        {
+          "model_requested": "gpt-4.1-mini",
+          "provider": "openai",
+          "reservation_id": "01954b00-0000-7777-8888-010203040506",
+          "state": "SETTLED_EXACT"
+        }
+      ],
+      "more": false,
+      "offset": 0,
+      "total": null
+    },
+    "status": 200,
+    "url": "/v1/requests?state=SETTLED_EXACT&provider=openai&from=2026-12-01T00:00:00Z&to=2026-12-02T00:00:00Z&limit=50&offset=0"
+  },
+  "search_resources_v1_search_get": {
+    "body": null,
+    "method": "GET",
+    "response": [
+      {
+        "detail": "openai \u00b7 gpt-4.1-mini",
+        "identifier": "01954b00-0000-7777-8888-010203040506",
+        "kind": "request",
+        "label": "logical-call-1"
+      }
+    ],
+    "status": 200,
+    "url": "/v1/search?q=01954b00-0000-7777-8888-010203040506&limit=12"
+  },
+  "sessions_v1_auth_sessions_get": {
+    "body": null,
+    "method": "GET",
+    "response": [],
+    "status": 200,
+    "url": "/v1/auth/sessions"
+  },
+  "settings_v1_manage_settings__target__put": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "threshold": 80,
+      "version": 0
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/settings/01954b00-0000-7777-8888-010203040506"
+  },
+  "setup_administrator_v1_setup_administrator_post": {
+    "body": {
+      "login": "admin",
+      "organization": "01954b00-0000-7777-8888-010203040506",
+      "organization_name": "Example Org",
+      "password": "example-password-123"
+    },
+    "method": "POST",
+    "response": {
+      "login": "admin",
+      "organization": "01954b00-0000-7777-8888-010203040506",
+      "status": "created"
+    },
+    "status": 200,
+    "url": "/v1/setup/administrator"
+  },
+  "simulate_v1_analytics_simulate_post": {
+    "body": {
+      "period": {
+        "end": "2026-12-02T00:00:00Z",
+        "start": "2026-12-01T00:00:00Z"
+      },
+      "target_model": "gemini-2.5-pro"
+    },
+    "method": "POST",
+    "response": {
+      "assumption": "Same quantities",
+      "compared_attempts": 1,
+      "excluded_attempts": 0,
+      "original_nano": "300000",
+      "savings_nano": "-950000",
+      "simulated_nano": "1250000"
+    },
+    "status": 200,
+    "url": "/v1/analytics/simulate"
+  },
+  "spending_v1_analytics_spending_post": {
+    "body": {
+      "end": "2026-12-02T00:00:00Z",
+      "start": "2026-12-01T00:00:00Z"
+    },
+    "method": "POST",
+    "response": {
+      "as_of": "2026-12-02T00:00:00Z",
+      "coverage": "Reservation creation time",
+      "points": [
+        {
+          "confirmed_nano": "300000",
+          "label": "2026-12-01T00:00:00Z"
+        }
+      ]
+    },
+    "status": 200,
+    "url": "/v1/analytics/spending"
+  },
+  "stage_v1_manage_catalog_stage_post": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "snapshot": "<serialized M2 catalog>",
+      "version": 0
+    },
+    "method": "POST",
+    "response": {
+      "changes": [],
+      "conflicts": [],
+      "fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "layer": "organization",
+      "requires_approval": true
+    },
+    "status": 200,
+    "url": "/v1/manage/catalog/stage"
+  },
+  "status_v1_jobs__identifier__get": {
+    "body": null,
+    "method": "GET",
+    "response": {
+      "actor": "user:alex",
+      "attempts": 0,
+      "available": "2026-12-01T00:00:00Z",
+      "id": "01954b00-0000-7777-8888-010203040506",
+      "kind": "pricing",
+      "result": null,
+      "status": "pending",
+      "updated": "2026-12-01T00:00:00Z"
+    },
+    "status": 200,
+    "url": "/v1/jobs/01954b00-0000-7777-8888-010203040506"
+  },
+  "top_up_v1_admissions__reservation_id__topups_post": {
+    "body": {
+      "amount_nano": 500000,
+      "topup_id": "01954b00-0000-7777-8888-010203040506"
+    },
+    "method": "POST",
+    "response": {
+      "deadline": "2026-12-01T00:01:00Z",
+      "decision": "admitted",
+      "denied_node": null,
+      "denied_reason": null,
+      "hold_nano": 1000000,
+      "replay": false,
+      "reservation_id": "01954b00-0000-7777-8888-010203040506",
+      "state": "HELD"
+    },
+    "status": 200,
+    "url": "/v1/admissions/01954b00-0000-7777-8888-010203040506/topups"
+  },
+  "update_alert_v1_alerts__identifier__put": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "state": "acknowledged",
+      "version": 0
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/alerts/01954b00-0000-7777-8888-010203040506"
+  },
+  "update_v1_manage_budgets__node__put": {
+    "body": {
+      "limit_nano": 1000000000,
+      "reason": "Reviewed project plan",
+      "version": 1
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506"
+  },
+  "users_v1_auth_users_get": {
+    "body": null,
+    "method": "GET",
+    "response": [],
+    "status": 200,
+    "url": "/v1/auth/users"
+  },
+  "window_v1_manage_budgets__node__window_put": {
+    "body": {
+      "reason": "Reviewed project plan",
+      "version": 1,
+      "window": "week"
+    },
+    "method": "PUT",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/budgets/01954b00-0000-7777-8888-010203040506/window"
+  },
+  "write_off_v1_manage_reservations__rid__writeoff_post": {
+    "body": {
+      "confirm_reservation": "01954b00-0000-7777-8888-010203040506",
+      "expected_provisional": 0,
+      "expected_uncertain": 500000,
+      "reason": "Reviewed project plan",
+      "version": 0
+    },
+    "method": "POST",
+    "response": 1,
+    "status": 200,
+    "url": "/v1/manage/reservations/01954b00-0000-7777-8888-010203040506/writeoff"
+  }
+}

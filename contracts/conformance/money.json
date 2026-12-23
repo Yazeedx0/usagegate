@@ -1,0 +1,162 @@
+{
+  "format": "usagegate.conformance.money/1",
+  "format_usd": [
+    {
+      "nanos": "1234567890",
+      "places": 2,
+      "text": "$1.23"
+    },
+    {
+      "nanos": "1234567890",
+      "places": 9,
+      "text": "$1.234567890"
+    },
+    {
+      "nanos": "1500000000",
+      "places": 2,
+      "text": "$1.50"
+    },
+    {
+      "nanos": "-1500000000",
+      "places": 2,
+      "text": "-$1.50"
+    },
+    {
+      "nanos": "9007199254740993",
+      "places": 0,
+      "text": "$9007199"
+    }
+  ],
+  "lossless_json": [
+    {
+      "field": "hold_nano",
+      "json": "{\"hold_nano\":9007199254740993}",
+      "value": "9007199254740993"
+    },
+    {
+      "field": "hold_nano",
+      "json": "{\"hold_nano\":\"1000000000000000000\"}",
+      "value": "1000000000000000000"
+    },
+    {
+      "field": "hold_nano",
+      "json": "{\"hold_nano\":42}",
+      "value": "42"
+    }
+  ],
+  "nano_from_usd": [
+    {
+      "residue": "1/2",
+      "rounded": "2",
+      "usd": "0.0000000015"
+    },
+    {
+      "residue": "-1/2",
+      "rounded": "2",
+      "usd": "0.0000000025"
+    },
+    {
+      "residue": "-1/2",
+      "rounded": "-2",
+      "usd": "-0.0000000015"
+    },
+    {
+      "residue": "0/1",
+      "rounded": "37500000",
+      "usd": "0.0375"
+    },
+    {
+      "residue": "-1/10",
+      "rounded": "0",
+      "usd": "0.0000000001"
+    },
+    {
+      "residue": "-1/2",
+      "rounded": "1234567890",
+      "usd": "1.2345678905"
+    }
+  ],
+  "oversized_sum_error": {
+    "values": [
+      "9223372036854775807",
+      "1"
+    ]
+  },
+  "round_hold": [
+    {
+      "exact": "0/1",
+      "rounded": "0"
+    },
+    {
+      "exact": "1/3",
+      "rounded": "1"
+    },
+    {
+      "exact": "5/2",
+      "rounded": "3"
+    },
+    {
+      "exact": "9007199254740992/1",
+      "rounded": "9007199254740992"
+    }
+  ],
+  "round_settlement": [
+    {
+      "exact": "5/2",
+      "id": "half_even_2.5",
+      "residue": "-1/2",
+      "rounded": "2"
+    },
+    {
+      "exact": "7/2",
+      "id": "half_even_3.5",
+      "residue": "1/2",
+      "rounded": "4"
+    },
+    {
+      "exact": "-5/2",
+      "id": "half_even_neg_2.5",
+      "residue": "1/2",
+      "rounded": "-2"
+    },
+    {
+      "exact": "-7/2",
+      "id": "half_even_neg_3.5",
+      "residue": "-1/2",
+      "rounded": "-4"
+    },
+    {
+      "exact": "1234567890123456789/1",
+      "id": "exact_integer",
+      "residue": "0/1",
+      "rounded": "1234567890123456789"
+    },
+    {
+      "exact": "9007199254740993/10",
+      "id": "large_fraction",
+      "residue": "-3/10",
+      "rounded": "900719925474099"
+    }
+  ],
+  "sum_nano": [
+    {
+      "total": "9007199254741004",
+      "values": [
+        "9007199254740993",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "total": "0",
+      "values": []
+    },
+    {
+      "total": "3500000000",
+      "values": [
+        "1000000000",
+        "2500000000"
+      ]
+    }
+  ]
+}

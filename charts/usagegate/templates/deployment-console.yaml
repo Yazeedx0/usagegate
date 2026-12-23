@@ -1,0 +1,60 @@
+{{- if .Values.console.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "usagegate.fullname" . }}-console
+  labels:
+    {{- include "usagegate.labels" . | nindent 4 }}
+    app.kubernetes.io/component: console
+spec:
+  replicas: {{ .Values.console.replicas }}
+  selector:
+    matchLabels:
+      {{- include "usagegate.selector" (dict "root" . "component" "console") | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        {{- if .Values.secrets.create }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        {{- end }}
+      labels:
+        {{- include "usagegate.labels" . | nindent 8 }}
+        app.kubernetes.io/component: console
+    spec:
+      serviceAccountName: {{ include "usagegate.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      securityContext: {{- include "usagegate.podSecurityContext" . | nindent 8 }}
+      {{- include "usagegate.pullSecrets" . | nindent 6 }}
+      {{- include "usagegate.scheduling" (dict "root" . "values" .Values.console) | nindent 6 }}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: console
+          image: {{ include "usagegate.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- include "usagegate.containerSecurityContext" . | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.api.port }}
+          env:
+            - name: USAGEGATE_ROLE
+              value: dashboard
+            {{- include "usagegate.appEnv" . | nindent 12 }}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            failureThreshold: 6
+          resources: {{- toYaml .Values.console.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+{{- end }}

@@ -1,0 +1,350 @@
+{
+  "cases": [
+    {
+      "api": "chat.completions",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "70250",
+        "input_tokens_bound": 25,
+        "model_requested": "gpt-4o-mini",
+        "output_tokens_bound": 64,
+        "quality": "partial",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "openai_chat_gpt4o_mini",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 64,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "api": "messages",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "424000",
+        "input_tokens_bound": 30,
+        "model_requested": "claude-3-5-haiku-latest",
+        "output_tokens_bound": 100,
+        "quality": "partial",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "anthropic_messages_haiku",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hi",
+            "role": "user"
+          }
+        ],
+        "model": "claude-3-5-haiku-latest"
+      }
+    },
+    {
+      "api": "embeddings",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "240",
+        "input_tokens_bound": 12,
+        "model_requested": "text-embedding-3-small",
+        "output_tokens_bound": 0,
+        "quality": "provisional",
+        "worst_case_input": "input.text",
+        "worst_case_output": ""
+      },
+      "id": "openai_embeddings_small",
+      "provider": "openai",
+      "request": {
+        "input": [
+          "hello",
+          "world"
+        ],
+        "model": "text-embedding-3-small"
+      }
+    },
+    {
+      "api": "generate_content",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "166300",
+        "input_tokens_bound": 21,
+        "model_requested": "gemini-2.5-flash",
+        "output_tokens_bound": 64,
+        "quality": "provisional",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "gemini_flash_no_thinking",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64,
+          "thinkingConfig": {
+            "thinkingBudget": 0
+          }
+        },
+        "contents": "hello",
+        "model": "gemini-2.5-flash"
+      }
+    },
+    {
+      "api": "chat.completions",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "161250",
+        "input_tokens_bound": 389,
+        "model_requested": "gpt-4o-mini",
+        "output_tokens_bound": 64,
+        "quality": "partial",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "openai_chat_tools_and_schema",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 64,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-4o-mini",
+        "response_format": {
+          "json_schema": {
+            "name": "r",
+            "schema": {
+              "properties": {
+                "citt\u00e0": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "citt\u00e0"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "json_schema"
+        },
+        "tools": [
+          {
+            "function": {
+              "name": "weather",
+              "parameters": {
+                "properties": {
+                  "citt\u00e0": {
+                    "type": "string"
+                  },
+                  "n": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "citt\u00e0"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          }
+        ]
+      }
+    },
+    {
+      "api": "messages",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "474400",
+        "input_tokens_bound": 93,
+        "model_requested": "claude-3-5-haiku-latest",
+        "output_tokens_bound": 100,
+        "quality": "partial",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "anthropic_tool_use_input",
+      "provider": "anthropic",
+      "request": {
+        "max_tokens": 100,
+        "messages": [
+          {
+            "content": "hi",
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "id": "t1",
+                "input": {
+                  "city": "Amman",
+                  "days": [
+                    1,
+                    2
+                  ]
+                },
+                "name": "weather",
+                "type": "tool_use"
+              }
+            ],
+            "role": "assistant"
+          }
+        ],
+        "model": "claude-3-5-haiku-latest"
+      }
+    },
+    {
+      "api": "generate_content",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "194500",
+        "input_tokens_bound": 115,
+        "model_requested": "gemini-2.5-flash",
+        "output_tokens_bound": 64,
+        "quality": "provisional",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "gemini_function_call_and_schema",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64,
+          "responseSchema": {
+            "properties": {
+              "a": {
+                "type": "STRING"
+              }
+            },
+            "type": "OBJECT"
+          },
+          "thinkingConfig": {
+            "thinkingBudget": 0
+          }
+        },
+        "contents": [
+          {
+            "parts": [
+              {
+                "text": "hello"
+              }
+            ],
+            "role": "user"
+          },
+          {
+            "parts": [
+              {
+                "functionCall": {
+                  "args": {
+                    "city": "Amman"
+                  },
+                  "name": "weather"
+                }
+              }
+            ],
+            "role": "model"
+          }
+        ],
+        "model": "gemini-2.5-flash"
+      }
+    },
+    {
+      "api": "generate_content",
+      "at": "2026-12-21T00:00:00Z",
+      "expected": {
+        "hold_nano": "201700",
+        "input_tokens_bound": 139,
+        "model_requested": "gemini-2.5-flash",
+        "output_tokens_bound": 64,
+        "quality": "provisional",
+        "worst_case_input": "input.text",
+        "worst_case_output": "output.text"
+      },
+      "id": "gemini_two_functions_in_one_tool",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64,
+          "thinkingConfig": {
+            "thinkingBudget": 0
+          },
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "a"
+                },
+                {
+                  "name": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "contents": "hello",
+        "model": "gemini-2.5-flash"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "api": "chat.completions",
+      "expected_reason_contains": "model cannot be priced",
+      "id": "unknown_model",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 10,
+        "messages": [
+          {
+            "content": "hi",
+            "role": "user"
+          }
+        ],
+        "model": "definitely-not-a-real-model-xyz"
+      }
+    }
+  ],
+  "format": "usagegate.conformance.bounds/1",
+  "strict_denied": [
+    {
+      "api": "chat.completions",
+      "id": "strict_openai_chat",
+      "provider": "openai",
+      "request": {
+        "max_tokens": 64,
+        "messages": [
+          {
+            "content": "hello",
+            "role": "user"
+          }
+        ],
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "api": "generate_content",
+      "id": "strict_google",
+      "provider": "google",
+      "request": {
+        "config": {
+          "maxOutputTokens": 64
+        },
+        "contents": "hello",
+        "model": "gemini-2.5-flash"
+      }
+    }
+  ]
+}

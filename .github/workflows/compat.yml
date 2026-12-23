@@ -1,0 +1,86 @@
+name: compat
+
+# Every week: do the newest provider SDKs and frameworks still behave as UsageGate expects, and
+# is the evidence behind verified bounds still valid? A failed job is the alert. No provider is
+# called: the tests use a local fake provider. Scheduled runs use the default branch.
+# Manual run: gh workflow run compat --ref <branch>
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evidence:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: uv sync --locked
+      - run: uv run usagegate-devtools evidence --renew-within 30
+
+  python:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: uv sync --locked
+      # Not limited to the supported range: a new major version should be noticed as well.
+      - run: uv pip install --upgrade openai "anthropic[bedrock]" google-genai
+      - run: uv pip list | grep -E "^(openai|anthropic|google-genai) "
+      - run: uv run --no-sync python packages/usagegate/experiments/e4.py X7
+      - run: >-
+          uv run --no-sync pytest packages/usagegate/tests/test_conformance.py
+          packages/usagegate/tests/test_differential_genai.py
+          packages/usagegate/tests/test_differential_retry.py
+          packages/usagegate/tests/test_guard.py packages/usagegate/tests/test_batches.py
+          packages/usagegate/tests/test_compatible_providers.py
+          packages/usagegate/tests/test_e4_harness.py packages/usagegate-core/tests
+
+  typescript:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdks/typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm install --no-save --force openai@latest @anthropic-ai/sdk@latest @google/genai@latest ai@latest
+      - run: npm ls openai @anthropic-ai/sdk @google/genai ai --depth=0 || true
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:types
+      - run: npx vitest run
+
+  integrations:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: LATEST=1 sh testing/integrations/run.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+        working-directory: sdks/typescript
+      - run: LATEST=1 sh testing/integrations/node/run.sh

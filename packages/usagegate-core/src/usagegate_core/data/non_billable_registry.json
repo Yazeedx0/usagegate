@@ -1,0 +1,5 @@
+{
+  "format": "usagegate.non-billable-registry/1",
+  "note": "Empty until E4 experiments X1/X2 verify that a (provider, api, status, error type) is never billed (gate G3, FINANCIAL_INVARIANTS 2.4). Until then every 4xx/429 attempt is uncertain.",
+  "entries": []
+}

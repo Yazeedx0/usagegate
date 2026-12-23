@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "choices": [
+        {
+          "delta": {
+            "content": "[s]"
+          },
+          "finish_reason": null,
+          "index": 0,
+          "logprobs": null
+        }
+      ],
+      "created": 1797600000,
+      "id": "chatcmpl-fixture",
+      "model": "gpt-5.6-2026-11-01",
+      "object": "chat.completion.chunk",
+      "usage": null
+    },
+    {
+      "choices": [
+        {
+          "delta": {
+            "content": "[s]"
+          },
+          "finish_reason": null,
+          "index": 0,
+          "logprobs": null
+        }
+      ],
+      "created": 1797600000,
+      "id": "chatcmpl-fixture",
+      "model": "gpt-5.6-2026-11-01",
+      "object": "chat.completion.chunk",
+      "usage": null
+    },
+    {
+      "choices": [
+        {
+          "delta": {
+            "content": null
+          },
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null
+        }
+      ],
+      "created": 1797600000,
+      "id": "chatcmpl-fixture",
+      "model": "gpt-5.6-2026-11-01",
+      "object": "chat.completion.chunk",
+      "usage": null
+    },
+    {
+      "choices": [],
+      "created": 1797600000,
+      "id": "chatcmpl-fixture",
+      "model": "gpt-5.6-2026-11-01",
+      "object": "chat.completion.chunk",
+      "usage": {
+        "completion_tokens": 20,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 100,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 120
+      }
+    }
+  ],
+  "expected": {
+    "attributes": {},
+    "confirmed": {
+      "input.audio": 0,
+      "input.cache_read.text": 0,
+      "input.cache_write.text": 0,
+      "input.image": 0,
+      "input.text": 100,
+      "output.audio": 0,
+      "output.reasoning": 0,
+      "output.text": 20
+    },
+    "status": "complete"
+  }
+}

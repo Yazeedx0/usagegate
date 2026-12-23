@@ -1,0 +1,166 @@
+name: deploy
+
+# CI_AUTO pauses automatic runs; see ci.yml.
+
+on:
+  push:
+    branches: [development, main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli-and-installer:
+    # The other jobs need this one, so skipping it skips them too. Release tags always run.
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - run: uv sync --locked
+      - run: uv run pytest packages/usagegate/tests/test_deploy_cli.py -q
+      - run: bash -n install.sh
+      - run: shellcheck install.sh
+      - run: node --check npm/usagegate/bin/usagegate.js
+      - run: node npm/usagegate/bin/usagegate.js --help
+      - run: npm pack --dry-run
+        working-directory: npm/usagegate
+      - run: uv build --package usagegate && ls dist
+      - run: uv run usagegate --help
+
+  multiarch-image:
+    # Builds the release image for both platforms and does not publish it. Publishing is a separate
+    # decision: it needs `packages: write`, a login to ghcr.io and `push: true`.
+    # The emulated arm64 build is slow. Pull requests build and test amd64 in integration-docker.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    needs: [cli-and-installer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build linux/amd64 + linux/arm64 (dry run)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  integration-docker:
+    runs-on: ubuntu-latest
+    needs: [cli-and-installer]
+    # Job level: `export` in one step does not reach the next, and two steps run headless init.
+    env:
+      USAGEGATE_HEADLESS_ORG_ID: "33333333-3333-7333-8333-333333333333"
+      USAGEGATE_HEADLESS_ORG_NAME: "Acme"
+      USAGEGATE_HEADLESS_ADMIN_LOGIN: "admin"
+      USAGEGATE_HEADLESS_ADMIN_PASSWORD: "correct horse battery staple"
+      USAGEGATE_HEADLESS_PROJECT_ID: "44444444-4444-7444-8444-444444444444"
+      USAGEGATE_HEADLESS_PROJECT_NAME: "Tutor"
+      USAGEGATE_HEADLESS_PROJECT_SELECTOR: '{"project":"ai-tutor"}'
+      USAGEGATE_HEADLESS_PROJECT_LIMIT_NANO: "10000000000"
+      USAGEGATE_HEADLESS_ROOT_LIMIT_NANO: "100000000000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: uv sync --locked
+      - name: Build production image and verify non-root
+        run: |
+          docker build -f Dockerfile -t usagegate:local .
+          test "$(docker run --rm --entrypoint id usagegate:local | cut -d' ' -f1)" = "uid=10001(usagegate)"
+          docker run --rm --entrypoint sh usagegate:local -c 'test -f /srv/frontend/dist/index.html'
+      - name: Demo cold start + 1000-request/$10-budget enforcement
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/ug-demo"
+          start=$(date +%s)
+          uv run usagegate demo --dir "$D" --port 18491 --no-open
+          end=$(date +%s)
+          echo "demo cold start seconds: $((end-start))" >> "$GITHUB_STEP_SUMMARY"
+          uv run usagegate demo traffic --dir "$D" --requests 1000 --budget 10 | tee traffic.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open("traffic.json"))
+          assert data["allowed"] == 10 and data["denied"] == 990, data
+          assert data["financial_audit_differences"] == 0, data
+          assert data["counter"]["held_nano"] == 0 and data["counter"]["spent_nano"] > 0, data
+          print("demo traffic verified:", data["allowed"], "allowed,", data["denied"], "denied")
+          PY
+          uv run usagegate demo --dir "$D" --clean
+      - name: Single-server install, headless init idempotency, doctor, backup/restore, upgrade
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/ug-single"
+          uv run usagegate init --dir "$D" --mode single --non-interactive --skip-start --port 18492
+          uv run usagegate up --dir "$D"
+          C="docker compose --project-name usagegate --env-file $D/.env -f $D/compose.yaml"
+          $C --profile headless run --rm init >/dev/null
+          K1=$($C run --rm --no-deps --entrypoint cat init /data/initial-api-key)
+          $C --profile headless run --rm init >/dev/null
+          K2=$($C run --rm --no-deps --entrypoint cat init /data/initial-api-key)
+          test "$K1" = "$K2"
+          uv run usagegate doctor --dir "$D" --json > doctor.json
+          python3 -c 'import json; d=json.load(open("doctor.json")); assert not [c for c in d["checks"] if c["status"]=="fail"], d'
+          uv run usagegate backup --dir "$D" --create --verify | tee backup.log
+          BK=$(sed -n 's/^  file: //p' backup.log)
+          $C exec -T db psql -U postgres -d usagegate -v ON_ERROR_STOP=1 -c "INSERT INTO usagegate.orgs(org_id,name) VALUES ('55555555-5555-7555-8555-555555555555','Later Org');" >/dev/null
+          uv run usagegate restore --dir "$D" "${BK%.dump}.json" --yes
+          $C exec -T db psql -U postgres -d usagegate -At -c "select count(*) from usagegate.orgs where admission_paused" | grep -qx 1
+          uv run usagegate restore --dir "$D" --resume --actor ci --note "restore drill"
+          uv run usagegate upgrade --dir "$D" --image usagegate:local --skip-pull
+          $C down -v --remove-orphans
+      - name: External PostgreSQL + SSL-independent DSN + migration failure blocks startup
+        run: |
+          set -euo pipefail
+          # Containers reach the host as host.docker.internal, the bridge gateway. A port published
+          # only on 127.0.0.1 is not reachable there.
+          gateway=$(docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}')
+          docker run -d --rm --name ug-ext -e POSTGRES_PASSWORD=strong-ci-password-0123456789 -p "$gateway:15432:5432" postgres:17-alpine
+          trap 'docker rm -f ug-ext >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 30); do docker exec ug-ext pg_isready -h 127.0.0.1 -U postgres && break; sleep 1; done
+          docker exec ug-ext createdb -U postgres usagegate
+          D="$RUNNER_TEMP/ug-ext"
+          export USAGEGATE_API_KEY_PEPPER=$(openssl rand -hex 32)
+          export USAGEGATE_DATABASE_URL="postgresql://usagegate_app:app-ci-password-0123456789@host.docker.internal:15432/usagegate?sslmode=disable"
+          export USAGEGATE_LISTEN_DATABASE_URL="postgresql://usagegate_app:app-ci-password-0123456789@host.docker.internal:15432/usagegate?sslmode=disable"
+          export USAGEGATE_OWNER_DSN="postgresql://usagegate_owner:owner-ci-password-0123456789@host.docker.internal:15432/usagegate?sslmode=disable"
+          export USAGEGATE_EXTERNAL_ADMIN_DSN="postgresql://postgres:strong-ci-password-0123456789@host.docker.internal:15432/usagegate?sslmode=disable"
+          export USAGEGATE_OWNER_PASSWORD=owner-ci-password-0123456789
+          export USAGEGATE_APP_PASSWORD=app-ci-password-0123456789
+          uv run usagegate init --dir "$D" --mode external --non-interactive --skip-start --port 18493
+          uv run usagegate up --dir "$D"
+          C="docker compose --project-name usagegate --env-file $D/.env -f $D/compose.yaml"
+          $C --profile headless run --rm init >/dev/null
+          uv run usagegate restart --dir "$D"
+          $C down -v --remove-orphans
+          # Unmigrated database: API must fail closed at startup (lifespan schema gate).
+          docker exec ug-ext createdb -U postgres unmigrated
+          set +e
+          docker run --rm --add-host host.docker.internal:host-gateway \
+            -e USAGEGATE_ROLE=api \
+            -e USAGEGATE_DATABASE_URL="postgresql://postgres:strong-ci-password-0123456789@host.docker.internal:15432/unmigrated?sslmode=disable" \
+            -e USAGEGATE_LISTEN_DATABASE_URL="postgresql://postgres:strong-ci-password-0123456789@host.docker.internal:15432/unmigrated?sslmode=disable" \
+            -e USAGEGATE_API_KEY_PEPPER=$(openssl rand -hex 32) \
+            usagegate:local > /tmp/unmigrated.log 2>&1
+          code=$?
+          set -e
+          test "$code" -ne 0
+          grep -E "schema revision|migrate" /tmp/unmigrated.log

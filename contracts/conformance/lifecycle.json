@@ -1,0 +1,111 @@
+{
+  "admission_request": {
+    "api": "chat.completions",
+    "bound_nano": "9007199254740993",
+    "bound_quality": "provisional",
+    "customer": "cust-A",
+    "expected_body_keys": [
+      "reservation_id",
+      "logical_call_id",
+      "tags",
+      "bound_nano",
+      "bound_quality",
+      "provider",
+      "api",
+      "model",
+      "lease_seconds",
+      "customer"
+    ],
+    "expected_json_contains": "\"bound_nano\":9007199254740993",
+    "expected_tags": {
+      "customer": "cust-A",
+      "team": "search"
+    },
+    "lease_seconds": 600,
+    "logical_call_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d",
+    "model": "gpt-4o-mini",
+    "provider": "openai",
+    "reservation_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+    "tags": {
+      "team": "search"
+    }
+  },
+  "customer_identity": {
+    "conflicting": {
+      "customer": "cust-A",
+      "expected_error": "identity_conflict",
+      "tags": {
+        "customer": "cust-B",
+        "team": "search"
+      }
+    },
+    "invalid_customer": {
+      "customer": "",
+      "expected_error": "invalid_customer"
+    },
+    "untouched_tags": {
+      "customer": null,
+      "expected_tags": {
+        "team": "search"
+      },
+      "tags": {
+        "team": "search"
+      }
+    },
+    "valid": {
+      "customer": "cust-A",
+      "expected_tags": {
+        "customer": "cust-A",
+        "team": "search"
+      },
+      "tags": {
+        "customer": "cust-A",
+        "team": "search"
+      }
+    }
+  },
+  "format": "usagegate.conformance.lifecycle/1",
+  "measured_admission_request": {
+    "api": "chat.completions",
+    "customer": "cust-A",
+    "expected_body_keys": [
+      "reservation_id",
+      "logical_call_id",
+      "tags",
+      "provider",
+      "api",
+      "model",
+      "lease_seconds",
+      "customer",
+      "measurements"
+    ],
+    "expected_tags": {
+      "customer": "cust-A",
+      "team": "search"
+    },
+    "lease_seconds": 600,
+    "logical_call_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d",
+    "measurements": [
+      {
+        "cache_writes": [],
+        "choices": 1,
+        "messages": 1,
+        "output_cap": 64,
+        "protocol": "openai",
+        "reasoning_disabled": false,
+        "requested": {},
+        "text_bytes": 9,
+        "token_ids": 0,
+        "tools": 0,
+        "unsupported": [],
+        "v": 1
+      }
+    ],
+    "model": "gpt-4o-mini",
+    "provider": "openai",
+    "reservation_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+    "tags": {
+      "team": "search"
+    }
+  }
+}

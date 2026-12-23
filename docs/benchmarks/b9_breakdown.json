@@ -1,0 +1,21 @@
+{
+  "durable_spool_commit": {
+    "p50_ms": 3.942,
+    "p95_ms": 4.146,
+    "p99_ms": 5.862,
+    "max_ms": 11.529
+  },
+  "durable_commits_per_successful_call": 3,
+  "guarded_shipper_off": {
+    "p50_ms": 21.882,
+    "p95_ms": 25.074,
+    "p99_ms": 29.031,
+    "max_ms": 48.174
+  },
+  "guarded_shipper_on": {
+    "p50_ms": 22.002,
+    "p95_ms": 29.096,
+    "p99_ms": 36.062,
+    "max_ms": 50.997
+  }
+}

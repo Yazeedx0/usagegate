@@ -1,0 +1,30 @@
+---
+import Press from './Press.astro';
+import { REPO, doc } from '../config';
+import { speak } from '../i18n';
+const { t } = speak(Astro.url);
+---
+<footer class="foot">
+  <p class="foot-word" aria-hidden="true" data-foot><Press text="USAGEGATE" em={7.4} ramp={95} /></p>
+  <div class="foot-row">
+    <p>{t('foot.license')}<br />{t('foot.privacy')}{t('foot.translated') && <><br />{t('foot.translated')}</>}</p>
+    <nav aria-label={t('foot.docs')}>
+      <a href={REPO}>GitHub</a>
+      <a href="/docs" hreflang="en">{t('foot.docs')}</a>
+      <a href="/evidence" hreflang="en">{t('nav.evidence')}</a>
+      <a href={doc('docs/FAILURE_SEMANTICS.md')}>{t('foot.failure')}</a>
+      <a href={doc('LICENSE')}>{t('foot.licenseLink')}</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  import { pressLine } from '../scripts/press';
+  const word = document.querySelector<HTMLElement>('[data-foot]')!;
+  const fit = (): void => {
+    const style = getComputedStyle(word);
+    const size = parseFloat(style.fontSize);
+    pressLine(word.querySelector<HTMLElement>('.press')!, word.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - size * 0.05, size);
+  };
+  void document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+</script>

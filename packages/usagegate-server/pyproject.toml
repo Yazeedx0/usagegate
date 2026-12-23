@@ -1,0 +1,42 @@
+[project]
+name = "usagegate-server"
+version = "0.1.1"
+description = "UsageGate server: PostgreSQL transactional budget admission, tenant isolation and the admission API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "usagegate-core==0.1.1",
+    "psycopg[binary]>=3.2",
+    "psycopg-pool>=3.2",
+    "alembic>=1.16",
+    "sqlalchemy>=2.0",
+    "fastapi>=0.120",
+    "uvicorn>=0.38",
+    "jinja2>=3.1.6",
+    "httpx>=0.29.0",
+    "python-multipart>=0.0.37",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+usagegate-server = "usagegate_server.cli:main"
+usagegate-role = "usagegate_server.roles:main"
+
+[project.optional-dependencies]
+cloud-billing = [
+    "boto3>=1.45.5",
+    "google-cloud-bigquery>=3.47.2",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/usagegate_server"]

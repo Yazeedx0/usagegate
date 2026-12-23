@@ -1,0 +1,64 @@
+{{- if .Values.migration.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "usagegate.fullname" . }}-migrate-{{ .Release.Revision }}
+  labels:
+    {{- include "usagegate.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migration
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "0"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  ttlSecondsAfterFinished: 86400
+  backoffLimit: {{ .Values.migration.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.migration.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        {{- include "usagegate.labels" . | nindent 8 }}
+        app.kubernetes.io/component: migration
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "usagegate.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      securityContext: {{- include "usagegate.podSecurityContext" . | nindent 8 }}
+      {{- include "usagegate.pullSecrets" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "usagegate.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- include "usagegate.containerSecurityContext" . | nindent 12 }}
+          env:
+            - name: USAGEGATE_ROLE
+              value: migrate
+            - name: USAGEGATE_OWNER_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "usagegate.secretName" . }}
+                  key: owner-dsn
+            - name: USAGEGATE_OWNER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "usagegate.secretName" . }}
+                  key: owner-password
+            - name: USAGEGATE_APP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "usagegate.secretName" . }}
+                  key: app-password
+            - name: USAGEGATE_ADMIN_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "usagegate.secretName" . }}
+                  key: admin-dsn
+                  optional: true
+          resources: {{- toYaml .Values.migration.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+{{- end }}

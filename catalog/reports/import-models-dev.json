@@ -1,0 +1,804 @@
+{
+  "issue_counts": {
+    "duplicate_model": 1,
+    "invalid_value": 8,
+    "unmapped_model": 20,
+    "unsupported_constraint": 102
+  },
+  "issues": [
+    {
+      "code": "duplicate_model",
+      "detail": "'gpt-4o' and 'gpt-4o-2024-08-06' resolve here with different prices; kept 'gpt-4o-2024-08-06'",
+      "model": "gpt-4o",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "factor must be a table",
+      "model": "gemini-2.5-flash-image",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "factor must be a table",
+      "model": "gemini-3.8-flash-lite-tts",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "factor must be a table",
+      "model": "gemini-3.8-flash-tts",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "input.overrides[0]: only context.gt is supported",
+      "model": "gemini-4-argon",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "input.overrides[0]: only context.gt is supported",
+      "model": "gemini-4-carbon",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "input.overrides[0]: only context.gt is supported",
+      "model": "gemini-4-hydrogen",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "input.overrides[0]: only context.gt is supported",
+      "model": "gemini-4-neon",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "input.overrides[0]: only context.gt is supported",
+      "model": "gemini-helium",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "deep-research-max-preview-04-2026",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "deep-research-preview-04-2026",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-4-live-translate",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-live-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-live-duplex-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-nano-banana-3",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-transcribe-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemini-transcribe-live-1",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemma-4-26b-a4b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gemma-4-31b-it",
+      "provider": "google"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-6-luna-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-6.1-terra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-6.3-astra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-daybreak-blue-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-daybreak-red-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-image-2.6-flare",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "gpt-image-2.6-sunburst",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "omni-moderation-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "tts-1",
+      "provider": "openai"
+    },
+    {
+      "code": "unmapped_model",
+      "detail": "no primary-catalog model resolves this name",
+      "model": "tts-1-hd",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-fable-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-fable-5-1",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-fable-5-2",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-opus-4-6",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-opus-4-7",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-opus-4-8",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-opus-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-sonnet-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'region': {'equals': 'us'}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-2.5-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.6666666666666666')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.6666666666666666')}}}}}",
+      "model": "gemini-2.5-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.6666666666666667')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.6666666666666667')}}}}}",
+      "model": "gemini-2.5-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-2.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': {'price': Decimal('0.5')}}, 'audio': {'input': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-2.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': Decimal('1.8'), 'audio': Decimal('1.8')}}",
+      "model": "gemini-2.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}}}",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'lt': '2027-01-01'}}, 'factor': {'text': Decimal('0.5')}}",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}}}",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}, 'output': Decimal('1.8')}}}",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-3-flash-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': {'price': Decimal('0.5')}}, 'audio': {'input': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-3-flash-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': Decimal('1.8'), 'audio': Decimal('1.8')}}",
+      "model": "gemini-3-flash-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': Decimal('1.8'), 'audio': Decimal('1.8')}}",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5')}}",
+      "model": "gemini-3.1-flash-lite-image",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': Decimal('0.5')}}}",
+      "model": "gemini-3.1-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-3.1-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': Decimal('0.5')}}}",
+      "model": "gemini-3.1-pro-preview-customtools",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-3.1-pro-preview-customtools",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.6666666666666666')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.6666666666666666')}}}}}",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.6666666666666667')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.6666666666666667')}}}}}",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.6-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'lt': '2027-01-01'}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gemini-3.6-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.6-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}}}}",
+      "model": "gemini-3.6-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.7-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'lt': '2027-01-01'}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gemini-3.7-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.7-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}}}}",
+      "model": "gemini-3.7-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'lt': '2027-01-01'}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}}}}",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5'), 'audio': Decimal('0.5'), 'video': Decimal('0.5')}}",
+      "model": "gemini-embedding-2",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-flash-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'lt': '2027-01-01'}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gemini-flash-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-flash-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.8')}}}}}",
+      "model": "gemini-flash-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-flash-lite-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.6666666666666666')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.6666666666666666')}}}}}",
+      "model": "gemini-flash-lite-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.6666666666666667')}}, 'output': Decimal('1.8')}, 'audio': {'input': {'price': Decimal('1.8'), 'cache': {'read': Decimal('1.6666666666666667')}}}}}",
+      "model": "gemini-flash-lite-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5')}}",
+      "model": "gemini-nano-banana-2.1",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5')}}",
+      "model": "gemini-nano-banana-3",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': Decimal('0.5')}}}",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'flex'}}, 'factor': {'text': {'input': {'price': Decimal('0.5')}, 'output': {'price': Decimal('0.5')}}}}",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}, 'output': Decimal('0.5')}, 'audio': {'input': {'price': Decimal('0.5'), 'cache': {'read': Decimal('0.5')}}}}}",
+      "model": "gemini-robotics-er-2-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'gte': '2027-01-01'}}, 'factor': {'text': 2, 'audio': 2}}",
+      "model": "gemini-robotics-er-2-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'date': {'gte': '2027-01-01'}}, 'factor': {'text': 2, 'audio': 2}}",
+      "model": "gemini-robotics-er-2-streaming-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "chat-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.4",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.4-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.4-nano",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.4-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.5",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.5-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.6",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.6-cyber",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.6-luna",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.6-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-5.6-terra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6-astra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6-cyber",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6-luna",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6-luna-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.1-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.1-sol-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.1-terra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.1-terra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.2-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'ultrafast'}, 'date': {'gte': '2027-03-01'}}, 'factor': {'text': 6}}",
+      "model": "gpt-6.2-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'ultrafast'}, 'date': {'lt': '2027-03-01'}}, 'factor': {'text': 3}}",
+      "model": "gpt-6.2-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.2-astra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.2-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'ultrafast'}, 'date': {'gte': '2027-03-01'}}, 'factor': {'text': 6}}",
+      "model": "gpt-6.2-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'ultrafast'}, 'date': {'lt': '2027-03-01'}}, 'factor': {'text': 3}}",
+      "model": "gpt-6.2-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.2-sol-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'audio': Decimal('0.5')}}",
+      "model": "gpt-6.3-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1'), 'audio': Decimal('1.1')}}",
+      "model": "gpt-6.3-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'service_tier': {'equals': 'priority'}}, 'factor': {'text': 2, 'audio': 2}}",
+      "model": "gpt-6.3-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-6.3-astra-healthcare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-daybreak-blue-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'not': {'region': {'equals': 'global'}}}, 'factor': {'text': Decimal('1.1')}}",
+      "model": "gpt-daybreak-red-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5')}}",
+      "model": "gpt-image-2",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5')}}",
+      "model": "gpt-image-2.5-flare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_constraint",
+      "detail": "multiplier {'when': {'batch': {'equals': True}}, 'factor': {'text': Decimal('0.5'), 'image': Decimal('0.5')}}",
+      "model": "gpt-image-2.5-sunburst",
+      "provider": "openai"
+    }
+  ],
+  "models_imported": {
+    "anthropic": 14,
+    "google": 34,
+    "openai": 47
+  },
+  "revision": "3e68fd70c061a1ea4de750071bc546924d52c726",
+  "rules": 844,
+  "source_id": "models-dev"
+}

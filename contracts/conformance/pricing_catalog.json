@@ -1,0 +1,172 @@
+{
+  "catalog_id": "conformance-catalog",
+  "currency": "USD",
+  "fingerprint": "sha256:a39a0d12f64888c7459bbe8257989b6b99387c88392eb8aafcc83b5e3421f002",
+  "format": "usagegate.price-catalog/1",
+  "layer": "builtin",
+  "models": [
+    {
+      "aliases": [
+        "acme-latest"
+      ],
+      "context_window": 10000,
+      "model": "acme-1",
+      "patterns": [],
+      "prefixes": [
+        "acme-1-"
+      ],
+      "provider": "acme"
+    },
+    {
+      "aliases": [],
+      "context_window": 1000,
+      "model": "acme-round",
+      "patterns": [],
+      "prefixes": [],
+      "provider": "acme"
+    }
+  ],
+  "multipliers": [
+    {
+      "applies_to": [
+        "input.",
+        "output."
+      ],
+      "effective": {
+        "end": null,
+        "start": "2026-01-01T00:00:00.000000Z"
+      },
+      "factor": "0.5",
+      "model": "acme-1",
+      "multiplier_id": "acme-batch",
+      "name": "batch",
+      "provenance": {
+        "effective_basis": "provider_announced",
+        "note": "fixture",
+        "source_id": "conformance",
+        "verification": "provider_verified",
+        "verified_against": "https://usagegate.invalid/docs",
+        "verified_at": "2026-01-01T00:00:00.000000Z"
+      },
+      "provider": "acme",
+      "when": {
+        "processing": "batch"
+      }
+    }
+  ],
+  "organization_id": null,
+  "published_at": "2026-01-01T00:00:00.000000Z",
+  "rules": [
+    {
+      "dimension": "input.text",
+      "effective": {
+        "end": null,
+        "start": "2026-01-01T00:00:00.000000Z"
+      },
+      "model": "acme-1",
+      "provenance": {
+        "effective_basis": "provider_announced",
+        "note": "fixture",
+        "source_id": "conformance",
+        "verification": "upstream_unverified",
+        "verified_against": null,
+        "verified_at": null
+      },
+      "provider": "acme",
+      "rule_id": "acme-1-input",
+      "tier_basis": [],
+      "tiers": [],
+      "unit_block": 1000000,
+      "usd_per_block": "0.5",
+      "when": {}
+    },
+    {
+      "dimension": "output.text",
+      "effective": {
+        "end": null,
+        "start": "2026-01-01T00:00:00.000000Z"
+      },
+      "model": "acme-1",
+      "provenance": {
+        "effective_basis": "provider_announced",
+        "note": "fixture",
+        "source_id": "conformance",
+        "verification": "provider_verified",
+        "verified_against": "https://usagegate.invalid/docs",
+        "verified_at": "2026-01-01T00:00:00.000000Z"
+      },
+      "provider": "acme",
+      "rule_id": "acme-1-output",
+      "tier_basis": [
+        "output."
+      ],
+      "tiers": [
+        {
+          "above": 1000000,
+          "usd_per_block": "3"
+        }
+      ],
+      "unit_block": 1000000,
+      "usd_per_block": "1.5",
+      "when": {}
+    },
+    {
+      "dimension": "input.cache_read.text",
+      "effective": {
+        "end": null,
+        "start": "2026-01-01T00:00:00.000000Z"
+      },
+      "model": "acme-1",
+      "provenance": {
+        "effective_basis": "provider_announced",
+        "note": "fixture",
+        "source_id": "conformance",
+        "verification": "upstream_unverified",
+        "verified_against": null,
+        "verified_at": null
+      },
+      "provider": "acme",
+      "rule_id": "acme-1-cache-read",
+      "tier_basis": [],
+      "tiers": [],
+      "unit_block": 1000000,
+      "usd_per_block": "0.25",
+      "when": {}
+    },
+    {
+      "dimension": "input.text",
+      "effective": {
+        "end": null,
+        "start": "2026-01-01T00:00:00.000000Z"
+      },
+      "model": "acme-round",
+      "provenance": {
+        "effective_basis": "provider_announced",
+        "note": "fixture",
+        "source_id": "conformance",
+        "verification": "upstream_unverified",
+        "verified_against": null,
+        "verified_at": null
+      },
+      "provider": "acme",
+      "rule_id": "acme-round-input",
+      "tier_basis": [],
+      "tiers": [],
+      "unit_block": 1,
+      "usd_per_block": "0.0000000015",
+      "when": {}
+    }
+  ],
+  "sources": [
+    {
+      "license": "Apache-2.0",
+      "name": "Conformance fixture",
+      "retrieved_at": "2026-01-01T00:00:00.000000Z",
+      "revision": "v1",
+      "source_id": "conformance",
+      "upstream_published_at": null,
+      "uri": "https://usagegate.invalid/conformance"
+    }
+  ],
+  "version": "2026-01"
+}

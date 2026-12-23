@@ -1,0 +1,40 @@
+---
+import Jog from './Jog.astro';
+import Lines from './Lines.astro';
+import { REPO, doc } from '../config';
+import { speak } from '../i18n';
+const { t } = speak(Astro.url);
+const clone = `git clone ${REPO} && cd usagegate`;
+const steps = [
+  [t('run.step1'), clone, t('run.note1')],
+  [t('run.step2'), 'uv run usagegate demo', t('run.note2')],
+  [t('run.step3'), 'uv run usagegate demo traffic --requests 1000 --budget 10', t('run.note3')],
+];
+---
+<section class="sec run" id="run" style="--x:74%">
+  <div class="hot"></div>
+  <Jog from="38%" to="74%" />
+  <div class="run-main">
+    <h2><Lines key_="run.title" widths={['w1', 'w3']} /></h2>
+    <ol>
+      {steps.map(([title, command, note]) => (
+        <li>
+          <h3>{title}</h3>
+          <div class="cmd"><code tabindex="0">{command}</code><button type="button" class="copy" data-copy={command}>{t('copy')}</button></div>
+          <p>{note}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="run-side">
+    <p set:html={t('run.free')} />
+    <p set:html={t('run.stay')} />
+    <ul>
+      <li><a href={doc('docs/DEPLOYMENT.md')}>{t('run.deploy')}</a></li>
+      <li><a href={doc('docs/ARCHITECTURE.md')}>{t('run.architecture')}</a></li>
+      <li><a href="/docs" hreflang="en">{t('run.docs')}</a></li>
+    </ul>
+  </div>
+  <div class="eleven" aria-hidden="true">{Array.from({ length: 11 }, (_, i) => <i class={i === 10 ? 'no' : ''}>{i === 10 ? t('run.no') : ''}</i>)}</div>
+  <div class="latch"></div>
+</section>

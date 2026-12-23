@@ -1,0 +1,173 @@
+name: ci
+
+# Pause automatic runs: gh variable set CI_AUTO --body false   Resume: gh variable set CI_AUTO --body true
+# Manual runs always work: gh workflow run ci --ref <branch>
+
+on:
+  # Branches are tested through their pull request; testing every push too would run it all twice.
+  push:
+    branches: [development, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run --python ${{ matrix.python }} ruff check .
+      - run: uv run --python ${{ matrix.python }} ruff format --check .
+      - run: uv run --python ${{ matrix.python }} mypy
+      - run: uv run --python ${{ matrix.python }} usagegate-devtools source
+      - run: uv run --python ${{ matrix.python }} usagegate-devtools invariants
+      - run: uv run --python ${{ matrix.python }} usagegate-devtools catalog check
+      - run: uv run --python ${{ matrix.python }} usagegate-devtools evidence
+      - run: uv run --python ${{ matrix.python }} pytest packages/usagegate-core/tests tools/devtools/tests packages/usagegate/tests
+      - run: uv build --all-packages
+
+  postgres:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["15", "16", "17"]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}-alpine
+        env:
+          POSTGRES_PASSWORD: usagegate-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 30
+    env:
+      USAGEGATE_TEST_ADMIN_DSN: postgresql://postgres:usagegate-ci@127.0.0.1:5432/postgres?sslmode=disable
+      USAGEGATE_REQUIRE_POSTGRES: "1"
+      USAGEGATE_REQUIRE_TYPESCRIPT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: uv sync --locked
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+        working-directory: sdks/typescript
+      - run: npm run build
+        working-directory: sdks/typescript
+      - run: uv run pytest packages/usagegate-server/tests packages/usagegate/tests/test_e2e.py packages/usagegate/tests/test_cross_language.py
+
+  typescript:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: sdks/typescript/package-lock.json
+      - run: npm ci
+        working-directory: sdks/typescript
+      - run: npm run typecheck
+        working-directory: sdks/typescript
+      - run: npm run test:types
+        working-directory: sdks/typescript
+      - run: npm run build
+        working-directory: sdks/typescript
+      - run: npx vitest run
+        working-directory: sdks/typescript
+      - run: node scripts/check-consumer.mjs
+        working-directory: sdks/typescript
+
+  go:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: sdks/go/go.mod
+          cache-dependency-path: sdks/go/**/go.sum
+      - run: sh scripts/check.sh
+        working-directory: sdks/go
+
+  java:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["17", "25"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/jdk.sh scripts/check.sh
+        working-directory: sdks/java
+        env:
+          JAVA_VERSION: ${{ matrix.java }}
+          # A runner of a private repository has 2 CPUs; Docker refuses a higher limit.
+          JAVA_CPUS: "2"
+
+  integrations:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: latest
+      - run: sh testing/integrations/run.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+        working-directory: sdks/typescript
+      - run: sh testing/integrations/node/run.sh
+
+  frontend:
+    if: vars.CI_AUTO != 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      # Only `e2e`: the `screenshots` project rewrites the images in docs/.
+      - run: npx playwright test --project=e2e

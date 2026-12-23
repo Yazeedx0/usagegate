@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "attributes": {},
+    "confirmed": {
+      "input.text": 42
+    },
+    "status": "complete"
+  },
+  "payload": {
+    "data": [
+      {
+        "embedding": [
+          0
+        ],
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "model": "text-embedding-3-small",
+    "object": "list",
+    "usage": {
+      "prompt_tokens": 42,
+      "total_tokens": 42
+    }
+  }
+}

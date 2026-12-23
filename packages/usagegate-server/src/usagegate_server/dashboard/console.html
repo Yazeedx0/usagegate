@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>{{ pages.get(page,"Console") }} · UsageGate</title>
+    <link rel="stylesheet" href="/dashboard/style.css">
+    <body>
+        {% macro logo() %}<strong class="brand"><i>◩</i> UsageGate</strong>{% endmacro %}
+        {% macro csrf() %}
+            <input type="hidden" name="csrf" value="{{ user.csrf }}">
+        {% endmacro %}
+        {% if start %}
+            <main class="center">
+                {{ logo() }}
+                <h1>Sign in</h1>
+                <form method="post">
+                    <input type="hidden" name="csrf" value="{{ start }}">
+                    <label>
+                        Organization ID<input name="org" required>
+                    </label>
+                    <label>
+                        Username<input name="login" autocomplete="username" required>
+                    </label>
+                    <label>
+                        Password<input name="password"
+                                       type="password"
+                                       autocomplete="current-password"
+                                       required>
+                    </label>
+                    <button>Sign in</button>
+                </form>
+            </main>
+        {% elif proposal %}
+            {% include "review.html" %}
+        {% else %}
+            <aside>
+                {{ logo() }}<a class="org" href="/dashboard">{{ node.organization if node else user.login }} ↗</a>
+                <nav aria-label="Workspace pages">
+                    {% for slug,label in pages.items() %}
+                        <a href="{{ slug }}?days={{ days }}{% if node %}&amp;node={{ node.node_id }}{% endif %}"
+                           {% if page==slug %}aria-current="page"{% endif %}>{{ label }}</a>
+                    {% endfor %}
+                </nav>
+                <form method="post" action="logout">
+                    {{ csrf() }}<button class="quiet">Sign out</button>
+                </form>
+            </aside>
+            <main>
+                <header>
+                    <div>
+                        <small>WORKSPACE &nbsp; / &nbsp; {{ user.login }}</small>
+                        <h1>{{ pages[page] }}</h1>
+                    </div>
+                    <form class="tools"
+                          {% if page=="agent" %}action="ask"
+                          method="post">{{ csrf() }}{% else %}>{% endif %}
+                        {% if nodes %}<select aria-label="Budget" name="node">{% for option in nodes %}<option value="{{ option.node_id }}" {% if node==option %}selected{% endif %}>{{ option.name }}</option>{% endfor %}</select>{% endif %}
+                        {% if series is defined %}<select aria-label="Date range" name="days">{% for d in [1,7,30,90] %}<option value="{{ d }}" {% if d==days %}selected{% endif %}>{{ 'Today' if d==1 else d|string+' days' }}</option>{% endfor %}</select>
+                        {% if page=="agent" %}
+                            <input name="q"
+                                   dir="auto"
+                                   required
+                                   aria-label="Question"
+                                   value="{{ q }}"
+                                   placeholder="Ask about this period">
+                        {% endif %}
+                    {% elif page not in ["health","uncertain","reconciliation","providers"] %}<input name="q"
+                                                                                                     value="{{ q }}"
+                                                                                                     placeholder="Search records"
+                                                                                                     aria-label="Search">{% endif %}<button>Apply</button></form></header>
+            {% if page=="agent" %}<section><small>{{ "METERED ANALYST" if live else "SIMULATED ANALYST" }} · EN / عربي</small>
+                <h2 dir="auto">{{ answer or "Compare spending, check remaining capacity or simulate twice the volume." }}</h2>
+                <p>Selected interval in UTC · Current window for capacity · <a href="requests">Inspect requests ↗</a></p></section>{% endif %}
+            {% if series is defined %}
+                <div class="grid">
+                    {% for label,value in [('Confirmed spend',total),('Remaining now',remaining),('Held now',held),('Uncertain now',uncertain)] %}
+                        <section><span>{{ label }}</span><b>{{ value|usd }}</b></section>{% endfor %}</div>
+                <section>
+                    <div class="line">
+                        <h2>Confirmed spend</h2>
+                        <span>{{ "Hourly" if days==1 else "Daily" }} · UTC</span>
+                    </div>
+                    <p>Prior period {{ previous|usd }} &nbsp; / &nbsp; Provisional {{ provisional|usd }}</p>
+                    <svg role="img"
+                         aria-label="Daily confirmed spending"
+                         viewBox="0 0 900 180"
+                         preserveAspectRatio="none">
+                        {% for y in range(0,181,45) %}<path d="M0 {{ y }}H900" />{% endfor %}
+                        {% for date,amount in series.items() %}
+                            {% set height = amount*174/peak %}
+                        <rect x="{{ (loop.index0+0.12)*900/(series|length) }}" width="{{ 680/(series|length) }}" y="{{ 180-height }}" height="{{ height }}" rx="2"><title>{{ date }} · {{ amount|usd }}</title></rect>{% endfor %}</svg>
+                    <div class="line"><span>{{ series|first }}</span><span>{{ series|last }}</span></div>
+                </section>
+                <section>
+                    <div class="line">
+                        <h2>Provider / model</h2>
+                        <span>Confirmed</span>
+                    </div>
+                {% for name,amount in models %}<div class="line row">{{ name }}<meter min="0" max="{{ total or 1 }}" value="{{ amount }}"></meter><strong>{{ amount|usd }}</strong></div>{% else %}<p>No posted spending in this period.</p>{% endfor %}</section>
+                {% if page in ["analytics","agent"] %}<section><h2>Capacity forecast</h2><p>{{ forecast }}</p>
+                    <a href="export/spend.csv?node={{ node.node_id }}&amp;days={{ days }}">Download confirmed spend ↓</a></section>{% endif %}
+                {% if drivers %}<section class="scroll"><table><thead><tr><th>Project</th><th>Customer</th><th>Model</th><th>Requests</th><th>Prior</th><th>Current</th><th>Retries</th></tr></thead><tbody>{% for d in drivers %}<tr><td>{{ d.project or "—" }}</td><td>{{ d.customer or "—" }}</td><td>{{ d.model }}</td><td>{{ d.requests }}</td><td>{{ d.previous|usd }}</td><td>{{ d.amount|usd }}</td><td>{{ d.retries|usd }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+            {% elif records is defined %}
+                {% include "records.html" %}
+        {% else %}<section>No configured budget.</section>{% endif %}
+        {% if node and page in ["agent","budgets"] %}<section><h2>Propose a change · {{ node.name }}</h2>
+            <form action="preview" method="post" class="tools">
+                {{ csrf() }}<input type="hidden" name="node" value="{{ node.node_id }}">
+                <select aria-label="Action" name="operation">{% for value in ['increase','reduce','pause','resume','threshold'] %}<option>{{ value }}</option>{% endfor %}</select>
+                <label>% <input type="number" min="1" max="100" value="20" name="percent"></label><input name="reason"
+                                                                                                         required
+                                                                                                         maxlength="400"
+                                                                                                         placeholder="Audit reason"
+                                                                                                         aria-label="Audit reason"><button>Review change</button></form></section>{% endif %}
+    </main>
+{% endif %}
+</body>
+</html>

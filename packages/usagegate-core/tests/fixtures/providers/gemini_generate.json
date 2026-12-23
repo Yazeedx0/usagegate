@@ -1,0 +1,71 @@
+{
+  "expected": {
+    "attributes": {
+      "service_tier": "priority"
+    },
+    "confirmed": {
+      "input.cache_read.text": 4000,
+      "input.image": 1000,
+      "input.text": 5000,
+      "input.tool.text": 200,
+      "output.reasoning": 900,
+      "output.text": 600
+    },
+    "status": "complete"
+  },
+  "payload": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "[sanitized]"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-2.5-pro",
+    "responseId": "r-fixture",
+    "usageMetadata": {
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4000
+        }
+      ],
+      "cachedContentTokenCount": 4000,
+      "candidatesTokenCount": 600,
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 600
+        }
+      ],
+      "promptTokenCount": 10000,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9000
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1000
+        }
+      ],
+      "thoughtsTokenCount": 900,
+      "toolUsePromptTokenCount": 200,
+      "toolUsePromptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 200
+        }
+      ],
+      "totalTokenCount": 11700,
+      "trafficType": "ON_DEMAND_PRIORITY"
+    }
+  }
+}

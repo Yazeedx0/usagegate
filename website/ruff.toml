@@ -1,0 +1,10 @@
+# The samples in src/snippets are what a reader pastes into their own project: they print,
+# and usagegate is a third-party package there.
+extend = "../pyproject.toml"
+
+[lint]
+extend-ignore = ["T201"]
+
+[lint.isort]
+known-first-party = []
+known-third-party = ["usagegate"]

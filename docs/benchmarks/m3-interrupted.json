@@ -1,0 +1,404 @@
+{
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "started": "2026-12-20T17:37:41.895398+00:00",
+  "runs": [
+    {
+      "case": {
+        "rate": 1000,
+        "seconds": 1800,
+        "orgs": 1,
+        "levels": 3,
+        "reject": false,
+        "pool": 32
+      },
+      "outcomes": {
+        "admitted": 1799874,
+        "LockNotAvailable": 126
+      },
+      "elapsed_s": 1800.000568625,
+      "within_window": 1799999,
+      "throughput": 999.9296841194353,
+      "client_cores": 0.29228766322107086,
+      "db_cores": 0.7113059697409128,
+      "database": {
+        "wal_sync": 1817306,
+        "wal_sync_time": 204634.98899999997,
+        "wal_bytes": 3174365609,
+        "deadlocks": 0,
+        "cpu_us": 1280351150
+      },
+      "latency": {
+        "schedule": {
+          "n": 1800000,
+          "p50_ms": 0.129,
+          "p95_ms": 0.273,
+          "p99_ms": 1593.453,
+          "p100_ms": 4203.976
+        },
+        "pool": {
+          "n": 1800000,
+          "p50_ms": 0.006,
+          "p95_ms": 0.016,
+          "p99_ms": 253.608,
+          "p100_ms": 720.373
+        },
+        "transaction": {
+          "n": 1800000,
+          "p50_ms": 0.964,
+          "p95_ms": 3.401,
+          "p99_ms": 40.58,
+          "p100_ms": 1720.533
+        },
+        "service": {
+          "n": 1800000,
+          "p50_ms": 0.999,
+          "p95_ms": 4.594,
+          "p99_ms": 290.008,
+          "p100_ms": 1720.634
+        },
+        "arrival": {
+          "n": 1800000,
+          "p50_ms": 1.2,
+          "p95_ms": 5.12,
+          "p99_ms": 1848.854,
+          "p100_ms": 4538.541
+        }
+      },
+      "minute_latency": [
+        {
+          "n": 60000,
+          "p50_ms": 2.415,
+          "p95_ms": 364.456,
+          "p99_ms": 512.071,
+          "p100_ms": 623.344
+        },
+        {
+          "n": 60000,
+          "p50_ms": 624.872,
+          "p95_ms": 3913.538,
+          "p99_ms": 4345.042,
+          "p100_ms": 4538.541
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.124,
+          "p95_ms": 8.787,
+          "p99_ms": 623.339,
+          "p100_ms": 854.062
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.126,
+          "p95_ms": 1.629,
+          "p99_ms": 65.625,
+          "p100_ms": 239.654
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.143,
+          "p95_ms": 1.617,
+          "p99_ms": 29.396,
+          "p100_ms": 181.33
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.134,
+          "p95_ms": 1.512,
+          "p99_ms": 1.685,
+          "p100_ms": 47.937
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.118,
+          "p95_ms": 1.643,
+          "p99_ms": 57.34,
+          "p100_ms": 270.03
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.127,
+          "p95_ms": 1.521,
+          "p99_ms": 2.029,
+          "p100_ms": 51.83
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.151,
+          "p95_ms": 1.571,
+          "p99_ms": 6.261,
+          "p100_ms": 107.296
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.19,
+          "p95_ms": 2.026,
+          "p99_ms": 112.302,
+          "p100_ms": 311.341
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.197,
+          "p95_ms": 1.59,
+          "p99_ms": 14.334,
+          "p100_ms": 150.519
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.231,
+          "p95_ms": 2.416,
+          "p99_ms": 31.726,
+          "p100_ms": 176.242
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.3,
+          "p95_ms": 7.841,
+          "p99_ms": 96.98,
+          "p100_ms": 272.948
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.255,
+          "p95_ms": 1.607,
+          "p99_ms": 3.814,
+          "p100_ms": 92.94
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.216,
+          "p95_ms": 1.63,
+          "p99_ms": 20.052,
+          "p100_ms": 172.448
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.234,
+          "p95_ms": 1.732,
+          "p99_ms": 31.537,
+          "p100_ms": 201.042
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.267,
+          "p95_ms": 1.586,
+          "p99_ms": 1.994,
+          "p100_ms": 89.965
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.26,
+          "p95_ms": 1.747,
+          "p99_ms": 111.628,
+          "p100_ms": 364.416
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.206,
+          "p95_ms": 1.586,
+          "p99_ms": 2.555,
+          "p100_ms": 42.25
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.214,
+          "p95_ms": 1.57,
+          "p99_ms": 2.041,
+          "p100_ms": 55.563
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.201,
+          "p95_ms": 1.565,
+          "p99_ms": 1.875,
+          "p100_ms": 95.015
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.25,
+          "p95_ms": 871.006,
+          "p99_ms": 1681.507,
+          "p100_ms": 2007.304
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.142,
+          "p95_ms": 1.599,
+          "p99_ms": 12.932,
+          "p100_ms": 112.46
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.15,
+          "p95_ms": 1.539,
+          "p99_ms": 5.067,
+          "p100_ms": 104.901
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.155,
+          "p95_ms": 1.514,
+          "p99_ms": 1.632,
+          "p100_ms": 38.363
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.151,
+          "p95_ms": 1.521,
+          "p99_ms": 1.986,
+          "p100_ms": 105.437
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.227,
+          "p95_ms": 4.404,
+          "p99_ms": 94.319,
+          "p100_ms": 286.461
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.187,
+          "p95_ms": 1.525,
+          "p99_ms": 1.68,
+          "p100_ms": 71.654
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.207,
+          "p95_ms": 1.553,
+          "p99_ms": 5.651,
+          "p100_ms": 144.433
+        },
+        {
+          "n": 60000,
+          "p50_ms": 1.268,
+          "p95_ms": 1.848,
+          "p99_ms": 27.278,
+          "p100_ms": 138.724
+        }
+      ],
+      "samples": 167527,
+      "active_backend_samples": {
+        "IO:WalSync": 15326,
+        "Lock:transactionid": 24082,
+        "running": 114464,
+        "Lock:tuple": 150251,
+        "LWLock:LockManager": 2660,
+        "Client:ClientRead": 5737,
+        "IO:WalInitSync": 17,
+        "IO:WalWrite": 394,
+        "IO:DataFileExtend": 155,
+        "LWLock:BufferContent": 89,
+        "LWLock:WALWrite": 5,
+        "IO:WalInitWrite": 7,
+        "Timeout:SpinDelay": 7,
+        "IO:SlruWrite": 1,
+        "LWLock:XidGen": 3,
+        "LWLock:ProcArray": 1
+      },
+      "lock_age": {
+        "n": 165949,
+        "p50_ms": 0.879,
+        "p95_ms": 1.788,
+        "p99_ms": 5.59,
+        "p100_ms": 205.062
+      },
+      "commit_probe": {
+        "n": 16915,
+        "p50_ms": 0.296,
+        "p95_ms": 0.643,
+        "p99_ms": 1.5,
+        "p100_ms": 546.065
+      },
+      "statements": [
+        {
+          "calls": 1799874,
+          "mean_ms": 1.8016,
+          "total_ms": 3242664.78,
+          "shared_blks_hit": 210141250,
+          "shared_blks_read": 9,
+          "sql": "SELECT * FROM ug_admit($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"
+        },
+        {
+          "calls": 1799874,
+          "mean_ms": 1.1919,
+          "total_ms": 2145285.9,
+          "shared_blks_hit": 67477204,
+          "shared_blks_read": 0,
+          "sql": "SELECT bc.node_id, bc.limit_nano, bc.held_nano, bc.uncertain_nano, bc.spent_nano\n        FROM budget_counters "
+        },
+        {
+          "calls": 1799941,
+          "mean_ms": 0.0883,
+          "total_ms": 158926.31,
+          "shared_blks_hit": 22182278,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO budget_counters (org_id, node_id, scope_key, window_id, window_start, window_end,\n                "
+        },
+        {
+          "calls": 1799874,
+          "mean_ms": 0.0504,
+          "total_ms": 90703.6,
+          "shared_blks_hit": 71092975,
+          "shared_blks_read": 3,
+          "sql": "UPDATE budget_counters bc SET held_nano = bc.held_nano + p_bound\n    FROM unnest(v_nodes, v_scopes, v_windows)"
+        },
+        {
+          "calls": 1800000,
+          "mean_ms": 0.0444,
+          "total_ms": 79874.94,
+          "shared_blks_hit": 3601088,
+          "shared_blks_read": 0,
+          "sql": "SELECT array_agg(ch.node_id ORDER BY ch.node_id, ch.scope_key, ch.window_id),\n           array_agg(ch.scope_ke"
+        },
+        {
+          "calls": 1800000,
+          "mean_ms": 0.0402,
+          "total_ms": 72430.23,
+          "shared_blks_hit": 24466862,
+          "shared_blks_read": 0,
+          "sql": "INSERT INTO reservations (org_id, reservation_id, logical_call_id, fingerprint, state,\n                       "
+        },
+        {
+          "calls": 1799874,
+          "mean_ms": 0.0181,
+          "total_ms": 32582.62,
+          "shared_blks_hit": 15730346,
+          "shared_blks_read": 1,
+          "sql": "INSERT INTO reservation_transitions (org_id, reservation_id, seq, from_state, to_state,\n                      "
+        },
+        {
+          "calls": 1800000,
+          "mean_ms": 0.0088,
+          "total_ms": 15834.2,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT jsonb_agg(jsonb_build_object($19, k.n, $20, k.s, $21, k.w)\n                     ORDER BY k.n, k.s, k.w)"
+        },
+        {
+          "calls": 1800000,
+          "mean_ms": 0.0077,
+          "total_ms": 13875.09,
+          "shared_blks_hit": 5369050,
+          "shared_blks_read": 0,
+          "sql": "SELECT *                 FROM reservations\n    WHERE org_id = p_org AND reservation_id = p_reservation_id"
+        },
+        {
+          "calls": 1800003,
+          "mean_ms": 0.0011,
+          "total_ms": 1965.7,
+          "shared_blks_hit": 0,
+          "shared_blks_read": 0,
+          "sql": "SELECT set_config($2, p_org::text, $3)"
+        }
+      ],
+      "held": 1799874,
+      "denied": 0,
+      "invalid": 0,
+      "transitions": 1799874,
+      "mismatches": 0,
+      "valid": false
+    }
+  ],
+  "postgres_version": 170012
+}

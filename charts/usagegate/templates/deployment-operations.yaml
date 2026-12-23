@@ -1,0 +1,56 @@
+{{- if .Values.operations.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "usagegate.fullname" . }}-operations
+  labels:
+    {{- include "usagegate.labels" . | nindent 4 }}
+    app.kubernetes.io/component: operations
+spec:
+  replicas: {{ .Values.operations.replicas }}
+  selector:
+    matchLabels:
+      {{- include "usagegate.selector" (dict "root" . "component" "operations") | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        {{- if .Values.secrets.create }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        {{- end }}
+      labels:
+        {{- include "usagegate.labels" . | nindent 8 }}
+        app.kubernetes.io/component: operations
+    spec:
+      serviceAccountName: {{ include "usagegate.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      securityContext: {{- include "usagegate.podSecurityContext" . | nindent 8 }}
+      {{- include "usagegate.pullSecrets" . | nindent 6 }}
+      {{- include "usagegate.scheduling" (dict "root" . "values" .Values.operations) | nindent 6 }}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: operations
+          image: {{ include "usagegate.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- include "usagegate.containerSecurityContext" . | nindent 12 }}
+          env:
+            - name: USAGEGATE_ROLE
+              value: operations
+            {{- include "usagegate.appEnv" . | nindent 12 }}
+          ports:
+            - {name: health, containerPort: 8002}
+          startupProbe:
+            httpGet: {path: /healthz, port: health}
+            periodSeconds: 3
+            failureThreshold: 40
+          livenessProbe:
+            httpGet: {path: /healthz, port: health}
+            periodSeconds: 15
+            failureThreshold: 4
+          resources: {{- toYaml .Values.operations.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+{{- end }}

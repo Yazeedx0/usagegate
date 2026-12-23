@@ -1,0 +1,237 @@
+# Provider registry curation (M6). `usagegate-devtools catalog build` combines this file with
+# the pinned models.dev provider.toml files and genai-prices data into:
+#   packages/usagegate-core/src/usagegate_core/data/provider_capabilities.json
+#   packages/usagegate-core/src/usagegate_core/data/catalogs/<provider>.json
+#   docs/PROVIDER_MATRIX.md
+# Everything derived here is PROVISIONAL: compatible endpoints reuse a native protocol's adapter,
+# shaper and bound profile, and no compatible endpoint has been exercised by UsageGate.
+
+# models.dev providers whose endpoint speaks a native protocol with an explicit base URL are
+# included automatically (npm @ai-sdk/openai-compatible, @ai-sdk/openai, @openrouter/... →
+# OpenAI chat completions; @ai-sdk/anthropic → Anthropic messages), except these:
+[exclude]
+patterns = ['-plan(-|$)', 'coding-plan', 'token-plan', 'step-plan']
+reason_patterns = "subscription plans are not metered per request"
+ids = [
+  "openai-chatgpt",   # ChatGPT subscription backend, not the metered API
+  "openai-codex",     # ChatGPT/Codex subscription backend
+  "github-copilot",   # subscription product
+  "cline-pass",       # subscription product
+  "openai",           # native entry
+  "anthropic",        # native entry
+]
+
+# UsageGate provider id → genai-prices provider id (only where per-request prices exist).
+[pricing]
+arcee = "arcee"
+baseten = "baseten"
+cerebras = "cerebras"
+cloudflare-workers-ai = "cloudflare"
+deepseek = "deepseek"
+doubleword = "doubleword"
+fireworks-ai = "fireworks"
+groq = "groq"
+meta = "meta"
+minimax = "minimax"
+mistral = "mistral"
+modal = "modal"
+moonshotai = "moonshotai"
+novita-ai = "novita"
+openrouter = "openrouter"
+ovhcloud = "ovhcloud"
+perplexity = "perplexity"
+togetherai = "together"
+xai = "x-ai"
+zai = "zai"
+zhipuai = "zhipuai"
+databricks = "databricks"
+azure = "azure"
+amazon-bedrock = "aws"
+google-vertex = "google"
+google-vertex-anthropic = "google"
+
+# Provider usage dialects: extra integer counters that duplicate interpreted ones. Anything
+# not listed here (and not a native counter) degrades the record to PARTIAL.
+[dialects.deepseek]
+ignored_usage_counters = ["prompt_cache_hit_tokens", "prompt_cache_miss_tokens"]
+evidence = "api-docs.deepseek.com: hit + miss = prompt_tokens"
+
+[dialects.xai]
+ignored_usage_counters = ["cost_in_usd_ticks"]
+evidence = "docs.x.ai/developers/cost-tracking: the charge of the request, not a quantity"
+
+[dialects.openrouter]
+ignored_usage_counters = ["cost", "cost_details"]
+evidence = "openrouter.ai/docs usage accounting: the charge of the request, not a quantity"
+
+# Endpoints models.dev models with provider-specific JS SDKs (no explicit base URL there) or
+# that are not in models.dev. Base URLs come from each provider's own documentation.
+[[curated]]
+id = "groq"
+name = "Groq"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions"]
+base_url = "https://api.groq.com/openai/v1"
+evidence = "models.dev providers/groq/provider.toml cites POST https://api.groq.com/openai/v1/chat/completions"
+
+[[curated]]
+id = "xai"
+name = "xAI"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions", "responses"]
+base_url = "https://api.x.ai/v1"
+evidence = "docs.x.ai: OpenAI-compatible REST API"
+limitations = ["legacy top-level reasoning_tokens degrades usage to PARTIAL"]
+
+[[curated]]
+id = "mistral"
+name = "Mistral AI"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "https://api.mistral.ai/v1"
+evidence = "docs.mistral.ai API reference (/v1/chat/completions, /v1/embeddings)"
+
+[[curated]]
+id = "cerebras"
+name = "Cerebras"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions"]
+base_url = "https://api.cerebras.ai/v1"
+evidence = "inference-docs.cerebras.ai: OpenAI compatibility"
+
+[[curated]]
+id = "togetherai"
+name = "Together AI"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "https://api.together.xyz/v1"
+evidence = "docs.together.ai: OpenAI compatibility"
+
+[[curated]]
+id = "deepinfra"
+name = "DeepInfra"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "https://api.deepinfra.com/v1/openai"
+evidence = "deepinfra.com/docs/openai_api"
+
+[[curated]]
+id = "perplexity"
+name = "Perplexity"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions"]
+base_url = "https://api.perplexity.ai"
+evidence = "docs.perplexity.ai: OpenAI-compatible chat completions"
+limitations = ["the fee per request and num_search_queries are not modeled: usage degrades to PARTIAL"]
+
+[[curated]]
+id = "cohere"
+name = "Cohere (compatibility API)"
+kind = "compatible"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "https://api.cohere.ai/compatibility/v1"
+evidence = "docs.cohere.com: Compatibility API"
+
+[[curated]]
+id = "azure"
+name = "Azure OpenAI"
+kind = "cloud"
+protocol = "openai"
+apis = ["chat.completions", "responses", "embeddings"]
+sdk_client = "openai.AzureOpenAI"
+evidence = "openai-python AzureOpenAI client (same response types)"
+limitations = ["deployment names must equal priced model ids, or use an organization catalog"]
+
+[[curated]]
+id = "amazon-bedrock"
+name = "Amazon Bedrock (Anthropic models)"
+kind = "cloud"
+protocol = "anthropic"
+apis = ["messages"]
+sdk_client = "anthropic.AnthropicBedrock"
+evidence = "anthropic-python lib/bedrock (same Message types)"
+limitations = ["Bedrock retry and throttling semantics are not verified"]
+
+[[curated]]
+id = "google-vertex-anthropic"
+name = "Vertex AI (Anthropic models)"
+kind = "cloud"
+protocol = "anthropic"
+apis = ["messages"]
+sdk_client = "anthropic.AnthropicVertex"
+evidence = "anthropic-python lib/vertex (same Message types)"
+
+[[curated]]
+id = "google-vertex"
+name = "Vertex AI (Gemini)"
+kind = "cloud"
+protocol = "google"
+apis = ["generate_content"]
+sdk_client = "google.genai.Client(vertexai=True)"
+evidence = "google-genai: one client for the Gemini API and Vertex AI"
+
+[[curated]]
+id = "vllm"
+name = "vLLM"
+kind = "self_hosted"
+protocol = "openai"
+apis = ["chat.completions", "responses", "embeddings"]
+base_url = "http://localhost:8000/v1"
+evidence = "docs.vllm.ai: OpenAI-compatible server"
+
+[[curated]]
+id = "ollama"
+name = "Ollama"
+kind = "self_hosted"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "http://localhost:11434/v1"
+evidence = "docs.ollama.com: OpenAI compatibility"
+
+[[curated]]
+id = "llama-cpp"
+name = "llama.cpp server"
+kind = "self_hosted"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "http://localhost:8080/v1"
+evidence = "llama.cpp tools/server README: OpenAI-compatible endpoints"
+
+[[curated]]
+id = "sglang"
+name = "SGLang"
+kind = "self_hosted"
+protocol = "openai"
+apis = ["chat.completions"]
+base_url = "http://localhost:30000/v1"
+evidence = "docs.sglang.ai: OpenAI-compatible APIs"
+
+[[curated]]
+id = "tgi"
+name = "Text Generation Inference"
+kind = "self_hosted"
+protocol = "openai"
+apis = ["chat.completions"]
+base_url = "http://localhost:8080/v1"
+evidence = "huggingface.co/docs/text-generation-inference: Messages API"
+
+[[curated]]
+id = "localai"
+name = "LocalAI"
+kind = "self_hosted"
+protocol = "openai"
+apis = ["chat.completions", "embeddings"]
+base_url = "http://localhost:8080/v1"
+evidence = "localai.io: OpenAI-compatible API"
+
+# Self-hosted entries from models.dev keep their kind override here.
+[kinds]
+lmstudio = "self_hosted"

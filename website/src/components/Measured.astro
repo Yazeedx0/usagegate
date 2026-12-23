@@ -1,0 +1,41 @@
+---
+import Lines from './Lines.astro';
+import { speak } from '../i18n';
+import { number } from '../scripts/numbers';
+const { t, tag } = speak(Astro.url);
+const of = (a: number, b: number): string => t('of', { a: number(a, tag), b: number(b, tag) });
+---
+<section class="sec measured" id="measured" style="--x:38%">
+  <div class="hot"></div>
+  <div class="measured-cols">
+    <div>
+      <h3>{t('measured.inside')}</h3>
+      <dl>
+        <div><dt>{of(10, 1000)}</dt><dd>{t('measured.fact1')}</dd></div>
+        <div><dt>{of(5000, 5000)}</dt><dd>{t('measured.fact2')}</dd></div>
+        <div><dt><bdi dir="ltr">0 nano</bdi></dt><dd>{t('measured.fact3')}</dd></div>
+        <div><dt>{of(0, 63172)}</dt><dd>{t('measured.fact4')}</dd></div>
+      </dl>
+      <a class="plain" href="/evidence" hreflang="en">{t('measured.all')}</a>
+    </div>
+    <div>
+      <h2><Lines key_="measured.title" widths={['w2', 'w2']} /></h2>
+      <p class="measured-lead">{t('measured.lead')}</p>
+      <h3>{t('measured.not')}</h3>
+      <ul>
+        <li set:html={t('measured.gap1')} />
+        <li set:html={t('measured.gap2')} />
+        <li set:html={t('measured.gap3')} />
+        <li set:html={t('measured.gap4')} />
+      </ul>
+    </div>
+  </div>
+  <div class="latch"></div>
+  <div class="over" role="img" aria-label={t('measured.chart')} data-over><i>{t('measured.target')}</i><span class="over-in"></span><span class="over-out"></span><b>{`${number(36.7, tag, 1)} ms`}</b></div>
+</section>
+
+<script>
+  import { reveal } from '../scripts/press';
+
+  reveal(document.querySelector('[data-over]')!, 0.8);
+</script>

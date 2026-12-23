@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Docs from '../../layouts/Docs.astro';
+import { NAV } from '../../docs/nav';
+
+export const getStaticPaths = (() => {
+  const files = import.meta.glob('../../docs/*.md', { eager: true }) as Record<string, any>;
+  return Object.entries(files).map(([file, mod]) => ({ params: { slug: file.split('/').pop()!.replace(/\.md$/, '') }, props: { mod } }));
+}) satisfies GetStaticPaths;
+
+const { mod } = Astro.props;
+const { Content } = mod;
+const fm = mod.frontmatter as { title: string; summary: string };
+const known = NAV.some((n) => n.href === `/docs/${Astro.params.slug}`);
+if (!known) throw new Error(`docs/${Astro.params.slug}.md is not listed in src/docs/nav.ts`);
+---
+<Docs title={fm.title} description={fm.summary} headings={mod.getHeadings()}>
+  <article class="prose">
+    <h1>{fm.title}</h1>
+    <p class="dlead">{fm.summary}</p>
+    <Content />
+  </article>
+</Docs>

@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+import Foot from '../components/Foot.astro';
+import { doc } from '../config';
+
+const rows = [
+  { value: '10 of 1,000', title: 'Two SDKs, one budget', pass: true,
+    text: '500 Python and 500 TypeScript reservations of $1 against a shared $10, applied at the organization, the project and a customer plan. Exactly 10 were admitted, with 10 distinct IDs, correct counters and nothing leaked to another tenant.',
+    limits: 'Nothing settled during the burst. One local server process and a real PostgreSQL. Reservations only: no provider calls.',
+    source: ['docs/sdks/CONFORMANCE.md', 'Cross-language conformance'] },
+  { value: '5,000 of 5,000', title: 'Processes killed mid-call', pass: true,
+    text: 'A Python process making one guarded call was sent SIGKILL at one of five checkpoints, 1,000 times each. A new process adopted its spool, shipped it, and every reservation ended in the state the crash matrix predicts. The financial audit found no differences.',
+    limits: 'Process crashes with the local disk intact. Power loss and lost disks are not covered. The provider was a fake that keeps its own bill.',
+    source: ['docs/benchmarks/B5_CRASHES.md', 'B5, client crash matrix'] },
+  { value: '0 nano', title: 'Residue after a million cycles', pass: true,
+    text: 'Four organizations each ran 250,000 holds and releases through the production admission, ingestion and posting paths on PostgreSQL 17. The counters returned to exactly zero.',
+    limits: 'Ran for 512 seconds in batches of 250. It checks arithmetic, not speed.',
+    source: ['docs/benchmarks/B8_ROUNDING_DRIFT.md', 'B8, rounding drift, part 2'] },
+  { value: '0 of 63,172', title: 'Acknowledged admissions lost in failover', pass: true,
+    text: 'The primary database was killed or isolated 30 times under a load of 1,000 admissions a second, with synchronous replication. No acknowledged admission was lost.',
+    limits: 'Two containers on one host. With asynchronous replication, admissions were lost: 5,538 in the worst scenario. All of them were later charged and flagged.',
+    source: ['docs/benchmarks/B4_FAILOVER.md', 'B4, store failover'] },
+  { value: '34 ms, not 1,549', title: 'Escrow on a hot budget', pass: true,
+    text: 'At 3,000 requests a second offered to one budget row, 99th percentile decision time fell from 1,549 ms to 34.2 ms once workers drew from small pre-allocated slices of the budget.',
+    limits: 'Ten-second runs, database layer only, no HTTP. Escrow is off by default and can hurt: with $1 grants that refill on every request, the 99th percentile was 7,078 ms.',
+    source: ['docs/benchmarks/M4_ESCROW.md', 'Escrow against direct admission'] },
+  { value: '36.7 ms', title: 'Added latency per call', pass: false,
+    text: 'Time a guarded synchronous call adds at the 99th percentile, against a target of 15 ms. The median is 21.9 ms. A successful call makes three durable disk commits at about 4 ms each on this machine, plus one round trip to the admission server.',
+    limits: 'Development laptop with PostgreSQL behind Docker Desktop, which is not the environment the target is set for. That run hasn’t happened.',
+    source: ['docs/benchmarks/B9_OVERHEAD.md', 'B9, hot-path overhead'] },
+  { value: '422 ms', title: 'Thirty minutes at full rate', pass: false,
+    text: 'Direct admission at 1,000 requests a second held up for 30 minutes with 1,799,954 admissions and 46 lock timeouts, but its 99th percentile was 421.8 ms. The target is 15 ms.',
+    limits: 'Local Docker PostgreSQL, store layer only, no settlement running alongside.',
+    source: ['docs/benchmarks/M3_ADMISSION.md', 'Direct admission benchmarks'] },
+  { value: 'None', title: 'Providers verified for strict budgets', pass: false,
+    text: 'A strict budget needs a proven upper bound on what a call can cost, checked against the provider’s real billing. No provider has been through that, so strict calls are refused today. Ordinary budgets use bounds marked provisional.',
+    limits: 'Verifying them takes paid experiments, which haven’t been run.',
+    source: ['docs/PROVIDER_MATRIX.md', 'Provider matrix'] },
+];
+---
+<Page title="Evidence · UsageGate" description="Every number UsageGate publishes, with the conditions it was measured under, including the targets it missed.">
+  <article class="sec proof" style="--x:86%">
+    <div class="hot"></div>
+    <h1>Every number, and what it doesn’t prove.</h1>
+    <p class="proof-lead">All of this ran locally on Apple silicon in December 2026, against real PostgreSQL and fake providers. None of it is a production result. Anything sticking out past the line missed its target or hasn’t been done.</p>
+    <ol class="proof-list">
+      {rows.map((row) => (
+        <li class={row.pass ? '' : 'miss'}>
+          <p class="proof-value">{row.value}</p>
+          <div>
+            <h2>{row.title}</h2>
+            <p>{row.text}</p>
+            <p class="fine"><b>Limits.</b> {row.limits}</p>
+            <a class="plain" href={doc(row.source[0]!)}>{row.source[1]}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="proof-end">
+      <h2>What the guarantee depends on</h2>
+      <p>A limit holds when every call goes through the SDK, the bound on each call is right, holds are only released on evidence, and both the database and the local spool keep what they acknowledged. Break one of those and spending can pass the limit. UsageGate records it when it does.</p>
+      <a class="plain" href={doc('docs/FAILURE_SEMANTICS.md')}>Failure semantics, with the bounds for each case</a>
+    </div>
+    <div class="latch"></div>
+  </article>
+  <Foot slot="footer" />
+</Page>

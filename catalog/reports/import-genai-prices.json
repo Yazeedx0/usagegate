@@ -1,0 +1,1206 @@
+{
+  "issue_counts": {
+    "invalid_value": 14,
+    "omitted_unknown_start": 88,
+    "unsupported_match": 28,
+    "unsupported_price_key": 68
+  },
+  "issues": [
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gemma-3",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gemma-3n",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gemma-4-26b-a4b-it",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gemma-4-31b-it",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "mistral-ocr-2505",
+      "provider": "google"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gpt-live-1",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gpt-live-transcribe",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gpt-realtime-translate",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gpt-realtime-whisper",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "gpt-transcribe",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "moderation",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "tts-1",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "tts-1-hd",
+      "provider": "openai"
+    },
+    {
+      "code": "invalid_value",
+      "detail": "no importable prices",
+      "model": "whisper-1",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-fable-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-fable-5-1",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-haiku-4-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-4-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-4-6",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-4-7",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-4-8",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-sonnet-4-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-sonnet-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "claude-opus-4-6",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-2.5-flash",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-2.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-2.5-flash-tts",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-2.5-pro-tts",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3-flash-preview",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3-pro-image-preview",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.1-flash-image-preview",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.1-flash-lite-image",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.1-flash-tts-preview",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.1-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.6-flash",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.8-flash-lite-tts",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-3.8-flash-tts",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-4-argon",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-4-carbon",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-4-hydrogen",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-4-neon",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-embedding-2",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gemini-nano-banana-2.1",
+      "provider": "google"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "ft:gpt-3.5-turbo-",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "ft:gpt-4o-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-3.5-turbo",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-3.5-turbo-1106",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4-turbo",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4.1",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4.1-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4.1-nano",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4o",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4o-2024-05-13",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4o-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-4o-mini-2024-07-18.ft-",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5-nano",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.1",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.2",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.2-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.3-codex",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.4",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.4-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.4-nano",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.4-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.5",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.5-cyber",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.5-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.6-luna",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.6-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-5.6-terra",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-6-astra",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-6-cyber",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-6-luna",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-6-rosalind",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-6-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-6.1-sol",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-image-1",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-image-1-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-image-1.5",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-image-2",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-image-2.5-flare",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "gpt-image-2.5-sunburst",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "o1",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "o1-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "o3",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "o3-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "o3-pro",
+      "provider": "openai"
+    },
+    {
+      "code": "omitted_unknown_start",
+      "detail": "undated prices that ended before upstream publication were not imported",
+      "model": "o4-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "claude-fable-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "claude-fable-5-1",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "claude-fable-5-2",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "claude-opus-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "claude-opus-5-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "codestral-2",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "deepseek-ai/deepseek-v4.1-flash-1017-maas",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "deepseek-ai/deepseek-v4.1-flash-maas",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "gemini-2.0-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'and' clauses are not translated; the model resolves by exact id only",
+      "model": "gemini-2.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'and' clauses are not translated; the model resolves by exact id only",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'and' clauses are not translated; the model resolves by exact id only",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "grok-4.20-non-reasoning",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "grok-4.3",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "grok-4.6",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "grok-4.7",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "llama-4-maverick-17b-128e-instruct-maas",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "llama-4-scout-17b-16e-instruct-maas",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "mistral-medium-3",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "mistral-ocr-2505",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "mistral-small-2503",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "muse-ember-1.0",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "muse-ember-1.1",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "muse-spark-1.3",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "muse-wonder-1.0",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "openai/gpt-oss-120b-maas",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "xai/grok-4.20-reasoning",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_match",
+      "detail": "'ends_with' clauses are not translated; the model resolves by exact id only",
+      "model": "zai-org/glm-5.2-maas",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-3-5-haiku",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-3-5-sonnet",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-3-7-sonnet",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-3-haiku",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-3-opus",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-4-opus",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_mtok",
+      "model": "claude-4-sonnet",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-fable-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-fable-5-1",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok, web_searches_kcount",
+      "model": "claude-fable-5-2",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-haiku-4-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-haiku-5-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-opus-4-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-opus-4-6",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-opus-4-7",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-opus-4-8",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-opus-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-opus-5-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-sonnet-4-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-sonnet-4-6",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_write_1h_mtok, cache_write_mtok",
+      "model": "claude-sonnet-5-5",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-2.0-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-2.5-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-2.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-2.5-flash-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-2.5-pro",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3-flash-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3-pro-image-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.1-flash-image-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.1-flash-live-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.1-pro-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.5-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.6-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.7-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.8-flash",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-3.8-live",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-4-argon",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-4-carbon",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-4-hydrogen",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-4-live",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-4-neon",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-nano-banana-2.1",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-robotics-er-2-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for web_searches_kcount",
+      "model": "gemini-robotics-er-2-streaming-preview",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for input_document_kpages",
+      "model": "mistral-ocr-2505",
+      "provider": "google"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok, output_image_mtok",
+      "model": "chatgpt-image-latest",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_audio_read_mtok",
+      "model": "gpt-4o-mini-realtime-preview",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_audio_read_mtok",
+      "model": "gpt-4o-realtime-preview",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok",
+      "model": "gpt-image-1",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok",
+      "model": "gpt-image-1-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok, output_image_mtok",
+      "model": "gpt-image-1.5",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok",
+      "model": "gpt-image-2",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok",
+      "model": "gpt-image-2.5-flare",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_image_read_mtok",
+      "model": "gpt-image-2.5-sunburst",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for audio_hours",
+      "model": "gpt-live-1",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for audio_hours",
+      "model": "gpt-live-transcribe",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_audio_read_mtok, cache_image_read_mtok",
+      "model": "gpt-realtime",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_audio_read_mtok, cache_image_read_mtok",
+      "model": "gpt-realtime-2",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for cache_audio_read_mtok, cache_image_read_mtok",
+      "model": "gpt-realtime-mini",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for audio_hours",
+      "model": "gpt-realtime-translate",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for audio_hours",
+      "model": "gpt-realtime-whisper",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for audio_hours, input_audio_hours",
+      "model": "gpt-transcribe",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for input_mchars",
+      "model": "tts-1",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for input_mchars",
+      "model": "tts-1-hd",
+      "provider": "openai"
+    },
+    {
+      "code": "unsupported_price_key",
+      "detail": "no UsageGate dimension for audio_hours, input_audio_hours",
+      "model": "whisper-1",
+      "provider": "openai"
+    }
+  ],
+  "models_imported": {
+    "anthropic": 27,
+    "google": 95,
+    "openai": 114
+  },
+  "revision": "1472aa4949545916952fa097e10ffa84f951fc4a",
+  "rules": 6706,
+  "source_id": "genai-prices"
+}

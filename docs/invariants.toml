@@ -1,0 +1,89 @@
+# Invariant ownership registry, enforced by `usagegate-devtools invariants`.
+#
+# Every ID defined as a `| **ID** |` table row in docs/FINANCIAL_INVARIANTS.md or
+# docs/FAILURE_SEMANTICS.md must appear here exactly once, owned by the milestone that
+# implements it. When a milestone is added to `completed`, every ID
+# it owns must be claimed by at least one test marked @pytest.mark.invariant("<ID>").
+#
+# Note: invariant IDs M1–M9 (money) are unrelated to milestone names M0–M12.
+
+milestones = ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12"]
+completed = ["M0", "M1", "M2", "M3"]
+# Implemented and tested; acceptance gates still open (M4: B1/B2/B3 on the reference
+# environment and gate G1, M5: reference B7 catch-up; M6: E4 live
+# experiments X1-X6 and gate G3, B9 on the reference environment;
+# M7: B4 on the reference environment with a real HA manager).
+implemented = ["M4", "M5", "M6", "M7", "M8"]
+
+[owners]
+# Money and precision (FINANCIAL_INVARIANTS §1)
+M1 = "M1"   # no floating point in monetary paths
+M2 = "M1"   # single unit: nano-USD integers
+M3 = "M1"   # capacity limits of the integer representation
+M4 = "M1"   # exact decimal prices per unit block
+M5 = "M5"   # counters equal the sum of their source integers
+M6 = "M5"   # hold lifecycle residue is exactly zero
+M7 = "M1"   # ledger-vs-exact rounding drift bound
+M8 = "M1"   # bit-for-bit reproducibility of pricing
+M9 = "M5"   # hierarchy rollups without extra rounding
+
+# Usage, bounds and upstream pricing (FINANCIAL_INVARIANTS §1A)
+U1 = "M2"
+U2 = "M2"
+U3 = "M2"
+U4 = "M2"
+B1 = "M2"
+B2 = "M2"
+P1 = "M2"
+P2 = "M2"
+
+# Reservation state machine (FINANCIAL_INVARIANTS §2.3)
+R1 = "M3"
+R2 = "M3"
+R3 = "M5"
+R4 = "M5"
+R5 = "M5"
+R6 = "M5"
+R7 = "M6"
+R8 = "M5"
+R9 = "M5"
+
+# Leases (FINANCIAL_INVARIANTS §3)
+LS1 = "M4"
+LS2 = "M8"
+LS3 = "M8"
+
+# Escrow leases (FINANCIAL_INVARIANTS §3.1)
+EL1 = "M4"
+EL2 = "M4"
+EL3 = "M4"
+EL4 = "M4"
+EL5 = "M4"
+EL6 = "M4"
+EL7 = "M4"
+EL8 = "M4"
+EL9 = "M4"
+EL10 = "M4"
+
+# Idempotency (FINANCIAL_INVARIANTS §4)
+I1 = "M3"
+I2 = "M5"
+I3 = "M5"
+I4 = "M3"
+I5 = "M6"
+
+# Ledger (FINANCIAL_INVARIANTS §5)
+L1 = "M5"
+L2 = "M5"
+L3 = "M5"
+L4 = "M10"
+L5 = "M5"
+
+# Strict-enforcement assumptions (FAILURE_SEMANTICS §5.1)
+S1 = "M7"
+S2 = "M7"
+S3 = "M7"
+S4 = "M7"
+S5 = "M7"
+S6 = "M8"
+S7 = "M6"

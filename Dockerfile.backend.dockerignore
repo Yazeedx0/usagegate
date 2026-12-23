@@ -1,0 +1,11 @@
+**/__pycache__
+**/.venv
+.git
+.env*
+docs
+# Host-built modules contain binaries for the wrong platform and would replace `npm ci`'s.
+**/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+sdks

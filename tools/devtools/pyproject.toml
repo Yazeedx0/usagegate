@@ -1,0 +1,18 @@
+[project]
+name = "usagegate-devtools"
+version = "0.1.0"
+description = "UsageGate repository checks: financial-safety source rules and the invariant coverage gate."
+requires-python = ">=3.11"
+dependencies = ["usagegate-core"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.scripts]
+usagegate-devtools = "usagegate_devtools.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/usagegate_devtools"]

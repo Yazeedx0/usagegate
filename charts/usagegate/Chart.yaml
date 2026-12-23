@@ -1,0 +1,13 @@
+apiVersion: v2
+name: usagegate
+description: EXPERIMENTAL, never installed on a real cluster. Self-hosted UsageGate budget enforcement, durable ledger and console (PostgreSQL-only)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/Yazeedx0/usagegate
+license: Apache-2.0
+keywords:
+  - ai
+  - finops
+  - budget
+  - postgresql

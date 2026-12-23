@@ -1,0 +1,204 @@
+{
+  "delays": [
+    {
+      "expected": 0.5,
+      "headers": {},
+      "profile": "openai",
+      "retries_taken": 0,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 1.0,
+      "headers": {},
+      "profile": "openai",
+      "retries_taken": 1,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 1.5,
+      "headers": {},
+      "profile": "openai",
+      "retries_taken": 2,
+      "sample": 1.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 8.0,
+      "headers": {},
+      "profile": "openai",
+      "retries_taken": 5,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 0.25,
+      "headers": {
+        "retry-after-ms": "250"
+      },
+      "profile": "openai",
+      "retries_taken": 0,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 2.0,
+      "headers": {
+        "retry-after": "2"
+      },
+      "profile": "openai",
+      "retries_taken": 0,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 0.5,
+      "headers": {},
+      "profile": "anthropic",
+      "retries_taken": 0,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 2.0,
+      "headers": {
+        "retry-after": "2"
+      },
+      "profile": "anthropic",
+      "retries_taken": 0,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": 0.5,
+      "headers": {
+        "retry-after": "0"
+      },
+      "profile": "anthropic",
+      "retries_taken": 0,
+      "sample": 0.0,
+      "status": 500,
+      "transport": false
+    }
+  ],
+  "format": "usagegate.conformance.retry/1",
+  "should_retry": [
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "openai",
+      "status": 408,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "openai",
+      "status": 409,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "openai",
+      "status": 429,
+      "transport": false
+    },
+    {
+      "expected": false,
+      "headers": {},
+      "profile": "openai",
+      "status": 400,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "openai",
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {
+        "x-should-retry": "true"
+      },
+      "profile": "openai",
+      "status": 400,
+      "transport": false
+    },
+    {
+      "expected": false,
+      "headers": {
+        "x-should-retry": "false"
+      },
+      "profile": "openai",
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "openai",
+      "status": null,
+      "transport": true
+    },
+    {
+      "expected": false,
+      "headers": {
+        "x-should-retry": "false"
+      },
+      "profile": "openai",
+      "status": null,
+      "transport": true
+    },
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "anthropic",
+      "status": 429,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {
+        "x-should-retry": "true"
+      },
+      "profile": "anthropic",
+      "status": 400,
+      "transport": false
+    },
+    {
+      "expected": false,
+      "headers": {
+        "x-should-retry": "false"
+      },
+      "profile": "anthropic",
+      "status": 500,
+      "transport": false
+    },
+    {
+      "expected": true,
+      "headers": {},
+      "profile": "anthropic",
+      "status": null,
+      "transport": true
+    },
+    {
+      "expected": false,
+      "headers": {},
+      "profile": "no_retry",
+      "status": 500,
+      "transport": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "categories": [
+    "money",
+    "pricing",
+    "measurements",
+    "bounds",
+    "envelopes",
+    "usage",
+    "streaming",
+    "ai_sdk",
+    "facts",
+    "retry",
+    "errors",
+    "lifecycle"
+  ],
+  "description": "Language-neutral fixtures executed by every official UsageGate SDK conformance runner.",
+  "format": "usagegate.conformance/1",
+  "version": 1
+}

@@ -1,0 +1,74 @@
+{
+  "expected": {
+    "attributes": {
+      "service_tier": "flex"
+    },
+    "confirmed": {
+      "input.cache_read.text": 3000,
+      "input.cache_write_12h.text": 500,
+      "input.cache_write_30m.text": 1000,
+      "input.text": 500,
+      "output.reasoning": 400,
+      "output.text": 500,
+      "tool.web_search.calls": 1
+    },
+    "status": "complete"
+  },
+  "payload": {
+    "created_at": 1797600000,
+    "error": null,
+    "id": "resp_fixture",
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-5.6",
+    "object": "response",
+    "output": [
+      {
+        "action": {
+          "query": "[sanitized]",
+          "type": "search"
+        },
+        "id": "ws_1",
+        "status": "completed",
+        "type": "web_search_call"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "text": "[sanitized]",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_1",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "service_tier": "flex",
+    "status": "completed",
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 1.0,
+    "usage": {
+      "input_tokens": 5000,
+      "input_tokens_details": {
+        "cache_write_tokens": 1500,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 500,
+          "ttl_30m_tokens": 1000
+        },
+        "cached_tokens": 3000
+      },
+      "output_tokens": 900,
+      "output_tokens_details": {
+        "reasoning_tokens": 400
+      },
+      "total_tokens": 5900
+    }
+  }
+}

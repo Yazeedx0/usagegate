@@ -1,0 +1,144 @@
+# UsageGate uv workspace root (virtual: not itself a distributable package).
+
+[tool.uv.workspace]
+members = ["packages/*", "tools/devtools"]
+
+[tool.uv.sources]
+usagegate-core = { workspace = true }
+usagegate-devtools = { workspace = true }
+usagegate-server = { workspace = true }
+usagegate = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "usagegate-core",
+    "usagegate-devtools",
+    "usagegate-server",
+    "usagegate",
+    "hypothesis>=6.150",
+    "mypy>=1.19",
+    "pytest>=9.0",
+    "ruff>=0.14",
+    "httpx>=0.28",
+]
+providers = [
+    "anthropic[bedrock]>=2.23.0",
+    "google-genai>=3.12.0",
+    "openai>=3.74.1",
+]
+
+[tool.uv]
+default-groups = ["dev", "providers"]
+required-version = ">=0.9"
+
+# --------------------------------------------------------------------------- ruff
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = [
+    "packages/usagegate-core/src",
+    "packages/usagegate-server/src",
+    "packages/usagegate/src",
+    "tools/devtools/src",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF", "PT", "TID", "PERF",
+    "PL", "S", "TRY", "FBT", "DTZ", "T20", "RET", "ARG", "PTH", "BLE", "ISC", "PIE", "PGH",
+]
+# Mathematical notation is intentional in financial docstrings and comments.
+allowed-confusables = ["×", "−"]
+ignore = [
+    "PLR0913",  # explicit keyword-heavy constructors are preferred over parameter objects
+    "TRY003",   # precise exception messages are required for financial diagnostics
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "PLR2004", "FBT001", "PLR0917"]
+# `token_type` is a usage facet name shared with upstream data, not a credential.
+"packages/usagegate-core/src/usagegate_core/usage.py" = ["S106"]
+# Fixtures are imported from the SDK tests; they run in each framework's own environment.
+"testing/integrations/**" = ["S101", "PLR2004", "F401", "I001"]
+"**/benchmarks/**" = ["T201", "S311", "PLR2004"]
+# Command-line programs whose output is the result.
+"**/experiments/**" = ["T201"]
+"examples/**" = ["T201"]
+# Public SDK exception names fixed by SDK_DESIGN §3 (outcomes, not programming errors).
+"packages/usagegate/src/usagegate/errors.py" = ["N818"]
+# Wire-format fixtures for a test double: builder signatures mirror the wire fields.
+"testing/fake_provider/**" = ["FBT001", "PLR0917"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# --------------------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "packages/usagegate-core/tests:packages/usagegate-server/tests:packages/usagegate/tests:examples"
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+# The frameworks are not installed in the workspace environment (see testing/integrations).
+exclude = ["^testing/integrations/"]
+files = [
+    "testing",
+    "packages/usagegate-core/src",
+    "packages/usagegate-core/tests",
+    "packages/usagegate-core/benchmarks",
+    "packages/usagegate-server/src",
+    "packages/usagegate-server/tests",
+    "packages/usagegate/src",
+    "packages/usagegate/tests",
+    "packages/usagegate/benchmarks",
+    "packages/usagegate/experiments",
+    "examples",
+    "tools/devtools/src",
+    "tools/devtools/tests",
+]
+
+# --------------------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = [
+    "packages/usagegate-core/tests",
+    "packages/usagegate-server/tests",
+    "packages/usagegate/tests",
+    "tools/devtools/tests",
+]
+addopts = ["--strict-markers", "--strict-config", "-ra", "--import-mode=importlib"]
+pythonpath = [
+    "packages/usagegate-core/tests",
+    "packages/usagegate-server/tests",
+    "packages/usagegate/tests",
+    ".",
+]
+xfail_strict = true
+filterwarnings = ["error"]
+markers = [
+    "invariant(*ids): links a test to invariant/assumption IDs registered in docs/invariants.toml",
+]
+
+# --------------------------------------------------------------------------- project checks
+[tool.usagegate.source-checks]
+# Production code. UG010/UG011 (database rules) apply to everything below `include`.
+# UG001-UG003 (exact arithmetic) apply to the financial modules in `exact-arithmetic`, where they
+# are default-deny. Non-financial code (latency, retry backoff, timeouts, metrics) may use floats.
+# Exceptions inside financial modules need `# ug: allow[UGxxx] <reason>`.
+include = ["packages/*/src"]
+exact-arithmetic = ["packages/usagegate-core/src"]
+append-only-tables = [
+    "journal",
+    "postings",
+    "reservation_transitions",
+    "audit_log",
+    "verification_experiments",
+]
+
+[tool.usagegate.invariants]
+registry = "docs/invariants.toml"
+documents = ["docs/FINANCIAL_INVARIANTS.md", "docs/FAILURE_SEMANTICS.md"]
+test-roots = ["tools", "packages"]

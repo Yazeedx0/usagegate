@@ -1,0 +1,51 @@
+# Local M3 PostgreSQL stack. This is a development stack, not an HA deployment.
+# Set POSTGRES_PASSWORD in the environment; do not reuse the development password elsewhere.
+services:
+  postgres:
+    image: postgres:${POSTGRES_VERSION:-17}-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: usagegate
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - usagegate-postgres:/var/lib/postgresql/data
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - fsync=on
+      - -c
+      - synchronous_commit=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d usagegate"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    restart: unless-stopped
+
+  # Transaction pooling for the application role only.
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.24.1-p1
+    profiles: ["pgbouncer"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PGBOUNCER_PORT:-6432}:6432"
+    volumes:
+      - ./pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+    environment:
+      USAGEGATE_APP_PASSWORD: ${USAGEGATE_APP_PASSWORD:-}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        test -n "$$USAGEGATE_APP_PASSWORD"
+        printf '"usagegate_app" "%s"\n' "$$USAGEGATE_APP_PASSWORD" > /tmp/userlist.txt
+        unset USAGEGATE_APP_PASSWORD
+        exec pgbouncer /etc/pgbouncer/pgbouncer.ini
+
+volumes:
+  usagegate-postgres:

@@ -1,0 +1,23 @@
+---
+import { LANGUAGES } from '../i18n';
+
+interface Props { code: string; label: string }
+const { code, label } = Astro.props;
+---
+<details class="langs">
+  <summary><span class="sr">{label}: </span><span class="long">{LANGUAGES[code]!.name}</span><span class="short" aria-hidden="true">{code.toUpperCase()}</span></summary>
+  <ul>
+    {Object.entries(LANGUAGES).map(([other, { name, tag }]) => (
+      <li><a href={other === 'en' ? '/' : `/${other}/`} hreflang={tag} lang={tag} dir="auto" aria-current={other === code ? 'true' : undefined}>{name}</a></li>
+    ))}
+  </ul>
+</details>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.langs')!;
+  addEventListener('click', (event) => { if (!menu.contains(event.target as Node)) menu.open = false; });
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>

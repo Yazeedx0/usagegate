@@ -1,0 +1,196 @@
+{
+  "capabilities": [
+    {
+      "api": "chat.completions",
+      "base_url": "https://api.openai.com/v1",
+      "dimensions": [
+        "input.text",
+        "input.audio",
+        "input.image",
+        "input.cache_read.text",
+        "input.cache_write.text",
+        "output.text",
+        "output.reasoning",
+        "output.audio"
+      ],
+      "evidence": [
+        "openai-python 3.74.1 types/completion_usage.py",
+        "developers.openai.com prompt-caching guide (cached/cache_write are subsets of input)",
+        "stream_options.include_usage final chunk (API reference)",
+        "genai-prices v3 (pinned), upstream_unverified; cross-checked against LiteLLM and models.dev",
+        "retry policy derived from openai 3.74.1 _base_client.py; differential tests vs the real SDK"
+      ],
+      "kind": "native",
+      "limitations": [
+        "streamed usage requires stream_options.include_usage",
+        "no partial usage on interrupted streams (MISSING)",
+        "audio/image inputs and audio output are not boundable",
+        "modality details assumed to describe uncached tokens"
+      ],
+      "name": "OpenAI",
+      "pricing": "provisional",
+      "provider": "openai",
+      "retry": "documented",
+      "sdk": "openai",
+      "sdk_integration": "documented",
+      "streaming": "documented",
+      "strict_eligible": false,
+      "upper_bound": "provisional",
+      "usage": "documented",
+      "verified_on": "2026-12-20"
+    },
+    {
+      "api": "responses",
+      "base_url": "https://api.openai.com/v1",
+      "dimensions": [
+        "input.text",
+        "input.cache_read.text",
+        "input.cache_write.text",
+        "input.cache_write_30m.text",
+        "input.cache_write_12h.text",
+        "output.text",
+        "output.reasoning",
+        "tool.web_search.calls",
+        "tool.file_search.calls",
+        "tool.code_interpreter.sessions",
+        "tool.image_generation.calls"
+      ],
+      "evidence": [
+        "openai-python 3.74.1 types/responses/response_usage.py",
+        "prompt-caching guide (TTL split sums to cache_write_tokens)",
+        "genai-prices v3 (pinned), upstream_unverified; cross-checked against LiteLLM and models.dev",
+        "retry policy derived from openai 3.74.1 _base_client.py; differential tests vs the real SDK"
+      ],
+      "kind": "native",
+      "limitations": [
+        "built-in tool calls counted from output items; code interpreter / image generation fees unpriced",
+        "previous_response_id / conversation make input unboundable",
+        "background responses report usage only when finished"
+      ],
+      "name": "OpenAI",
+      "pricing": "provisional",
+      "provider": "openai",
+      "retry": "documented",
+      "sdk": "openai",
+      "sdk_integration": "documented",
+      "streaming": "documented",
+      "strict_eligible": false,
+      "upper_bound": "provisional",
+      "usage": "documented",
+      "verified_on": "2026-12-20"
+    },
+    {
+      "api": "embeddings",
+      "base_url": "https://api.openai.com/v1",
+      "dimensions": [
+        "input.text"
+      ],
+      "evidence": [
+        "openai-python 3.74.1 CreateEmbeddingResponse.usage",
+        "genai-prices v3 (pinned), upstream_unverified; cross-checked against LiteLLM and models.dev",
+        "retry policy derived from openai 3.74.1 _base_client.py; differential tests vs the real SDK"
+      ],
+      "kind": "native",
+      "limitations": [
+        "byte-based input bound is provisional"
+      ],
+      "name": "OpenAI",
+      "pricing": "provisional",
+      "provider": "openai",
+      "retry": "documented",
+      "sdk": "openai",
+      "sdk_integration": "documented",
+      "streaming": "unsupported",
+      "strict_eligible": false,
+      "upper_bound": "provisional",
+      "usage": "documented",
+      "verified_on": "2026-12-20"
+    },
+    {
+      "api": "messages",
+      "base_url": "https://api.anthropic.com",
+      "dimensions": [
+        "input.text",
+        "input.cache_read.text",
+        "input.cache_write.text",
+        "input.cache_write_5m.text",
+        "input.cache_write_1h.text",
+        "output.text",
+        "output.reasoning",
+        "tool.web_search.calls",
+        "tool.web_fetch.calls"
+      ],
+      "evidence": [
+        "anthropic 2.23.0 types/usage.py, message_delta_usage.py (cumulative)",
+        "platform.claude.com prompt caching: total input = input + cache_creation + cache_read",
+        "extended thinking: thinking counts toward max_tokens",
+        "genai-prices v3 (pinned), upstream_unverified; cross-checked against LiteLLM and models.dev",
+        "retry policy derived from anthropic 2.23.0 _base_client.py; differential tests vs the real SDK"
+      ],
+      "kind": "native",
+      "limitations": [
+        "web fetch calls have no upstream price (unpriced)",
+        "inference_geo pricing not modeled upstream",
+        "images/documents not boundable",
+        "server tools not boundable"
+      ],
+      "name": "Anthropic",
+      "pricing": "provisional",
+      "provider": "anthropic",
+      "retry": "documented",
+      "sdk": "anthropic",
+      "sdk_integration": "documented",
+      "streaming": "documented",
+      "strict_eligible": false,
+      "upper_bound": "provisional",
+      "usage": "documented",
+      "verified_on": "2026-12-20"
+    },
+    {
+      "api": "generate_content",
+      "base_url": "https://generativelanguage.googleapis.com",
+      "dimensions": [
+        "input.text",
+        "input.audio",
+        "input.image",
+        "input.video",
+        "input.cache_read.text",
+        "input.cache_read.audio",
+        "input.cache_read.image",
+        "input.cache_read.video",
+        "input.tool.text",
+        "input.tool.audio",
+        "input.tool.image",
+        "input.tool.video",
+        "output.text",
+        "output.audio",
+        "output.image",
+        "output.video",
+        "output.reasoning"
+      ],
+      "evidence": [
+        "google-genai 3.12.0 GenerateContentResponseUsageMetadata (prompt includes cached; thoughts and tool-use separate)",
+        "genai-prices v3 (pinned), upstream_unverified; cross-checked against LiteLLM and models.dev",
+        "retry policy derived from google-genai 3.12.0 _api_client.py (tenacity); X7: one attempt unless HttpRetryOptions set"
+      ],
+      "kind": "native",
+      "limitations": [
+        "per-chunk usage_metadata treated as cumulative snapshots [A]",
+        "DOCUMENT modality billed as image [A]",
+        "maxOutputTokens coverage of thinking tokens unverified: bounds are PARTIAL unless thinking is disabled",
+        "explicit cache storage (token-hours) not priced"
+      ],
+      "name": "Google Gemini API",
+      "pricing": "provisional",
+      "provider": "google",
+      "retry": "documented",
+      "sdk": "google-genai",
+      "sdk_integration": "documented",
+      "streaming": "provisional",
+      "strict_eligible": false,
+      "upper_bound": "provisional",
+      "usage": "documented",
+      "verified_on": "2026-12-20"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<section class="scroll">
+  {% if records %}
+    <table>
+      <thead>
+        <tr>
+          {% for key in records[0] %}<th>{{ key|replace('_', ' ') }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+      {% for record in records %}
+        <tr>
+          {% for key in records[0] %}
+            {% set val = record.get(key) %}
+            <td>
+              {% if val is mapping or val is sequence and val is not string %}
+                <details><summary>Inspect</summary>{{ val }}</details>
+              {% elif key.endswith("_nano") and val is number %}
+                {{ val|usd }}
+              {% else %}
+                {{ val if val is not none else '—' }}
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>{{ "No counter discrepancies detected." if page=="findings" else "No matching records." }}</p>
+  {% endif %}
+</section>

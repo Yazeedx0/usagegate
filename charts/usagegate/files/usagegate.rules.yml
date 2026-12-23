@@ -1,0 +1,81 @@
+# Alerts and recording rules that use only metrics the server exports today:
+#   usagegate_build_info{version}, usagegate_admissions_total{decision},
+#   usagegate_worker_progress_timestamp_seconds{worker}
+# plus Prometheus' own `up`. Kubernetes alerts use kube-state-metrics. Metrics that do not exist
+# yet are listed in docs/deployment/OBSERVABILITY.md and are deliberately not referenced here.
+groups:
+  - name: usagegate.recording
+    rules:
+      - record: usagegate:admissions:rate5m
+        expr: sum by (decision) (rate(usagegate_admissions_total[5m]))
+      - record: usagegate:admissions_denied:ratio5m
+        expr: |
+          sum(rate(usagegate_admissions_total{decision="denied"}[5m]))
+          / clamp_min(sum(rate(usagegate_admissions_total[5m])), 1e-9)
+
+  - name: usagegate.alerts
+    rules:
+      - alert: UsageGateTargetDown
+        expr: up{job="usagegate"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "A UsageGate process cannot be scraped"
+          description: "{{ $labels.instance }} has not answered /metrics for 2 minutes. Admissions fail closed while the API is down; settlement waits while the worker is down."
+
+      - alert: UsageGateAdmissionErrors
+        expr: sum(increase(usagegate_admissions_total{decision="error"}[5m])) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Admissions are ending in errors"
+          description: "Errors are not budget denials: the decision could not be made. Check the API logs and database health."
+
+      - alert: UsageGateHighDenialRatio
+        expr: usagegate:admissions_denied:ratio5m > 0.5 and sum(rate(usagegate_admissions_total[5m])) > 0.1
+        for: 15m
+        labels: {severity: info}
+        annotations:
+          summary: "More than half of the admissions are denied"
+          description: "A budget is probably exhausted. Denials are the product working as designed; this alert tells the owner."
+
+      - alert: UsageGateWorkerStalled
+        expr: time() - usagegate_worker_progress_timestamp_seconds > 600
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "The {{ $labels.worker }} worker makes no progress"
+          description: "No pass has succeeded for 10 minutes. Reported usage is kept but not settled, so holds stay in place and budgets free up late. Check the worker log and the database."
+
+      - alert: UsageGateMixedVersions
+        expr: count(count by (version) (usagegate_build_info)) > 1
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than one UsageGate version has been running for 30 minutes"
+          description: "A rolling upgrade should finish sooner. An old image against a newer schema fails readiness and receives no traffic."
+
+  - name: usagegate.kubernetes
+    rules:
+      - alert: UsageGateMigrationJobFailed
+        expr: kube_job_status_failed{job_name=~".*-migrate.*"} > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "The UsageGate migration job failed"
+          description: "The release is blocked. The job log says which revision stopped; the database is not changed by a failed transaction."
+
+      - alert: UsageGateWorkloadUnavailable
+        expr: |
+          kube_deployment_status_replicas_available{deployment=~".*-(api|worker|operations|console)"} == 0
+          and kube_deployment_spec_replicas{deployment=~".*-(api|worker|operations|console)"} > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.deployment }} has no available pod"
+
+      - alert: UsageGateContainerRestarting
+        expr: increase(kube_pod_container_status_restarts_total{pod=~".*usagegate.*"}[30m]) > 3
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.pod }} restarted more than 3 times in 30 minutes"

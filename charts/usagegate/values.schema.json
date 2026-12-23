@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"type": "string"},
+        "digest": {"type": "string", "pattern": "^(sha256:[a-f0-9]{64})?$"},
+        "pullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
+      }
+    },
+    "imagePullSecrets": {"type": "array", "items": {"type": "object"}},
+    "nameOverride": {"type": "string"},
+    "fullnameOverride": {"type": "string"},
+    "secrets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": {"type": "boolean"},
+        "existingSecret": {"type": "string"},
+        "databaseUrl": {"type": "string"},
+        "listenDatabaseUrl": {"type": "string"},
+        "ownerDsn": {"type": "string"},
+        "adminDsn": {"type": "string"},
+        "apiKeyPepper": {"type": "string", "pattern": "^([a-f0-9]{64})?$"},
+        "ownerPassword": {"type": "string"},
+        "appPassword": {"type": "string"},
+        "bootstrapToken": {"type": "string"}
+      }
+    },
+    "env": {"type": "object", "additionalProperties": {"type": "string"}},
+    "serviceAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": {"type": "boolean"},
+        "name": {"type": "string"},
+        "annotations": {"type": "object"}
+      }
+    },
+    "api": {
+      "type": "object",
+      "properties": {
+        "replicas": {"type": "integer", "minimum": 1},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "autoscaling": {
+          "type": "object",
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "minReplicas": {"type": "integer", "minimum": 1},
+            "maxReplicas": {"type": "integer", "minimum": 1},
+            "targetCPUUtilizationPercentage": {"type": "integer", "minimum": 10, "maximum": 95}
+          }
+        }
+      }
+    },
+    "console": {"type": "object"},
+    "worker": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "replicas": {"type": "integer", "minimum": 1}
+      }
+    },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "replicas": {"type": "integer", "minimum": 1}
+      }
+    },
+    "dashboard": {"type": "object"},
+    "migration": {"type": "object"},
+    "headlessInit": {"type": "object"},
+    "backup": {"type": "object"},
+    "metrics": {"type": "object"},
+    "networkPolicy": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "ingressFrom": {"type": "array"},
+        "database": {
+          "type": "object",
+          "properties": {
+            "cidrs": {"type": "array", "items": {"type": "string"}},
+            "port": {"type": "integer", "minimum": 1, "maximum": 65535}
+          }
+        },
+        "operationsEgressPorts": {"type": "array", "items": {"type": "integer"}}
+      }
+    },
+    "ingress": {"type": "object"}
+  }
+}

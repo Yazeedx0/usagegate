@@ -1,0 +1,27 @@
+<main class="center">
+  {{ logo() }}
+  <h1>Review change</h1>
+  <h2>{{ proposal.name }}</h2>
+  <p>{{ proposal.node }}</p>
+  <p>Version {{ proposal.version }} · {{ user.login }}</p>
+  {% for label,config in [('Current',proposal.before),('Proposed',proposal.after)] %}
+    <section>
+      <h2>{{ label }}</h2>
+      {% if 'threshold' in proposal.after %}
+        <p>Utilization alert · {{ config.threshold|string + '%' if config.threshold else 'Unset' }}</p>
+      {% else %}
+        <p class="line">Budget limit <strong>{{ config.limit_nano|usd }}</strong></p>
+        <p class="line">Admissions <strong>{{ 'Paused' if config.suspended else 'Enabled' }}</strong></p>
+        {% if config.escrow %}<p>Existing escrow parameters will be preserved.</p>{% endif %}
+      {% endif %}
+    </section>
+  {% endfor %}
+  <p>{{ proposal.after.reason }}</p>
+  <p>{{ 'Changes the next threshold evaluation.' if 'threshold' in proposal.after else 'Affects new admissions. Existing commitments remain valid.' }}</p>
+  <p>Expires {{ proposal.expires[:19]|replace('T',' ') }} UTC</p>
+  <form method="post" action="approve/{{ proposal.id }}">
+    {{ csrf() }}
+    <button>Confirm change</button>
+    <a href="agent">Cancel</a>
+  </form>
+</main>

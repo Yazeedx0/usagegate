@@ -1,0 +1,116 @@
+---
+import { Code } from 'astro:components';
+import openaiPy from '../snippets/openai.py?raw';
+import anthropicPy from '../snippets/anthropic.py?raw';
+import geminiPy from '../snippets/gemini.py?raw';
+import openaiTs from '../snippets/openai.ts?raw';
+import anthropicTs from '../snippets/anthropic.ts?raw';
+import geminiTs from '../snippets/gemini.ts?raw';
+import openaiGo from '../snippets/openai.go?raw';
+import anthropicGo from '../snippets/anthropic.go?raw';
+import Lines from './Lines.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+
+const { t, pack } = speak(Astro.url);
+
+const providers = ['OpenAI', 'Anthropic', 'Gemini'];
+const samples = [
+  { lang: 'python', label: 'Python', files: [openaiPy, anthropicPy, geminiPy] },
+  { lang: 'typescript', label: 'TypeScript', files: [openaiTs, anthropicTs, geminiTs] },
+  // The Go SDK guards OpenAI and Anthropic. It has no Gemini guard yet, so that tab says so.
+  { lang: 'go', label: 'Go', files: [openaiGo, anthropicGo, null] },
+] as const;
+
+const MARK = /\s*(#|\/\/) \+$/;
+const clean = (source: string): string => source.trimEnd().split('\n').map((line) => line.replace(MARK, '')).join('\n');
+const added = (source: string): Set<number> => new Set(source.split('\n').flatMap((line, i) => (MARK.test(line) ? [i + 1] : [])));
+const mark = (lines: Set<number>) => ({
+  line(node: any, line: number) { if (lines.has(line)) this.addClassToHast(node, 'new'); },
+} as any);
+
+// Four tones on ink. The lines UsageGate adds are the only thing in colour.
+const theme: any = {
+  name: 'ug-ink', type: 'dark', fg: '#cddbc8', bg: '#0b1f1a',
+  settings: [
+    { settings: { foreground: '#cddbc8' } },
+    { scope: ['string', 'constant.numeric', 'constant.language'], settings: { foreground: '#ffffff' } },
+    { scope: ['keyword', 'storage', 'keyword.operator'], settings: { foreground: '#9db59a' } },
+    { scope: ['comment'], settings: { foreground: '#8ba388' } },
+  ],
+};
+const errors = [
+  ['BudgetExceeded', t('code.budget')],
+  ['UnboundedRequest', t('code.unbounded')],
+  ['EnforcementUnavailable', t('code.unavailable')],
+  ['SpoolUnavailable', t('code.spool')],
+];
+---
+<section class="sec code" id="integrate" data-code data-t={pack('copied', 'copy.press')}>
+  <div class="code-head">
+    <h2><Lines key_="code.title" widths={['w1', 'w3']} /></h2>
+    <p>{t('code.intro')}</p>
+    <p class="fine" set:html={t('code.install')} />
+    <div class="refusals">
+      <h3>{t('code.refusals')}</h3>
+      <p>{t('code.nothing')}</p>
+      <dl>{errors.map(([name, text]) => <div><dt><code>{name}</code></dt><dd>{text}</dd></div>)}</dl>
+    </div>
+  </div>
+  <div class="code-box">
+    <div class="code-bar">
+      <fieldset><legend class="sr">{t('nav.language')}</legend>
+        {samples.map((s, i) => <label><input type="radio" name="lang" value={i} checked={i === 0} /><span>{s.label}</span></label>)}
+      </fieldset>
+      <fieldset><legend class="sr">{t('code.provider')}</legend>
+        {providers.map((p, i) => <label><input type="radio" name="provider" value={i} checked={i === 0} /><span>{p}</span></label>)}
+      </fieldset>
+      <button type="button" class="copy" data-copy-code>{t('copy')}</button>
+    </div>
+    {samples.map((s, l) => s.files.map((source, p) => (
+      <div class="sample" data-sample={`${l}-${p}`} hidden={l + p > 0}>
+        {source === null
+          ? <p class="fine">The Go SDK has no Gemini guard yet. A Gemini call from Go needs <code>Reserve</code> and <code>Settle</code> by hand. See the <a href={doc('sdks/go/README.md')}>Go guide</a>.</p>
+          : <Code code={clean(source)} lang={s.lang} theme={theme} transformers={[mark(added(source))]} />}
+      </div>
+    )))}
+    <p class="code-links">
+      {t('code.more')} <a href={doc('docs/SDK_GUIDE.md')}>{t('code.python')}</a>, <a href={doc('sdks/typescript/README.md')}>{t('code.typescript')}</a>, <a href={doc('sdks/go/README.md')}>{t('code.go')}</a>, <a href={doc('sdks/java/README.md')}>{t('code.java')}</a>. <a href="/docs/examples" hreflang="en">{t('code.examples')}</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import { strings } from '../scripts/strings';
+
+  const root = document.querySelector<HTMLElement>('[data-code]')!;
+  const t = strings(root);
+  const value = (name: string): string => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
+  const current = (): HTMLElement => root.querySelector<HTMLElement>(`[data-sample="${value('lang')}-${value('provider')}"]`)!;
+  root.addEventListener('change', () => {
+    root.querySelectorAll<HTMLElement>('[data-sample]').forEach((sample) => { sample.hidden = sample !== current(); });
+  });
+  root.querySelector('[data-copy-code]')!.addEventListener('click', (event) => {
+    void copy(event.currentTarget as HTMLElement, current().innerText.trimEnd());
+  });
+
+  async function copy(button: HTMLElement, text: string): Promise<void> {
+    const label = button.dataset.label ?? button.textContent!;
+    button.dataset.label = label;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = t['copied']!;
+    } catch {
+      button.textContent = t['copy.press']!;
+    }
+    setTimeout(() => { button.textContent = label; }, 1600);
+  }
+  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', () => void copy(button, button.dataset.copy!));
+  });
+</script>
+
+<style>
+  /* Go is indented with tabs. Two columns keep its lines inside the box; the copied text keeps the tabs. */
+  .sample :global(pre) { tab-size: 2; }
+</style>

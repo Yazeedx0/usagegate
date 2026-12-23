@@ -1,0 +1,314 @@
+{
+  "cases": [
+    {
+      "attributes": {},
+      "expected": {
+        "exact": "1467500/1",
+        "hold": "1467500",
+        "model": "acme-1",
+        "settled_nanos": "1467500",
+        "verifications": [
+          "upstream_unverified",
+          "provider_verified"
+        ]
+      },
+      "id": "basic_exact",
+      "model": "acme-1",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.text": 1234,
+        "output.text": 567
+      }
+    },
+    {
+      "attributes": {},
+      "expected": {
+        "exact": "255000/1",
+        "hold": "255000",
+        "model": "acme-1",
+        "settled_nanos": "255000",
+        "verifications": [
+          "upstream_unverified"
+        ]
+      },
+      "id": "alias_and_cache_read",
+      "model": "acme-latest",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.cache_read.text": 1000,
+        "input.text": 10
+      }
+    },
+    {
+      "attributes": {},
+      "expected": {
+        "exact": "3000003000/1",
+        "hold": "3000003000",
+        "model": "acme-1",
+        "settled_nanos": "3000003000",
+        "verifications": [
+          "provider_verified"
+        ]
+      },
+      "id": "tier_cliff",
+      "model": "acme-1",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "output.text": 1000001
+      }
+    },
+    {
+      "attributes": {
+        "processing": "batch"
+      },
+      "expected": {
+        "exact": "250750000/1",
+        "hold": "250750000",
+        "model": "acme-1",
+        "settled_nanos": "250750000",
+        "verifications": [
+          "provider_verified",
+          "upstream_unverified"
+        ]
+      },
+      "id": "batch_multiplier",
+      "model": "acme-1",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.text": 1000000,
+        "output.text": 1000
+      }
+    },
+    {
+      "attributes": {},
+      "expected": {
+        "exact": "3/2",
+        "hold": "2",
+        "model": "acme-round",
+        "settled_nanos": "2",
+        "verifications": [
+          "upstream_unverified"
+        ]
+      },
+      "id": "half_even_settlement",
+      "model": "acme-round",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.text": 1
+      }
+    },
+    {
+      "attributes": {},
+      "expected": {
+        "exact": "9/2",
+        "hold": "5",
+        "model": "acme-round",
+        "settled_nanos": "4",
+        "verifications": [
+          "upstream_unverified"
+        ]
+      },
+      "id": "half_even_round_down",
+      "model": "acme-round",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.text": 3
+      }
+    }
+  ],
+  "catalog_file": "pricing_catalog.json",
+  "error_cases": [
+    {
+      "attributes": {},
+      "expected_error": {
+        "dimensions": [
+          "input.audio"
+        ],
+        "reasons": [
+          "no_rule"
+        ],
+        "type": "MissingPriceError"
+      },
+      "id": "missing_dimension",
+      "model": "acme-1",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.audio": 1,
+        "output.text": 1
+      }
+    },
+    {
+      "attributes": {
+        "service_tier": "mystery"
+      },
+      "expected_error": {
+        "dimensions": [
+          "input.text"
+        ],
+        "reasons": [
+          "unknown_attribute"
+        ],
+        "type": "MissingPriceError"
+      },
+      "id": "unknown_attribute",
+      "model": "acme-1",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.text": 1
+      }
+    },
+    {
+      "attributes": {},
+      "expected_error": {
+        "type": "UnknownModelError"
+      },
+      "id": "unknown_model",
+      "model": "no-such-model",
+      "occurred_at": "2026-06-01T00:00:00Z",
+      "provider": "acme",
+      "quantities": {
+        "input.text": 1
+      }
+    }
+  ],
+  "expected_fingerprint": "sha256:a39a0d12f64888c7459bbe8257989b6b99387c88392eb8aafcc83b5e3421f002",
+  "format": "usagegate.conformance.pricing/1",
+  "written_by_hand": {
+    "catalog": {
+      "catalog_id": "written-by-hand",
+      "currency": "USD",
+      "format": "usagegate.price-catalog/1",
+      "layer": "organization",
+      "models": [
+        {
+          "aliases": [
+            "z",
+            "a",
+            "B"
+          ],
+          "context_window": 1000,
+          "model": "b/model",
+          "patterns": [
+            "^b/v[0-9]+$"
+          ],
+          "prefixes": [
+            "b/"
+          ],
+          "provider": "acme"
+        },
+        {
+          "aliases": [],
+          "context_window": null,
+          "model": "Alpha",
+          "patterns": [],
+          "prefixes": [],
+          "provider": "acme"
+        }
+      ],
+      "multipliers": [
+        {
+          "applies_to": [
+            "input."
+          ],
+          "effective": {
+            "end": null,
+            "start": "2026-03-01T02:00:00+02:00"
+          },
+          "factor": "0.90",
+          "model": null,
+          "multiplier_id": "m",
+          "name": "rebate",
+          "provenance": {
+            "effective_basis": "first_observed",
+            "note": "",
+            "source_id": "b-list",
+            "verification": "organization_override"
+          },
+          "provider": "acme",
+          "when": {}
+        }
+      ],
+      "organization_id": "org-1",
+      "published_at": "2026-03-01T03:00:00+03:00",
+      "rules": [
+        {
+          "dimension": "input.text",
+          "effective": {
+            "end": "2027-03-01T00:00:00.000001Z",
+            "start": "2026-03-01T00:00:00+00:00"
+          },
+          "model": "b/model",
+          "provenance": {
+            "effective_basis": "first_observed",
+            "note": "",
+            "source_id": "b-list",
+            "verification": "organization_override"
+          },
+          "provider": "acme",
+          "rule_id": "b",
+          "tier_basis": [
+            "input."
+          ],
+          "tiers": [
+            {
+              "above": 100,
+              "usd_per_block": "2.0"
+            }
+          ],
+          "unit_block": 1000000,
+          "usd_per_block": "01.50",
+          "when": {}
+        },
+        {
+          "dimension": "input.text",
+          "effective": {
+            "end": null,
+            "start": "2026-03-01T00:00:00Z"
+          },
+          "model": "Alpha",
+          "provenance": {
+            "effective_basis": "first_observed",
+            "note": "",
+            "source_id": "b-list",
+            "verification": "organization_override"
+          },
+          "provider": "acme",
+          "rule_id": "B",
+          "tier_basis": [],
+          "tiers": [],
+          "unit_block": 1000,
+          "usd_per_block": "0.0000100",
+          "when": {}
+        }
+      ],
+      "sources": [
+        {
+          "license": "internal",
+          "name": "Prix négociés",
+          "retrieved_at": "2026-02-28T23:30:00.5-01:00",
+          "revision": "1",
+          "source_id": "b-list",
+          "uri": "https://usagegate.invalid/b-list"
+        },
+        {
+          "license": "internal",
+          "name": "Prix négociés",
+          "retrieved_at": "2026-03-01T00:00:00Z",
+          "revision": "1",
+          "source_id": "B-list",
+          "uri": "https://usagegate.invalid/B-list"
+        }
+      ],
+      "version": "1"
+    },
+    "expected_fingerprint": "sha256:c541f883b9cbb779848215acf86a576ebb83257f5d1d41e727a4451f8257f5ed"
+  }
+}

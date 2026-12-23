@@ -1,0 +1,85 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Docs from '../../layouts/Docs.astro';
+import { anchor, groupOrder, operations, schemaAnchor, schemas, type Field } from '../../scripts/openapi';
+
+// The reference is generated from the same document the console's types are generated from.
+const doc = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../../../docs/frontend/openapi.json'), 'utf8'));
+const ops = operations(doc);
+const defs = schemas(doc);
+const groups = groupOrder().map((name) => ({ name, ops: ops.filter((o) => o.group === name) })).filter((g) => g.ops.length > 0);
+const slug = (name: string): string => `group-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const headings = [
+  ...groups.map((g) => ({ depth: 2, slug: slug(g.name), text: g.name })),
+  { depth: 2, slug: 'schemas', text: 'Schemas' },
+];
+const link = (f: { ref?: string; type?: string; label?: string }): string | undefined => (f.ref ? `#${schemaAnchor(f.ref)}` : undefined);
+---
+<Docs title="API reference" description={`Every HTTP operation of the UsageGate server: ${ops.length} operations and ${defs.length} schemas, generated from the OpenAPI document.`} headings={headings}>
+  <article class="prose api">
+    <h1>API reference</h1>
+    <p class="dlead">{ops.length} operations and {defs.length} schemas, generated at build time from <code>docs/frontend/openapi.json</code>.</p>
+    <p>
+      Programs use <code>/v1/admissions</code>, <code>/v1/ingest</code> and the other SDK routes with an API key in the <code>Authorization</code> header. The console uses the rest with a session cookie. Amounts are integers in nano-USD, sent as numbers or strings. Read them as 64-bit integers, because a JavaScript number cannot hold every value exactly. The SDKs do this for you.
+    </p>
+    <p class="fine">The OpenAPI document describes the shapes of requests and responses. Rules that are not shape, such as which budgets may use <code>fail_open</code>, are in <a href="/docs/failure-policies">Failure policies</a>.</p>
+    <label class="api-filter"><span class="sr">Filter operations</span><input type="search" placeholder="Filter by path, method or name" data-op-filter autocomplete="off" /></label>
+    <p class="api-groups" aria-label="Groups">{groups.map((g) => <a href={`#${slug(g.name)}`}>{g.name} ({g.ops.length})</a>)}<a href="#schemas">Schemas ({defs.length})</a></p>
+
+    {groups.map((g) => (
+      <section>
+        <h2 id={slug(g.name)}>{g.name}</h2>
+        {g.ops.map((op) => (
+          <section class="op" id={anchor(op)} data-op={`${op.method} ${op.path} ${op.summary}`.toLowerCase()}>
+            <h3><span class={`verb ${op.method}`}>{op.method}</span><a href={`#${anchor(op)}`}>{op.path}</a></h3>
+            <p class="sum">{op.summary}</p>
+            {op.description ? <p>{op.description}</p> : null}
+            {op.parameters.length > 0 ? (
+              <>
+                <h4>Parameters</h4>
+                <div class="tablewrap"><table>
+                  <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th></tr></thead>
+                  <tbody>{op.parameters.map((p) => <tr><td>{p.name}</td><td>{p.in}</td><td>{p.ref ? <a href={link(p)}>{p.type}</a> : p.type}</td><td>{p.required ? <span class="req">yes</span> : 'no'}</td></tr>)}</tbody>
+                </table></div>
+              </>
+            ) : null}
+            {op.body ? (
+              <>
+                <h4>Request body</h4>
+                <p>{op.body.ref ? <a href={`#${schemaAnchor(op.body.ref)}`}>{op.body.type}</a> : op.body.type}{op.body.required ? ', required' : ''}</p>
+              </>
+            ) : null}
+            <h4>Responses</h4>
+            <div class="tablewrap"><table>
+              <thead><tr><th>Status</th><th>Body</th><th>Meaning</th></tr></thead>
+              <tbody>{op.responses.map((r) => <tr><td>{r.status}</td><td>{r.ref ? <a href={`#${schemaAnchor(r.ref)}`}>{r.type}</a> : r.type}</td><td>{r.description}</td></tr>)}</tbody>
+            </table></div>
+          </section>
+        ))}
+      </section>
+    ))}
+
+    <h2 id="schemas">Schemas</h2>
+    {defs.map((s) => (
+      <section class="schema" id={schemaAnchor(s.name)}>
+        <h3>{s.name}</h3>
+        {s.description ? <p>{s.description}</p> : null}
+        {s.fields.length > 0 ? (
+          <div class="tablewrap"><table>
+            <thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead>
+            <tbody>{s.fields.map((f: Field) => <tr><td>{f.name}</td><td>{f.ref ? <a href={`#${schemaAnchor(f.ref)}`}>{f.type}</a> : f.type}</td><td>{f.required ? <span class="req">yes</span> : 'no'}</td></tr>)}</tbody>
+          </table></div>
+        ) : <p class="fine">No named fields.</p>}
+      </section>
+    ))}
+  </article>
+</Docs>
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-op-filter]')!;
+  const ops = [...document.querySelectorAll<HTMLElement>('[data-op]')];
+  input.addEventListener('input', () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const op of ops) op.hidden = !terms.every((t) => op.dataset.op!.includes(t));
+  });
+</script>

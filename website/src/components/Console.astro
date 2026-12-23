@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import evidence from '../assets/console-evidence.png';
+import request from '../assets/console-request.png';
+import Lines from './Lines.astro';
+import { doc } from '../config';
+import { speak } from '../i18n';
+import { number } from '../scripts/numbers';
+const { t, tag } = speak(Astro.url);
+const slices = [
+  [99.04, t('where.slice1'), 100],
+  [87.00, t('where.slice2'), 87.8],
+  [76.57, t('where.slice3'), 77.3],
+  [61.65, t('where.slice4'), 62.2],
+  [9.65, t('where.slice5'), 9.7],
+] as const;
+---
+<section class="sec where" id="console">
+  <div class="where-text">
+    <h2><Lines key_="where.title" widths={['w1', 'w3']} /></h2>
+    <p>{t('where.intro')}</p>
+    <ol class="slices">
+      {slices.map(([amount, text, share]) => <li style={`--w:${share}`}><b>{`$${number(amount, tag, 2)}`}</b><span>{text}</span></li>)}
+    </ol>
+    <p class="fine">{t('where.fine')} <a href={doc('docs/AI_AGENT.md')}>{t('where.how')}</a></p>
+  </div>
+  <div class="where-shots">
+    <figure><Image src={evidence} alt={t('where.alt1')} widths={[480, 800, 1156]} sizes="(max-width: 820px) 92vw, 40vw" /></figure>
+    <figure><Image src={request} alt={t('where.alt2')} widths={[480, 800, 1200]} sizes="(max-width: 820px) 92vw, 40vw" /></figure>
+  </div>
+</section>
+
+<script>
+  import { reveal } from '../scripts/press';
+
+  reveal(document.querySelector('.slices')!);
+</script>

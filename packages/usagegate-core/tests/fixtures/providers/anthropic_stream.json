@@ -1,0 +1,71 @@
+{
+  "events": [
+    {
+      "message": {
+        "content": [],
+        "id": "msg_fixture",
+        "model": "claude-sonnet-4-5-20250929",
+        "role": "assistant",
+        "stop_reason": null,
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 472,
+          "output_tokens": 2
+        }
+      },
+      "type": "message_start"
+    },
+    {
+      "content_block": {
+        "text": "",
+        "type": "text"
+      },
+      "index": 0,
+      "type": "content_block_start"
+    },
+    {
+      "type": "ping"
+    },
+    {
+      "delta": {
+        "text": "[s]",
+        "type": "text_delta"
+      },
+      "index": 0,
+      "type": "content_block_delta"
+    },
+    {
+      "index": 0,
+      "type": "content_block_stop"
+    },
+    {
+      "delta": {
+        "stop_reason": "end_turn",
+        "stop_sequence": null
+      },
+      "type": "message_delta",
+      "usage": {
+        "output_tokens": 15
+      }
+    },
+    {
+      "type": "message_stop"
+    }
+  ],
+  "expected": {
+    "attributes": {},
+    "confirmed": {
+      "input.cache_read.text": 0,
+      "input.cache_write.text": 0,
+      "input.text": 472,
+      "output.reasoning": 0,
+      "output.text": 15,
+      "tool.web_fetch.calls": 0,
+      "tool.web_search.calls": 0
+    },
+    "status": "complete"
+  }
+}

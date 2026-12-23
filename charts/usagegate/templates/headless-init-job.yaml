@@ -1,0 +1,88 @@
+{{- if .Values.headlessInit.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "usagegate.fullname" . }}-init-state
+  labels: {{- include "usagegate.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/resource-policy": keep
+spec:
+  {{- with .Values.headlessInit.persistence.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: {{ .Values.headlessInit.persistence.size }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "usagegate.fullname" . }}-init-{{ .Release.Revision }}
+  labels:
+    {{- include "usagegate.labels" . | nindent 4 }}
+    app.kubernetes.io/component: headless-init
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "1"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  ttlSecondsAfterFinished: 86400
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        {{- include "usagegate.labels" . | nindent 8 }}
+        app.kubernetes.io/component: headless-init
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "usagegate.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      securityContext: {{- include "usagegate.podSecurityContext" . | nindent 8 }}
+      {{- include "usagegate.pullSecrets" . | nindent 6 }}
+      containers:
+        - name: init
+          image: {{ include "usagegate.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- include "usagegate.containerSecurityContext" . | nindent 12 }}
+          env:
+            - name: USAGEGATE_ROLE
+              value: init
+            - name: USAGEGATE_OWNER_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "usagegate.secretName" . }}
+                  key: owner-dsn
+            - name: USAGEGATE_API_KEY_PEPPER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "usagegate.secretName" . }}
+                  key: api-key-pepper
+            - name: USAGEGATE_HEADLESS_SERVICE_KEY_FILE
+              value: /run/state/initial-api-key
+            {{- range $key, $value := .Values.headlessInit.config }}
+            - name: USAGEGATE_HEADLESS_{{ $key | upper }}
+              value: {{ $value | quote }}
+            {{- end }}
+            - name: USAGEGATE_HEADLESS_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "headlessInit.adminPasswordSecret.name is required" .Values.headlessInit.adminPasswordSecret.name }}
+                  key: {{ .Values.headlessInit.adminPasswordSecret.key }}
+          volumeMounts:
+            - name: init-state
+              mountPath: /run/state
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+        - name: init-state
+          persistentVolumeClaim:
+            claimName: {{ include "usagegate.fullname" . }}-init-state
+{{- end }}
